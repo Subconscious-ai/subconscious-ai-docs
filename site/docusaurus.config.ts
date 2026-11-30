@@ -28,10 +28,9 @@ const config: Config = {
 
   i18n: { defaultLocale: "en", locales: ["en"] },
 
-  // Supplied by the Vercel environment. Both are publishable client-side
-  // identifiers (GA4 measurement id, PostHog project key); keeping them in the
-  // environment means rotation does not need a commit, and a local build with
-  // neither set simply runs without analytics.
+  // Publishable client-side identifiers, committed in source: the PostHog
+  // project key here and the GA4 measurement id in the `plugin-google-gtag`
+  // entry below. Rotating either one needs a commit.
   customFields: {
     posthogKey: "phc_BtQX3ltCKgwlMS3TDF4zhV8eMeepa8qY0Y3c9Gp6m70",
   },
@@ -165,6 +164,10 @@ const config: Config = {
             from: "/wiki/knowledge-base/getting-started",
             to: "/get-started/quickstart",
           },
+          {
+            from: "/wiki/about-us/our-roadmap",
+            to: "/concepts/how-it-works",
+          },
         ],
       },
     ],
@@ -216,19 +219,43 @@ const config: Config = {
       // statically, so crawlers and assistants see real content.
       tagName: "script",
       attributes: { type: "application/ld+json" },
-      innerHTML: JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "TechArticle",
-        name: "Subconscious.ai API Documentation",
-        description:
-          "Design choice experiments with synthetic respondents: conjoint " +
-          "analysis, synthetic respondent populations, and human baselines.",
-        publisher: {
-          "@type": "Organization",
-          name: "Subconscious.ai",
-          url: "https://subconscious.ai",
+      innerHTML: JSON.stringify([
+        {
+          "@context": "https://schema.org",
+          "@type": "TechArticle",
+          name: "Subconscious.ai API Documentation",
+          description:
+            "Design choice experiments with synthetic respondents: conjoint " +
+            "analysis, synthetic respondent populations, and human baselines.",
+          publisher: {
+            "@type": "Organization",
+            "@id": "https://subconscious.ai/#organization",
+            name: "Subconscious.ai",
+            url: "https://subconscious.ai",
+            sameAs: [
+              "https://www.linkedin.com/company/subconscious-ai",
+              "https://github.com/Subconscious-ai",
+              "https://x.com/subconscious_ai",
+              "https://www.youtube.com/@AviSubconscious",
+              "https://www.crunchbase.com/organization/subconscious-ai",
+              "https://fidelity.subconscious.ai",
+              "https://models.subconscious.ai",
+              "https://docs.subconscious.ai",
+              "https://world.subconscious.ai",
+              "https://trust.subconscious.ai",
+            ],
+          },
         },
-      }),
+        {
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          name: "Subconscious.ai Docs",
+          url: "https://docs.subconscious.ai",
+          publisher: {
+            "@id": "https://subconscious.ai/#organization",
+          },
+        },
+      ]),
     },
   ],
 
@@ -278,7 +305,7 @@ const config: Config = {
           ],
         },
         {
-          to: "/human-baselines",
+          href: "https://design.subconscious.ai/preview/replication-timeline.html",
           label: "Human baselines",
           position: "left",
         },
@@ -305,6 +332,25 @@ const config: Config = {
             { label: "FAQ", to: "/support/faq" },
             { label: "Discord", href: "https://discord.gg/3bgj4ZhABz" },
             { label: "Contact", to: "/support/contact" },
+          ],
+        },
+        {
+          title: "Resources",
+          items: [
+            { label: "Subconscious.ai", href: "https://subconscious.ai" },
+            { label: "Research & Blog", href: "https://subconscious.ai/blog" },
+            {
+              label: "Causal Fidelity",
+              href: "https://fidelity.subconscious.ai",
+            },
+            {
+              label: "Decision Models",
+              href: "https://models.subconscious.ai",
+            },
+            {
+              label: "Book a decision review",
+              href: "https://subconscious.ai/meet",
+            },
           ],
         },
         {
