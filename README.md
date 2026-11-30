@@ -174,8 +174,14 @@ pnpm 10; pnpm 11 ignores `pnpm.onlyBuiltDependencies` in `package.json`, so the
 install stopped for an interactive approval that no agent can give.
 
 **The GitBook and Fern archives are deleted.** `/wiki` and `/fern` pages return
-404. Git history and tag `fern-final` keep the old text. Only the four Fern
-redirects in `site/docusaurus.config.ts` remain.
+404. Git history and tag `fern-final` keep the old text. Five Fern `/wiki`
+redirects remain, all in `site/docusaurus.config.ts`:
+`/wiki/get-started/welcome-to-subconscious-ai`,
+`/wiki/get-started/reference-implementation`,
+`/wiki/get-started/use-cases-industries`,
+`/wiki/knowledge-base/getting-started` and `/wiki/about-us/our-roadmap` (added
+in #103). Neither `vercel.json` copy holds a `/wiki` redirect. Each holds one
+redirect: `/human-baselines` to the Replication Record (#102).
 
 **The explicit deployment workflow is the production path.** Vercel previews
 still build, but merge-triggered production builds proved unreliable.
