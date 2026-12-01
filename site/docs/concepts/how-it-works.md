@@ -77,5 +77,5 @@ revenue, cost, or scenario modeling, teams pair estimated choice shares and
 utilities with Monte Carlo financial modeling at
 [models.subconscious.ai](https://models.subconscious.ai). Review
 study-by-study replication proof in the
-[Causal Fidelity Registry](https://fidelity.subconscious.ai/study) and the
+[Causal Fidelity Registry](https://fidelity.subconscious.ai/) and the
 [buyer validation guide](https://subconscious.ai/blog/methods-and-validation/synthetic-respondent-validation-against-human-studies).

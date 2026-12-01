@@ -7,5 +7,5 @@ slug: /human-baselines
 
 # Human baselines
 
-See the [Replication Record](https://design.subconscious.ai/preview/replication-timeline.html) for study results,
+See the [Replication Record](https://fidelity.subconscious.ai/) for study results,
 saved ensemble experiments, and links to the underlying evidence.

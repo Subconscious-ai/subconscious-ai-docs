@@ -94,7 +94,7 @@ The [Causal Fidelity working paper](https://fidelity.subconscious.ai/papers/caus
 estimated choice parameters across 43 studies passing order-invariance design
 filters, and 0.55 across roughly 300 replications. Study-by-study comparisons
 are published openly in the
-[Causal Fidelity Registry](https://fidelity.subconscious.ai/study).
+[Causal Fidelity Registry](https://fidelity.subconscious.ai/).
 
 For any new decision, Subconscious reports the randomized intervention, outcome
 scale, estimator uncertainty interval, population frame, and relevant benchmark
@@ -113,7 +113,7 @@ modeling in [models.subconscious.ai](https://models.subconscious.ai):
   mixed logit) run on every conjoint experiment to quantify heterogeneity and
   estimator agreement with confidence intervals.
 - Published replication evidence lives openly in the
-  [Causal Fidelity Registry](https://fidelity.subconscious.ai/study); study
+  [Causal Fidelity Registry](https://fidelity.subconscious.ai/); study
   design guidance is documented in the
   [business decision matrix](/guides/study-compatibility) and
   [research guides](/guides/research-design), and programmatic access runs

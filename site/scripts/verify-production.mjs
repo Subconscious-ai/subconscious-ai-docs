@@ -15,7 +15,7 @@ const FORBIDDEN_BODY =
 export const PRODUCTION_ROUTES = [
   {path: "/", expected: "Human behavior."},
   {path: "/guides/research-design", expected: "Design your first study"},
-  {path: "/human-baselines", redirectTo: "https://design.subconscious.ai/preview/replication-timeline.html"},
+  {path: "/human-baselines", redirectTo: "https://fidelity.subconscious.ai/"},
   {path: "/human-baselines/hainmueller-immigration-policy", expected: "Hainmueller"},
   {path: "/guides/mcp-server", expected: "Connect through MCP"},
   {path: "/reference/mcp-tools", expected: "Complete input and output contract"},
@@ -53,8 +53,8 @@ async function readRoute({
     if (redirectTo) {
       const location = new URL(response.headers.get("location") ?? url, url);
       location.searchParams.delete("proof");
-      if (response.status !== 307 || location.href !== redirectTo) {
-        throw new Error(`${path}: expected 307 to ${redirectTo}, got ${response.status} ${location.href}`);
+      if (response.status !== 308 || location.href !== redirectTo) {
+        throw new Error(`${path}: expected 308 to ${redirectTo}, got ${response.status} ${location.href}`);
       }
       return "";
     }

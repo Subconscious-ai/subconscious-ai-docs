@@ -15,8 +15,8 @@ for (const {path, expected, redirectTo} of PRODUCTION_ROUTES) {
   assert.ok(body.includes(content), `${path}: build is missing ${JSON.stringify(content)}`);
   if (redirectTo) {
     assert.ok(redirects.some(({source, destination, permanent}) =>
-      source === path && destination === redirectTo && permanent === false),
-    `${path}: expected a temporary redirect to ${redirectTo}`);
+      source === path && destination === redirectTo && permanent === true),
+    `${path}: expected a permanent redirect to ${redirectTo}`);
   }
 }
 console.log(`Verified production content assertions against ${PRODUCTION_ROUTES.length} built routes.`);
