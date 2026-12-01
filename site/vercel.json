@@ -30,8 +30,8 @@
   "redirects": [
     {
       "source": "/human-baselines",
-      "destination": "https://design.subconscious.ai/preview/replication-timeline.html",
-      "permanent": false
+      "destination": "https://fidelity.subconscious.ai/",
+      "permanent": true
     }
   ],
   "cleanUrls": true,

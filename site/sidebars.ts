@@ -43,7 +43,7 @@ const sidebars: SidebarsConfig = {
     {
       type: "link",
       label: "Human baselines",
-      href: "https://design.subconscious.ai/preview/replication-timeline.html",
+      href: "https://fidelity.subconscious.ai/",
     },
     {
       type: "category",

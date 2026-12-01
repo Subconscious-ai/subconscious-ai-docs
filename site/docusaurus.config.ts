@@ -305,7 +305,7 @@ const config: Config = {
           ],
         },
         {
-          href: "https://design.subconscious.ai/preview/replication-timeline.html",
+          href: "https://fidelity.subconscious.ai/",
           label: "Human baselines",
           position: "left",
         },

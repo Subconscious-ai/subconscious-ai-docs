@@ -41,7 +41,7 @@ parameters reaches 0.73 across 43 studies passing order-invariance design
 filters, and 0.55 across roughly 300 replications.
 
 Public study-by-study benchmarks live in the
-[Causal Fidelity Registry](https://fidelity.subconscious.ai/study), alongside
+[Causal Fidelity Registry](https://fidelity.subconscious.ai/), alongside
 documented enterprise case outcomes from
 [Mintel](https://subconscious.ai/new/case-studies/mintel) (0.79 to 0.88
 Jensen-Shannon similarity on demographics-only modeled attribute distributions

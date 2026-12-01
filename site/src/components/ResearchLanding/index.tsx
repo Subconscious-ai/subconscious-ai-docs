@@ -210,7 +210,7 @@ export default function ResearchLanding() {
           <Link to="/concepts/methodology#research-validity-checklist">
             Read the research validity checklist
           </Link>
-          <Link href="https://design.subconscious.ai/preview/replication-timeline.html">
+          <Link href="https://fidelity.subconscious.ai/">
             Explore human-baseline studies
           </Link>
           <p className={styles.caption}>

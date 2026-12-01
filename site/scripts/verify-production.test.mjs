@@ -26,8 +26,8 @@ function successfulFetch(pathOverrides = {}) {
     const path = new URL(url).pathname;
     if (bodies[path] instanceof Response) return bodies[path];
     if (path === "/human-baselines" && !(path in pathOverrides)) {
-      return response("", 307, {
-        location: "https://design.subconscious.ai/preview/replication-timeline.html?proof=" + SHA,
+      return response("", 308, {
+        location: "https://fidelity.subconscious.ai/?proof=" + SHA,
       });
     }
     return response(bodies[path] ?? "missing", bodies[path] ? 200 : 404);
@@ -57,7 +57,7 @@ test("rejects a legacy human-baselines index that still renders the old benchmar
       deploymentEnvironment: "Production",
       deploymentState: "success",
     }),
-    /expected 307 to/,
+    /expected 308 to/,
   );
 });
 
@@ -65,14 +65,14 @@ test("rejects a legacy human-baselines redirect to the wrong page", async () => 
   await assert.rejects(
     verifyProduction({
       fetchImpl: successfulFetch({
-        "/human-baselines": response("", 307, {location: "https://design.subconscious.ai/"}),
+        "/human-baselines": response("", 308, {location: "https://design.subconscious.ai/"}),
       }),
       baseUrl: "https://docs.subconscious.ai",
       expectedRevision: SHA,
       deploymentEnvironment: "Production",
       deploymentState: "success",
     }),
-    /expected 307 to/,
+    /expected 308 to/,
   );
 });
 

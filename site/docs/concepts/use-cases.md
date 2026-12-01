@@ -44,7 +44,7 @@ and CPG · automotive, including electric vehicles · travel and hospitality ·
 telecommunications · energy and utilities.
 
 The academic conjoint literature is largely policy work, which is why the
-[Causal Fidelity Registry](https://fidelity.subconscious.ai/study)
+[Causal Fidelity Registry](https://fidelity.subconscious.ai/)
 covers many policy studies alongside product and pricing trials. The same
 randomized choice designs power commercial pricing, packaging, and positioning
 decisions.
@@ -66,7 +66,7 @@ decisions.
 
 ## Evidence for your domain
 
-The [Causal Fidelity Registry](https://fidelity.subconscious.ai/study)
+The [Causal Fidelity Registry](https://fidelity.subconscious.ai/)
 publishes replicated human choice studies across domains with Spearman rank
 correlations against original human results, so decision-makers can inspect the
 empirical record alongside any experiment.

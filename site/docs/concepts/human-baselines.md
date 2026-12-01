@@ -39,7 +39,7 @@ should be trusted for.
 Use the [methodology](/concepts/methodology) and
 [research design guide](/guides/research-design) to plan a matched comparison.
 Review saved results in the
-[Replication Record](https://design.subconscious.ai/preview/replication-timeline.html).
+[Replication Record](https://fidelity.subconscious.ai/).
 For questions about a specific study, contact
 [support@subconscious.ai](mailto:support@subconscious.ai) with the study,
 population, design and result you want to evaluate.

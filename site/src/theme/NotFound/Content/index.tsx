@@ -35,7 +35,7 @@ export default function NotFoundContent({ className }: Props): React.JSX.Element
                 published endpoint
               </li>
               <li>
-                <Link href="https://design.subconscious.ai/preview/replication-timeline.html">
+                <Link href="https://fidelity.subconscious.ai/">
                   Human baselines
                 </Link>{" "}
                 — replicated studies
