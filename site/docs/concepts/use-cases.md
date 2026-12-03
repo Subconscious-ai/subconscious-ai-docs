@@ -50,9 +50,9 @@ Businesses use these randomized choice designs too. Teams set prices, shape pack
 
 Clear options and real trade-offs lead to useful tests.
 
-- **Define concrete alternatives:** A discrete choice study compares rival offers. It measures how features, prices, and messages affect buyers. Begin with exploratory qualitative research. Use it to build structured conjoint attributes. Make each level a change your team can ship.
-- **Test multi-attribute trade-offs head to head:** Show rival offers side by side. Give buyers a clear opt-out choice. This ties willingness to pay to real buying decisions. Choice shares reflect those decisions too. Stand-alone rating scales do not.
-- **Connect choice models to financial scenarios:** Start with estimated causal utilities. Add the predicted shares. Then add market size and unit costs. Include availability and purchase frequency too. Put these inputs in [models.subconscious.ai](https://models.subconscious.ai). They help project revenue and volume.
+- **Define concrete alternatives:** A discrete choice study compares rival offers to measure how features, prices, and messages move buyers. Start with exploratory interviews to shape structured conjoint attributes. Make every tested level a change your team can ship.
+- **Test multi-attribute trade-offs head to head:** Show rival offers side by side and include a clear opt-out choice. This links willingness to pay and choice shares to real buying choices, unlike stand-alone ratings.
+- **Connect choice models to financial scenarios:** Start from estimated causal utilities and predicted shares, then add market size and unit costs. Include availability and buy rate inside [models.subconscious.ai](https://models.subconscious.ai) to estimate volume and revenue.
 
 ## Evidence for your domain
 

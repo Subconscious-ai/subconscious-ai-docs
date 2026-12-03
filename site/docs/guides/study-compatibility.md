@@ -9,9 +9,7 @@ description: Eight business decisions mapped to research methods, required input
 
 Start with a step you can take. Then pick the study that shows its effect.
 
-The eight decision types match our [business research list](https://subconscious.ai/). Your workflow can join three things. It can use a test and study a fitted model.
-
-It can also use market facts that you supply. You cannot swap these method names as API settings. Check [run support](#execution-compatibility) before you set up a run.
+The eight decision types match our [business research list](https://subconscious.ai/). Your workflow can join an experiment, a fitted model, and market facts that you supply. You cannot swap these method names as API settings. Check [run support](#execution-compatibility) before you set up a run.
 
 ## Eight decisions, eight answer shapes
 
@@ -68,9 +66,9 @@ Set the rule for your choice. Name the proof that would change your mind. Use th
 
 - **Supplied designs:** `pre_cooked_attributes_and_levels_lookup` locks the attribute levels that you send. Set `null_levels: false` so no `Not available` level gets added. This is separate from `add_neither_option`. That field controls the choice-task opt-out.
 - **Response format:** `discrete` records a choice. `probabilistic` asks for a probability split. Neither setting makes a special best-worst tool. Neither makes a full-ranking or quantity/frequency tool.
-- **Population:** Pick a supported population mode first. Then add modeled traits. A modeled trait adds detail to respondents. It does not prove behavior-based recruitment. See [Design a population](/guides/design-a-population).
-- **Repeat runs:** Keep the actual design and population settings. Keep the seeds, model, run ID, and artifacts too. Use [reproducible run controls](/guides/reproducible-runs) for paired tests. Repeating a setup does not preserve accuracy over time.
-- **Uncertainty:** Keep three things apart. First, a confidence interval applies to an estimated effect. Second, respondent utilities can differ. Third, a calibrated forecast has its own uncertainty. The run's `confidence_level` is a summary label based on model fit. If you set that field at launch, it does not set the interval's confidence level. It does not guarantee accuracy.
+- **Population:** Pick a supported population mode first, then add modeled traits. Modeled traits add respondent detail, not verified behavioral recruitment. See [Design a population](/guides/design-a-population).
+- **Repeat runs:** Keep the actual design, population settings, seeds, model, run ID, and artifacts. Use [reproducible run controls](/guides/reproducible-runs) for paired tests. Repeating a setup does not guarantee accuracy over time.
+- **Uncertainty:** Keep effect confidence intervals, variation across respondent utilities, and calibrated forecast uncertainty separate. The run's `confidence_level` reflects model fit. Setting it at launch does not set an interval's confidence level or guarantee accuracy.
 
 ### Read the analysis contract {#read-the-analysis-contract}
 

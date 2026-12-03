@@ -82,8 +82,7 @@ Read the evidence in a fixed order before you choose an action. Open **Analytics
 
 1. **Experiment Summary.** Check that the question, population, location, year,
 sample, and choice task match your plan. The current production view puts these details at the top of **Attribute Importance**.
-2. **Attribute Importance.** Find which attributes moved modeled choice most in
-this design, then read feature-level effects and willingness to pay. Read each effect against the declared baseline. Use willingness to pay only when the price coefficient has the expected direction. Feature and price coefficients must also share a valid scale.
+2. **Attribute Importance.** See which attributes moved modeled choice most in this design, then read feature-level effects and willingness to pay against the declared baseline. Check that feature and price coefficients share a valid scale and expected price sign before using willingness to pay.
 3. **Market Simulation.** Compare only feasible products that can be built and
 sold. Leave out product bundles that cannot be built or sold.
 4. **Diverse Preferences.** Find segments whose choices move against the average.

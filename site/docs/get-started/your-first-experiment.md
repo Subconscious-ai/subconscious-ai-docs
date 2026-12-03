@@ -11,7 +11,7 @@ This page helps you judge the answer from your first run. The [Quickstart](/get-
 
 The run builds the test, collects simulated answers, and saves the estimated effects.
 
-1. **Design.** We turn your research question into attributes and levels. Attributes are the features being tested. Levels are the values each attribute can take. We then build an orthogonal, blocked design matrix of choice tasks.
+1. **Design.** We turn your research question into tested features (attributes) and their values (levels), then build an orthogonal, blocked design matrix of choice tasks.
 2. **Population.** We build the synthetic respondent population from your explicit population selection.
 3. **Execution.** The simulated respondents complete these choice tasks.
 4. **Estimation.** We fit 3 models: OLS, conditional logit, and a hierarchical Bayes mixed logit. We write the resulting effects to the run.
@@ -24,7 +24,9 @@ Use 3 checks before you act on a finding.
 
 **Check the artifacts.** If a run reports `finished` without artifacts, it did not succeed. See [Poll a run](/guides/poll-a-run).
 
-**Check the attributes.** Two attributes with nearly the same meaning split their effects. Both can then look weak. If a level makes no sense, respondents avoid it. That result gives you nothing useful to act on.
+**Check the attributes.** Two attributes with nearly the same meaning split their effects, so both can look weak.
+
+If a level makes no sense, respondents avoid it. That result gives you nothing useful to act on.
 
 **Compare the estimators.** Agreement checks consistency in the modeled data. It does not prove that the effect applies to human behavior. If the estimates disagree, look closer before you act.
 
