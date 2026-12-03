@@ -3,21 +3,19 @@ id: use-cases
 title: Use cases
 description: "What teams run causal experiments for: pricing, product design, positioning, policy, retention, and the industries where the shape recurs."
 ---
-
 # Use cases
 
-Causal experiments answer one shape of question: given a set of options, which
-features change the decision, and by how much. That shape recurs across
-domains, which is why the same platform serves a pricing question and a vaccine
-acceptance study.
+Causal experiments show what changes a choice. They measure the size of each change. Start with a set of options. Test which features drive the decision.
 
-Use the [eight-decision study matrix](/guides/study-compatibility) to select a
-method and define the required inputs and outputs. Read
-[Causal and prospective analytics](/concepts/prospective-analytics) to see how
-the fitted model supports decisions before a price change, product launch, or
-competitive response.
+This design works in many fields. One platform can test prices. It can also study vaccine acceptance.
+
+Pick a study design with the [eight-decision study matrix](/guides/study-compatibility). It lists each input and output you need. Read [Causal and prospective analytics](/concepts/prospective-analytics) next. It shows how the fitted model guides choices.
+
+Use it before a price change. Use it before a product launch too. It also helps you plan for a rival's response.
 
 ## What teams run
+
+Teams test rival offers to find what drives each choice.
 
 | Area | Questions it answers |
 | --- | --- |
@@ -38,35 +36,26 @@ competitive response.
 
 ## Where it is used
 
-Market research · retail and e-commerce · technology and SaaS · media and
-entertainment · financial services and fintech · education and EdTech · FMCG
-and CPG · automotive, including electric vehicles · travel and hospitality ·
-telecommunications · energy and utilities.
+These studies serve teams in many fields.
 
-The academic conjoint literature is largely policy work, which is why the
-[Causal Fidelity Registry](https://fidelity.subconscious.ai/)
-covers many policy studies alongside product and pricing trials. The same
-randomized choice designs power commercial pricing, packaging, and positioning
-decisions.
+Teams in market research, retail, and e-commerce use them. So do teams in technology, SaaS, media, and entertainment. Others work in financial services, fintech, education, and EdTech. FMCG and CPG teams use them.
+
+So do automotive teams, including electric vehicle teams. Travel and hospitality teams use them. So do telecommunications, energy, and utilities teams.
+
+Most academic conjoint work focuses on policy. So the [Causal Fidelity Registry](https://fidelity.subconscious.ai/) includes many policy studies. It also has product and pricing trials.
+
+Businesses use these randomized choice designs too. Teams set prices, shape packages, and position products with them.
 
 ## Designing decisive studies
 
-- **Define concrete alternatives:** A discrete choice study measures how buyers
-  weigh competing features, prices, and messages. Pair exploratory qualitative
-  discovery with structured conjoint attributes so every level reflects an action
-  the team can ship.
-- **Test multi-attribute trade-offs head to head:** Include competing offers and
-  an explicit opt-out option so willingness to pay and choice shares reflect
-  real market decisions rather than isolated rating scales.
-- **Connect choice models to financial scenarios:** Pair estimated causal
-  utilities and predicted shares with market size, availability, purchase
-  frequency, and unit costs inside
-  [models.subconscious.ai](https://models.subconscious.ai) when projecting revenue
-  and volume outcomes.
+Clear options and real trade-offs lead to useful tests.
+
+- **Define concrete alternatives:** A discrete choice study compares rival offers to measure how features, prices, and messages move buyers. Start with exploratory interviews to shape structured conjoint attributes. Make every tested level a change your team can ship.
+- **Test multi-attribute trade-offs head to head:** Show rival offers side by side and include a clear opt-out choice. This links willingness to pay and choice shares to real buying choices, unlike stand-alone ratings.
+- **Connect choice models to financial scenarios:** Start from estimated causal utilities and predicted shares, then add market size and unit costs. Include availability and buy rate inside [models.subconscious.ai](https://models.subconscious.ai) to estimate volume and revenue.
 
 ## Evidence for your domain
 
-The [Causal Fidelity Registry](https://fidelity.subconscious.ai/)
-publishes replicated human choice studies across domains with Spearman rank
-correlations against original human results, so decision-makers can inspect the
-empirical record alongside any experiment.
+Check your field's evidence in the [Causal Fidelity Registry](https://fidelity.subconscious.ai/). It shares replicated human choice studies from many fields. Each study reports Spearman rank correlations.
+
+The scores compare test ranks with the original human results. Decision-makers can check this record next to any experiment.

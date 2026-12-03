@@ -3,13 +3,9 @@ id: how-it-works
 title: How it works
 description: Synthetic respondents, causal experimental design, and where Subconscious.ai fits against traditional market research.
 ---
-
 # How it works
 
-Traditional causal market research is slow and expensive because recruiting
-humans is slow and expensive. Subconscious.ai replaces the recruited panel with
-simulated respondents, and keeps the experimental design and statistics
-unchanged.
+Subconscious.ai cuts the time and cost of causal market research. Recruiting people makes the old way slow and costly. We use simulated respondents in place of a recruited panel. The test design and stats stay the same.
 
 ```mermaid
 flowchart LR
@@ -24,58 +20,48 @@ flowchart LR
 
 ## The four parts
 
-**Synthetic respondents.** AI-generated respondent profiles, built to be
-demographically representative rather than convenient. Because the population
-is constructed rather than recruited, it does not suffer from self-selection
-bias or oversampling of whoever answers surveys.
+Four parts turn your question into a controlled causal test.
 
-**Causal experimental design.** Every study is a randomised discrete choice
-experiment. Randomisation is what licenses causal claims: attributes vary
-independently of one another, so an effect can be attributed to the attribute
-rather than to what it correlates with.
+**Synthetic respondents.** We use AI to make respondent profiles. We build the group to match the population. We do not pick easy-to-reach groups alone.
 
-![Causation cannot be pinned down by correlation alone; a controlled experiment can](/img/memes/causation-r2-controlled-experiment.png)
+This stops self-selection bias. It also stops oversampling of people who answer surveys.
 
-Correlational work can rule things in. Only a randomised design rules things
-out.
+**Causal experimental design.** Each study is a randomized discrete choice experiment. Random assignment lets us make causal claims.
 
-![xkcd 925: correlation between cancer incidence and cell phone users](/img/memes/xkcd-cell-phones-cancer.png)
+Each attribute changes on its own. So we can tie an effect to that attribute. We can rule out things that move with it.
+
+![Correlation alone cannot show cause. A controlled test can.](/img/memes/causation-r2-controlled-experiment.png)
+
+Correlation can point to a cause. Only a randomized design can rule out other causes.
+
+![xkcd 925: cancer rates and cell phone use correlate](/img/memes/xkcd-cell-phones-cancer.png)
 
 <small>xkcd 925, Randall Munroe, CC BY-NC 2.5.</small>
 
+**Interactive design.** You give us a question. Our platform suggests attributes, levels, and respondent instructions. You check and fix them before the run.
 
-**Interactive design.** You supply a question; the platform proposes
-attributes, levels, and respondent instructions, and you correct them before
-running.
-
-**Automation.** Design, execution, and analysis run without a human in the
-loop, which is where the cost and time reduction comes from.
+**Automation.** Our system runs the design, the test, and the analysis. No person is in the loop. This is what cuts cost and time.
 
 ## What is genuinely different
 
+We run a well-built test on a simulated group that matches the population. It reproduces effects found in human studies. This claim can be tested, and we test it.
 
+![A talk shows statistics inside machine learning, then artificial intelligence](/img/memes/statistics-ml-ai.png)
 
-![Statistics, framed as machine learning, framed as artificial intelligence, to an audience](/img/memes/statistics-ml-ai.png)
-
-The claim is not that a language model can guess what people want. It is that a
-well-specified experiment run against a representative simulated population
-reproduces the effects measured in human studies: a claim that is testable,
-and tested. See [Human baselines](/concepts/human-baselines).
+Asking a language model to guess what people want is a different claim. Our test checks measured effects against human studies. See [Human baselines](/concepts/human-baselines).
 
 ## How it compares to surveys and forecasts
 
-Traditional surveys recruit human panels and gather stated opinions weeks after
-the question is asked. Persona chatbots generate unrandomized conversational text
-without experimental controls. Subconscious.ai replaces both with randomized
-discrete choice experiments executed on demographically specified simulated
-buyer populations.
+Subconscious.ai uses randomized discrete choice experiments on simulated buyers. They replace both surveys and persona chatbots.
 
-Conjoint experiments estimate causal parameter effects (AMCEs, attribute importance, and,
-when a price attribute is included, willingness to pay) with confidence intervals
-using the same estimators applied to human conjoint data. When a decision requires
-revenue, cost, or scenario modeling, teams pair estimated choice shares and
-utilities with Monte Carlo financial modeling at
-[models.subconscious.ai](https://models.subconscious.ai). Review
-study-by-study replication proof in the
-[Causal Fidelity Registry](https://fidelity.subconscious.ai/) and the
-[buyer validation guide](https://subconscious.ai/blog/methods-and-validation/synthetic-respondent-validation-against-human-studies).
+Old surveys recruit human panels. They gather stated opinions weeks after the question is asked. Persona chatbots make unrandomized chat text. They have no test controls.
+
+Each of our studies uses a simulated buyer group. We set its demographic traits.
+
+Conjoint experiments estimate causal parameter effects. The estimates come with confidence intervals. The outputs include AMCEs and attribute importance.
+
+A price attribute also lets us estimate willingness to pay. We use the same estimators used for human conjoint data.
+
+Some choices need revenue, cost, or scenario modeling. Teams then add Monte Carlo financial modeling. They pair it with estimated choice shares and utilities at [models.subconscious.ai](https://models.subconscious.ai).
+
+See study-by-study replication proof in the [Causal Fidelity Registry](https://fidelity.subconscious.ai/). See the [buyer validation guide](https://subconscious.ai/blog/methods-and-validation/synthetic-respondent-validation-against-human-studies).

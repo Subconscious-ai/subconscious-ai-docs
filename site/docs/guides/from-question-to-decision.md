@@ -3,24 +3,17 @@ id: from-question-to-decision
 title: From question to decision
 description: Design, run, and interpret one conjoint experiment in Holodeck or through the API.
 ---
-
 # From question to decision
 
-The useful output of an experiment is a decision, not a dashboard. This guide
-follows the current Holodeck journey from a business question to a bounded
-recommendation, using a premium smartphone choice as the running example.
+Use each experiment to reach a decision with clear limits. A dashboard alone does not supply that decision. This guide shows the current Holodeck path from a business question to a bounded recommendation. The example is a premium smartphone choice.
 
-For the full range of pricing, product, shelf, volume, message, segmentation,
-and competitive questions, use the
-[study compatibility matrix](/guides/study-compatibility).
+Check the [study compatibility matrix](/guides/study-compatibility) for pricing, product, shelf, volume, message, segmentation, and competitive questions.
 
-The same journey was used for the Antler hackathon. The workflow below replaces
-that walkthrough's older requests and fixed waits with the current product and
-API contracts.
+The Antler hackathon followed this same path. The steps below use current product and API contracts. They replace the older requests and fixed waits in that walkthrough.
 
 ## Start with the decision
 
-Write down five things before opening Holodeck:
+Set the decision before you open Holodeck. Write down these five things:
 
 | Question | Smartphone example |
 | --- | --- |
@@ -30,111 +23,85 @@ Write down five things before opening Holodeck:
 | What alternatives are in scope? | The proposed product and current flagship competitors |
 | What evidence would change the decision? | A predeclared effect direction and threshold that holds across estimators and relevant segments |
 
-Now state one choice question:
+Then write one choice question:
 
-> When choosing a premium smartphone, how do buyers weigh price, camera,
+> For a premium smartphone purchase, how do buyers trade off price, camera,
 > processor, battery, display, and weight?
 
-This is narrower than “What do people want in a phone?” It names a decision,
-the chooser, and the trade-offs the experiment can vary.
+A broad question such as “What do people want in a phone?” gives less direction. Name the decision, the person choosing, and the trade-offs the experiment can change.
 
 ## Build the experiment in Holodeck
 
-Open **[Holodeck](https://app.subconscious.ai/ideation)** and follow the five
-steps shown in the experiment builder.
+The five builder steps turn your choice question into a test. Open **[Holodeck](https://app.subconscious.ai/ideation)** and complete the steps in the experiment builder.
 
 ### 1. Why: What do you want to learn?
 
-Enter the choice question. Use **Check suitability** before continuing.
+Enter your choice question, then use **Check suitability** before continuing.
 
-The question drives the generated attributes, respondent instruction, and
-outcome. If it does not name a choice, stop and rewrite it.
+Your question controls the attributes Holodeck generates, the respondent instruction, and the outcome. Stop and rewrite any question that lacks a choice.
 
 ### 2. When/where: Time and location
 
-Choose the country, year, and states when applicable. These values define the
-context respondents should use and the demographic data available to the
-population builder.
+Choose the country and year. Add states where they apply. These choices set the context for respondents. They also set which demographic data the population builder can use.
 
-Do not choose a location merely because it is large. Choose it because the
-people in that market face the decision you are studying.
+Pick the market because its people face your decision. Size alone is a poor reason to pick a location.
 
 ### 3. Who: Who are you studying?
 
-Use **Define characteristics** for demographic boundaries, **US Based
-Population Group** for a reusable named group, or **Upload Population** when
-you have an approved first-party audience.
+Use **Define characteristics** to set demographic boundaries. Choose **US Based Population Group** for a named group you can reuse. Use **Upload Population** for an approved first-party audience.
 
-Keep only traits that could plausibly change the choice. Validate a targeted
-population before launch. Check both that the requested simulated record count
-can be generated and that the population fits the decision.
+Keep only traits that could reasonably change the choice. Validate a targeted population before launch. Confirm that Holodeck can generate the requested simulated record count. Also confirm that the population fits the decision.
 
 ### 4. What: Features to test
 
-Review every generated attribute and level.
+Review each generated attribute and every level.
 
-- Each attribute should represent one distinct trade-off.
-- Each level should be realistic and mutually exclusive within its attribute.
-- Price should use the units and range the decision owner can act on.
-- Include an opt-out when choosing none is realistic.
-- Remove an attribute if its result would not change the decision.
+- Give each attribute one clear trade-off.
+- Keep levels realistic, with no overlap inside an attribute.
+- Set price units and a range that the decision owner can act on.
+- Add an opt-out if buyers can realistically choose none.
+- Drop any attribute whose result could not change the decision.
 
-For the smartphone example, “processor performance” and “thermal management”
-may need separate operational definitions. Leaving them as overlapping labels
-would make their effects hard to interpret.
+For the smartphone example, “processor performance” and “thermal management” may need separate operational definitions. Clear effects become hard to read if the labels overlap.
 
 ### 5. Settings: Experiment configuration
 
-Use the default settings unless the research question gives you a reason to
-change them. Review the respondent count, tasks per respondent, privacy, model,
-and any advanced settings before selecting **Run experiment**.
+Keep the default settings unless your research question calls for a change. Before you select **Run experiment**, review the respondent count, tasks per respondent, privacy, model, and any advanced settings.
 
-The smallest run still costs time and money. Record the decision rule and
-analysis plan before launch, while you cannot yet optimize them around the
-result.
+Even the smallest run uses time and money. Record the decision rule and analysis plan before launch. Set them before results can shape those choices.
 
 ## Run and verify
 
-After launch, Holodeck opens **Experiment Results**. A successful result should
-show respondents, tasks per respondent, sample size, variance explained, and
-an **Analytics Studio** link.
+A successful run must show the expected results and artifacts. After launch, Holodeck opens **Experiment Results**. A successful result should show respondents, tasks per respondent, sample size, variance explained, and an **Analytics Studio** link.
 
-A terminal label alone is insufficient. For API runs, verify that the expected
-artifacts exist. See [Poll a run](/guides/poll-a-run).
+A terminal label alone does not prove success. For API runs, check that all expected artifacts exist. See [Poll a run](/guides/poll-a-run).
 
 ## Read the result in decision order
 
-Open **Analytics Studio** and read the evidence in this order:
+Read the evidence in a fixed order before you choose an action. Open **Analytics Studio** and use this order:
 
-1. **Experiment Summary.** Confirm the question, population, location, year,
-   sample, and choice task match the plan. In the current production view,
-   these details appear at the top of **Attribute Importance**.
-2. **Attribute Importance.** Identify which attributes moved modeled choice
-   most within this design. Then read its feature-level effects and
-   willingness-to-pay sections. Effects are relative to the declared baseline.
-   Use willingness to pay only when the price coefficient has the expected
-   direction and the feature and price coefficients share a valid scale.
-3. **Market Simulation.** Compare feasible products, not imaginary bundles that
-   cannot be built or sold.
-4. **Diverse Preferences.** Look for segments that move against the average.
-5. **Segmentation.** When available, check whether the proposed action still
-   makes sense for each decision-relevant segment.
+1. **Experiment Summary.** Check that the question, population, location, year,
+sample, and choice task match your plan. The current production view puts these details at the top of **Attribute Importance**.
+2. **Attribute Importance.** See which attributes moved modeled choice most in this design, then read feature-level effects and willingness to pay against the declared baseline. Check that feature and price coefficients share a valid scale and expected price sign before using willingness to pay.
+3. **Market Simulation.** Compare only feasible products that can be built and
+sold. Leave out product bundles that cannot be built or sold.
+4. **Diverse Preferences.** Find segments whose choices move against the average.
+5. **Segmentation.** When available, check that the proposed action still makes
+sense for each segment tied to the decision.
 
-Do not turn the largest bar into the recommendation. Combine effect size,
-uncertainty, feasibility, segment variation, and the cost of acting.
+The largest bar alone does not make the recommendation. Weigh effect size, uncertainty, feasibility, segment variation, and the cost of acting.
 
 ## Choose the matching analysis
 
-Use Analytics Studio or the [customer MCP tools](/reference/mcp-tools) for
-analysis of a completed run. Read preference share as a comparison within the
-submitted choice set, price simulations as conditional trade-offs, and
-willingness to pay only on a verified monetary scale. These outputs can inform
-prospective decisions; a market-demand forecast additionally requires external
-calibration and the relevant market inputs. Follow the
-[forecast requirements](/guides/study-compatibility#turn-a-scenario-into-a-prospective-forecast)
-and check respondent variation before relying on an average.
+Match each output to the decision it can support. Use Analytics Studio or the [customer MCP tools](/reference/mcp-tools) to analyze a completed run.
+
+Read preference share as a comparison inside the submitted choice set. Treat price simulations as conditional trade-offs. Use willingness to pay only on a verified monetary scale.
+
+These outputs can guide future decisions. A market-demand forecast also needs external calibration and the relevant market inputs. Follow the [forecast requirements](/guides/study-compatibility#turn-a-scenario-into-a-prospective-forecast). Check respondent variation before you rely on an average.
 
 ## The same path through the API
+
+The API follows the same path from setup to decision.
 
 | Holodeck step | API contract |
 | --- | --- |
@@ -146,12 +113,10 @@ and check respondent variation before relying on an average.
 | Run | Create the experiment and [poll the run](/guides/poll-a-run) |
 | Decide | Retrieve the run; inspect its evidence in Analytics Studio or through MCP |
 
-For a complete executable client, see
-[Run an experiment in Python](/guides/python-workflow).
+See [Run an experiment in Python](/guides/python-workflow) for a complete client you can run.
 
 ## Make the decision
 
-Before treating the output as decision evidence, run the canonical
-[research validity checklist](/concepts/methodology#research-validity-checklist).
-If a check fails, revise and rerun the design. Do not repair weak evidence by
-adding confidence to the prose.
+Use the output as decision evidence only after it passes validity checks. Before you use the output, run the canonical [research validity checklist](/concepts/methodology#research-validity-checklist).
+
+If a check fails, revise the design and run it again. Never hide weak evidence with more confident prose.

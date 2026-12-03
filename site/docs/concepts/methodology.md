@@ -3,128 +3,101 @@ id: methodology
 title: Methodology
 description: "How Subconscious.ai designs conjoint experiments and estimates effects: orthogonal designs, AMCEs, and the three estimators applied to every run."
 ---
-
 # Methodology
 
-A Subconscious.ai experiment is a discrete choice experiment (a conjoint
-study), run against simulated respondents rather than recruited humans. The
-statistical machinery is the same one used for human conjoint data.
+Subconscious.ai tests choice with simulated respondents. Each test is a discrete choice experiment. This is also called a conjoint study.
 
-The [study matrix](/guides/study-compatibility) maps this choice-model foundation
-and other study workflows to eight business decisions. For its role in testing
-actions before a launch or price change, see
-[Causal and prospective analytics](/concepts/prospective-analytics).
+It uses simulated respondents instead of recruited humans. The statistical methods match those used for human conjoint data.
+
+The [study matrix](/guides/study-compatibility) links choice models to eight business decisions. It also maps other study work to those decisions. For tests before a launch or price change, see [Causal and prospective analytics](/concepts/prospective-analytics).
 
 ## Experimental design
 
-An experiment describes a set of **attributes** (the features under study) and
-their **levels** (the values each feature can take). From these the platform
-builds a **design matrix**: each row is one choice task, and each task presents
-a respondent with several complete profiles.
+The design makes balanced choice tasks from features and values.
 
-The design is orthogonal and blocked:
+An experiment lists **attributes**. These are the features under study. It also lists their **levels**. These are the values each feature can take.
 
-- **Orthogonal**: attribute levels vary independently of one another, so the
-  effect of each attribute can be estimated separately rather than being
-  confounded with its neighbours.
-- **Blocked**: the full set of tasks is partitioned so no single respondent
-  answers all of them, while the design as a whole remains balanced.
+The platform builds a **design matrix** from them. Each row is one choice task. Each task shows one respondent several complete profiles.
 
-Levels are shuffled and profiles are randomised per respondent, with seeded
-randomness so a run can be reproduced.
+Two rules shape the design:
+
+- **Orthogonal**: Attribute levels change independently. The platform can estimate each effect by itself. This keeps it separate from nearby effects.
+- **Blocked**: The platform splits all tasks across respondents. No respondent answers every task. The full design stays balanced.
+
+The platform shuffles levels for each respondent. It also randomizes profiles for each respondent. Seeded randomness lets you reproduce a run.
 
 ## What gets estimated
 
-The headline quantity is the **AMCE**, the average marginal component effect:
-the average change in the probability that a profile is chosen when one
-attribute moves from its baseline level to another, averaged over the design's
-distribution of the other attributes. Under the randomized design's
-identification assumptions, an AMCE is a causal estimate within the experiment.
-See [Hainmueller, Hopkins and Yamamoto (2014)](https://doi.org/10.1093/pan/mpt024)
-for the estimand and assumptions.
+The **AMCE** is the main estimate. It shows how one attribute changes choice. AMCE means average marginal component effect.
 
-Derived quantities include:
+It compares a baseline level with another level. Then it measures the change in a profile's chance of choice. The AMCE averages this change. The average uses the design's distribution of the other attributes.
 
-- **Importance**: how much an attribute moves choice relative to the others.
-- **Willingness to pay**: an effect expressed in the units of a price
-  attribute, when the design includes one.
-- **Market share simulation**: predicted shares for a set of competing
-  profiles.
+The randomized design has identification assumptions. When they hold, the AMCE is causal within the experiment. See [Hainmueller, Hopkins and Yamamoto (2014)](https://doi.org/10.1093/pan/mpt024) for the estimand and assumptions.
+
+Other estimates include:
+
+- **Importance**: How much an attribute changes choice. This is relative to the other attributes.
+- **Willingness to pay**: An effect stated in price attribute units. This applies when the design includes a price attribute.
+- **Market share simulation**: Predicted shares for a set of competing profiles.
 
 ## Estimators
 
-Three estimators run on every successful conjoint survey:
+Every successful conjoint survey runs three estimators. Their agreement helps you check the result.
 
-1. **OLS**: a linear probability model. Fast, and a useful sanity check.
-2. **Conditional (multinomial) logit**: the standard discrete choice model,
-   estimating utilities over the choice set.
-3. **Hierarchical Bayes mixed logit**: estimated by MCMC, allowing
-   preferences to vary across respondents rather than assuming one shared
-   taste vector. This is what supports segment-level and mindset analysis.
-
-
+1. **OLS**: A linear probability model. It is fast. It gives a useful sanity check.
+2. **Conditional (multinomial) logit**: The standard discrete choice model. It estimates utilities across the choice set.
+3. **Hierarchical Bayes mixed logit**: MCMC estimates this model. Preferences can vary across respondents. It avoids one shared taste vector for everyone. This supports segment-level and mindset analysis.
 
 ![Statistician asking a t-distribution why it cannot just be normal](/img/memes/t-distribution.png)
 
-Reporting several estimators is deliberate. Agreement between them is evidence
-the result is not an artefact of one model's assumptions; disagreement is a
-signal to look harder before acting on the finding.
+We report all three on purpose. Agreement is evidence against an artifact from one model's assumptions. Disagreement tells you to look closer before acting.
 
 ## Validation
 
-Simulated respondents are only useful if they behave like the humans they
-stand in for. The platform is validated by replicating published human
-conjoint studies and comparing effect estimates against the original results.
-See [Human baselines](/concepts/human-baselines).
+We validate the platform against published human conjoint studies. We repeat those studies. Then we compare effect estimates with the original results.
+
+This tests whether simulated respondents behave like the humans they represent. See [Human baselines](/concepts/human-baselines).
 
 ## Reading a result honestly
 
-- An AMCE is an average. A large average effect can hide a segment that moves
-  the other way; look at the mixed logit output before assuming uniformity.
+Check averages, intervals, baselines, and scope before you act.
+
+- An AMCE is an average. A large average can hide a segment moving the other way. Check the mixed logit output before you assume uniformity.
 
 ![Point estimate as Barbie, confidence interval as Oppenheimer](/img/memes/point-estimate-vs-confidence-interval.png)
 
-A point estimate on its own is a decoration. The interval is the finding.
+A point estimate alone is decoration. The interval is the finding.
 
-- Effects are defined relative to a baseline level. Changing the baseline
-  changes the numbers without changing the underlying preference.
-- The experiment measures choice among the profiles you specified. It says
-  nothing about options you did not put in the design.
+- Each effect is relative to a baseline level. A new baseline changes the numbers. The underlying preference stays the same.
+- The experiment measures choice among the profiles you specified. It says nothing about options outside the design.
 
-## Research validity checklist
+## Research validity checklist {#research-validity-checklist}
 
-Use four checks before taking a result into a product or market decision.
+Run four checks before a result guides a product or market decision.
 
 **Decision validity**
 
-- The experiment names the decision, chooser, alternatives, and outcome.
-- The planned action and success threshold were set before the result was seen.
+- Each study states its decision and its chooser. It also states the alternatives and the outcome.
+- Set the planned action and success threshold first. Do this before seeing the result.
 
 **Design validity**
 
-- Attributes are distinct and actionable.
-- Levels are plausible, mutually exclusive within an attribute, and cover the
-  range the decision owner can use.
-- The baseline and opt-out reflect a real choice.
+- Each attribute is distinct and supports an action.
+- Levels must be plausible. Within an attribute, they must be mutually exclusive. They must cover the range the decision owner can use.
+- The baseline and opt-out must reflect a real choice.
 
 **Estimation validity**
 
-- The run produced its expected artifacts.
-- The result reports the design and population that were approved before
-  launch.
-- Effects are read with uncertainty, relative to their baselines.
-- OLS, conditional logit, and hierarchical Bayes estimates broadly agree, or
-  their disagreement is investigated.
-- Segment-level effects are checked before using an average as a universal
-  claim.
+- Check that the run made every expected artifact.
+- The report lists the approved design and population. Both were approved before launch.
+- Read effects with uncertainty and against their baselines.
+- Check that OLS, conditional logit, and hierarchical Bayes estimates broadly agree. Investigate any disagreement.
+- Check segment-level effects first. Then decide if an average supports a universal claim.
 
 **External validity**
 
-- The population faces the decision in the stated time and place.
-- Simulated choice is described as simulated choice, not observed sales,
-  prevalence, or recruitment yield.
-- Market simulations contain feasible products and only support comparisons
-  among the submitted alternatives.
+- The population faces the decision at the stated time and place.
+- Describe the output as simulated choice. Do not call it observed sales, prevalence, or recruitment yield.
+- Market simulations must contain feasible products. They support comparisons only among the submitted alternatives.
 
-See [From question to decision](/guides/from-question-to-decision) for the
-operational workflow that applies this checklist.
+See [From question to decision](/guides/from-question-to-decision) for the workflow that applies this checklist.

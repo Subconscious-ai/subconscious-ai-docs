@@ -3,25 +3,21 @@ id: python-workflow
 title: Run an experiment in Python
 description: Supply a reviewed design, launch once, poll its run ID, and retrieve the run with Python.
 ---
-
 # Run an experiment in Python
 
-This workflow uses the supported customer API. Install `httpx` and set
-`SUBCONSCIOUS_TOKEN` in your environment using the
-[authentication guide](/get-started/authentication).
+Use the supported customer API for this Python workflow. Install `httpx`, then set `SUBCONSCIOUS_TOKEN` in your environment. Follow the [authentication guide](/get-started/authentication) to set it up.
 
-## Review the design
+## Check the design
 
-The example compares smartphone price, battery life and warranty. Replace these
-illustrative levels with feasible alternatives for your decision. The US adult
-selection is a starting population, not a claim that its respondents are smartphone
-buyers. See [Design a population](/guides/design-a-population).
+Check the design and use options that fit your decision. The example varies smartphone price, battery life, and warranty. Replace the sample levels with options that work for your decision.
 
-Sending the launch request starts a real experiment. Review the configuration
-before running the script. For a guided draft and approval step, use
-[Holodeck](https://app.subconscious.ai/ideation) or [MCP](/guides/mcp-server).
+US adults form the starting population here. This choice makes no claim that the respondents buy smartphones. Read [Design a population](/guides/design-a-population) for help with this choice.
 
-## Launch once and retain the run ID
+Your script starts a real experiment when it sends the launch request. Check the full configuration before you run it. Use [Holodeck](https://app.subconscious.ai/ideation) or [MCP](/guides/mcp-server) for a guided draft and approval step.
+
+## Launch once and save the run ID
+
+Launch one time, and save the returned run ID.
 
 ```python
 import json
@@ -75,18 +71,14 @@ with httpx.Client(base_url=BASE_URL, headers=headers, timeout=300.0) as client:
     Path("subconscious-result.json").write_text(json.dumps(details, indent=2))
 ```
 
-The script deliberately does not retry the launch. If that request times out
-before returning an ID, reconcile the submission in Holodeck or with
-[support@subconscious.ai](mailto:support@subconscious.ai) before launching again.
-If polling times out, resume from the saved run ID. Do not rerun the launch block.
+The script will not retry the launch. If the launch times out before you get an ID, check the submission first. Use Holodeck or [support@subconscious.ai](mailto:support@subconscious.ai) to check it before you launch again.
 
-## Inspect the evidence
+If polling times out, resume with the saved run ID. Do not run the launch block again.
 
-A `finished` status does not establish that all expected results exist. Review
-the returned run and its available artifacts in Analytics Studio, or use the
-[customer MCP tools](/reference/mcp-tools) to discover and read authorized run
-artifacts. The run response is not a universal analytics table with fixed columns.
+## Check the evidence
 
-For terminal states and retryable missing records, see
-[Poll a run](/guides/poll-a-run). For effect interpretation, see
-[Methodology](/concepts/methodology).
+Check the run and its artifacts before you treat the results as complete. A `finished` status alone cannot confirm that every expected result exists.
+
+Open the returned run and its available artifacts in Analytics Studio. Or use the [customer MCP tools](/reference/mcp-tools) to find and read authorized run artifacts. Run responses have no shared analytics table or fixed column set.
+
+Read [Poll a run](/guides/poll-a-run) for terminal states and missing records that you can retry. Read [the methods guide](/concepts/methodology) to interpret the effects.
