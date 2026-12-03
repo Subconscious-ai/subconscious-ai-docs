@@ -14,8 +14,6 @@ Use our data
 
 <https://api.wandb.ai/links/why-earth/iifkaaj2>
 
-$$
-r_{s} = .7884, p = .0004
-$$
+$$ r_{s} = .7884, p = .0004 $$
 
 <figure><img src="/assets/n4myNprvyffMe99S1S9v-Luthi2011Coefficient_Rank.svg" alt=""><figcaption></figcaption></figure>

@@ -14,8 +14,6 @@ Use our data
 
 <https://api.wandb.ai/links/why-earth/umlb69ur>
 
-$$
-r_{s} = .5406,   p < .001
-$$
+$$ r_{s} = .5406,   p < .001 $$
 
 <figure><img src="/assets/KsAghhQblgnADTW43Zdb-image.png" alt=""><figcaption></figcaption></figure>

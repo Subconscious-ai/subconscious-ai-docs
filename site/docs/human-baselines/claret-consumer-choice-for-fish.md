@@ -14,8 +14,6 @@ Explore our data
 
 <https://api.wandb.ai/links/why-earth/g64c671m>
 
-$$
-r_{s} = .9442, p = .0002
-$$
+$$ r_{s} = .9442, p = .0002 $$
 
 <figure><img src="/assets/F9Bw2LiDyndS45Kfgnlf-Claret2012_Coefficient_Rank.svg" alt=""><figcaption></figcaption></figure>

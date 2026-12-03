@@ -14,8 +14,6 @@ Explore our data
 
 <https://wandb.ai/why-earth/subconscious-ai/reports/Skreli-2014--VmlldzozOTM0NjU5>
 
-$$
-r_{s} = .5213, p=.1008
-$$
+$$ r_{s} = .5213, p=.1008 $$
 
 <figure><img src="[missing-asset:ffZV8a2BOm8Rkdrg4Qi2]).svg?alt=media&#x26;token=REDACTED" alt=""><figcaption></figcaption></figure>

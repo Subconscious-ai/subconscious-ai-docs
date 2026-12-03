@@ -5,9 +5,13 @@ description: Turn a behavioral research question into a choice experiment with a
 ---
 # Design your first study
 
-Use a controlled choice experiment for your next decision. It can guide price, product, message, segment, or competitor choices. Open the [eight-decision study matrix](/guides/study-compatibility). It maps each business question to a method. It also lists the required inputs and run path. This guide builds that test step by step.
+Use a controlled choice experiment for your next decision. It can guide price, product, message, segment, or competitor choices. Open the [eight-decision study matrix](/guides/study-compatibility).
 
-Pick a comparison you can explain. A conjoint experiment changes attributes across options. It logs the option each respondent picks. Subconscious.ai uses simulated respondents. Each observation is a model response. No response comes from a person.
+It maps each business question to a method. It also lists the required inputs and run path. This guide builds that test step by step.
+
+Pick a comparison you can explain. A conjoint experiment changes attributes across options. It logs the option each respondent picks.
+
+Subconscious.ai uses simulated respondents. Each observation is a model response. No response comes from a person.
 
 Use this workflow to explore a hypothesis. It also prepares your study for more validation. [From question to decision](/guides/from-question-to-decision) gives each browser step. Use [Run an experiment in Python](/guides/python-workflow) to get a client you can run.
 
@@ -29,13 +33,17 @@ A demographic filter controls which synthetic records get selected. That filter 
 
 ## Three example designs
 
-These cases show how to frame a choice task. None is a finished study or validated instrument. None gives a measured finding. The levels are just examples. Pick values you can justify for your setting.
+These cases show how to frame a choice task. None is a finished study or validated instrument. None gives a measured finding.
+
+These levels are examples. Pick values you can justify for your setting.
 
 ### Economics
 
 **Question:** What makes a job worth taking?
 
-Define the job seeker population. Ask them to choose between job offers. Keep role and location context fixed. Change annual salary, work arrangement, and commute. State the currency and working hours. Say whether “neither offer” is a realistic response.
+Define the job seeker population. Ask them to choose between job offers. Keep role and location context fixed.
+
+Change annual salary, work arrangement, and commute. State the currency and working hours. Say whether “neither offer” is a realistic response.
 
 | Attribute           | Illustrative levels                     |
 | ------------------- | --------------------------------------- |
@@ -43,15 +51,19 @@ Define the job seeker population. Ask them to choose between job offers. Keep ro
 | Working arrangement | Five days in office; three days at home |
 | Commute each way    | 20 minutes; 45 minutes                  |
 
-**Interpretation:** The modeled preferences only apply to these offers and levels. To turn a feature effect into a money value, check four things. Check the price or salary coefficient and its units. Check its direction and estimator too. An unstable denominator can distort the ratio. This design does not measure real job acceptance. It does not measure equilibrium wages.
+**Interpretation:** The modeled preferences only apply to these offers and levels. To turn a feature effect into a money value, check four things. Check the price or salary coefficient and its units. Check its direction and estimator too.
 
-**Human validation:** Find a well-matched job-choice study. You can also collect responses to the same task. Align the analysis, outcome, design, and population first. Then compare the estimates.
+An unstable denominator can distort the ratio. This design does not measure real job acceptance. It does not measure equilibrium wages.
+
+**Human validation:** Find a well-matched job-choice study. You can also collect responses to the same task. Match the analysis, outcome, design, and population first. Then compare the estimates.
 
 ### Sociology
 
 **Question:** Which housing proposal earns support?
 
-Describe one concrete housing proposal. Define the population whose views matter. Vary the share of affordable homes. Also vary building height and public transport walking distance. Define “affordable” for this setting. Different meanings across respondents create different treatments.
+Describe one concrete housing proposal. Define the population whose views matter. Vary the share of affordable homes.
+
+Also vary building height and public transport walking distance. Define “affordable” for this setting. Different meanings across respondents create different treatments.
 
 | Attribute        | Illustrative levels                   |
 | ---------------- | ------------------------------------- |
@@ -59,15 +71,21 @@ Describe one concrete housing proposal. Define the population whose views matter
 | Building height  | Four floors; eight floors             |
 | Public transport | Five-minute walk; fifteen-minute walk |
 
-**Interpretation:** Compare support across the proposal features you test. This does not establish community consent. It does not estimate turnout or predict a vote. Name the affected groups left out of the design. Check relevant segments with care. Do not treat exploratory differences as predeclared findings.
+**Interpretation:** Compare support across the proposal features you test. This does not establish community consent. It does not estimate turnout or predict a vote.
 
-**Human validation:** Use a matched community survey or study. It must document its sampling. Use the same proposal wording. Report any disagreement between estimates. It shows where the simulation has limits.
+Name the affected groups left out of the design. Check relevant segments with care. Do not treat exploratory differences as predeclared findings.
+
+**Human validation:** Use a matched community survey or study. It must document its sampling. Use the same proposal wording.
+
+Report any disagreement between estimates. It shows where the simulation has limits.
 
 ### Psychology
 
 **Question:** What encourages someone to seek support?
 
-Study a hypothetical service choice. Vary cost, appointment delay, and session format. Keep the wording neutral. Define the situation with care. Do not imply that a model response reveals a diagnosis. This also applies to a person's internal state. It also applies to future clinical outcomes.
+Study a hypothetical service choice. Vary cost, appointment delay, and session format. Keep the wording neutral. Define the situation with care.
+
+Do not imply that a model response reveals a diagnosis. This also applies to a person's internal state. It also applies to future clinical outcomes.
 
 | Attribute         | Illustrative levels               |
 | ----------------- | --------------------------------- |
@@ -95,9 +113,13 @@ When you supply levels, check the settings. Some settings can add levels or resp
 
 ## Launch with a record you can audit
 
-Keep an audit record for each run. Choose [the browser workflow](/guides/from-question-to-decision), [REST](/guides/python-workflow), or [MCP](/guides/mcp-server). Check the population, design, and model before launch. Check tasks per respondent and respondent count. Review privacy and cost. Store the submitted request and resolved design together. Add run identity and source/version information. Keep all result artifacts in that record.
+Keep an audit record for each run. Choose [the browser workflow](/guides/from-question-to-decision), [REST](/guides/python-workflow), or [MCP](/guides/mcp-server). Check the population, design, and model before launch. Check tasks per respondent and respondent count.
 
-Use [reproducible run settings](/guides/reproducible-runs) with a clear purpose. A fixed seed is one control. It does not freeze external model behavior. It does not establish scientific validity. Poll the original run with [the run lifecycle guide](/guides/poll-a-run). A status read can be inconclusive. Keep polling the original run. Do not start a new run that may incur a charge.
+Review privacy and cost. Store the submitted request and resolved design together. Add run identity and source/version information. Keep all result artifacts in that record.
+
+Use [reproducible run settings](/guides/reproducible-runs) with a clear purpose. A fixed seed is one control. It does not freeze external model behavior. It does not establish scientific validity.
+
+Poll the original run with [the run lifecycle guide](/guides/poll-a-run). A status read can be inconclusive. Keep polling the original run. Do not start a new run that may incur a charge.
 
 ## Report the result with its scope
 
@@ -105,7 +127,9 @@ State what the result means and where it applies. Name the question and show how
 
 Add checks that show if the result holds when your choices change. Compare the result with human studies when they fit the question. Keep tests you planned before the run apart from tests you try later.
 
-A forecast of sales or adoption needs more proof. So does any other forecast of real-world results. Validate the link from modeled preference to the target outcome. Add the market facts that matter and state their uncertainty. See [prospective forecasts](/guides/study-compatibility#turn-a-scenario-into-a-prospective-forecast).
+A forecast of sales or adoption needs more proof. So does any other forecast of real-world results. Validate the link from modeled preference to the target outcome.
+
+Add the market facts that matter and state their uncertainty. See [prospective forecasts](/guides/study-compatibility#turn-a-scenario-into-a-prospective-forecast).
 
 Use this text as a start:
 

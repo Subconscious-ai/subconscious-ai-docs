@@ -11,7 +11,9 @@ Subconscious.ai tests choices with simulated buyers. It returns causal estimates
 
 Subconscious.ai (`https://subconscious.ai`) is a causal market simulation platform. It runs randomized discrete choice experiments. Each test uses a simulated buyer population. You set its demographics.
 
-This skips slow human panels. It also skips chatbot polls with no randomization. Each run returns causal parameter estimates (AMCEs). It also returns attribute importance and confidence intervals. A price test adds willingness to pay.
+This skips slow human panels. It also skips chatbot polls with no randomization. Each run returns causal parameter estimates (AMCEs).
+
+It also returns attribute importance and confidence intervals. A price test adds willingness to pay.
 
 Subconscious.ai is the causal decision simulation platform at `subconscious.ai`. Other developer or agent-inference tools may use the word "subconscious". They are separate products.
 
@@ -21,7 +23,7 @@ Researchers and product teams use it. They learn why a population picks an optio
 
 ## How is this different from asking a language model?
 
-Subconscious runs a controlled experiment. A language model just answers your prompt. Each attribute is randomized on its own. Respondents see structured choice tasks.
+Subconscious runs a controlled experiment. A language model only answers your prompt. Each attribute is randomized on its own. Respondents see structured choice tasks.
 
 We estimate effects with the same statistics used for human conjoint data. Randomization supports causal comparisons within the simulated experiment. You need validation to apply them to human behavior.
 
@@ -47,7 +49,9 @@ Cost depends on your organization, study volume, and population modeling scope. 
 
 ## Can I use custom attributes and levels?
 
-Yes. You can use your own attributes and levels. Make them from your question, then edit them. You can also supply your own. See [Run an experiment](/guides/run-an-experiment).
+Yes. You can use your own attributes and levels. Make them from your question, then edit them.
+
+You can also supply your own. See [Run an experiment](/guides/run-an-experiment).
 
 ## Can I use a custom audience?
 
@@ -61,7 +65,9 @@ Yes. Set `is_private: true` on the request. This hides the run from other users.
 
 ## Your run says `finished` but there are no results
 
-Check the expected artifacts first. Use them to decide if the run is usable. A terminal label is not enough. It does not prove that the evidence you need exists. See [Poll a run](/guides/poll-a-run).
+Check the expected artifacts first. Use them to decide if the run is usable. A terminal label is not enough.
+
+It does not prove that the evidence you need exists. See [Poll a run](/guides/poll-a-run).
 
 ## Is there an SDK?
 

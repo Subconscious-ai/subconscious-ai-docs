@@ -14,8 +14,6 @@ View and use our data
 
 <https://wandb.ai/why-earth/subconscious-ai/reports/Bechtel-International-Carbon-Tax-Policy-for-Environmental-Mitigation---VmlldzozODYwNzM3>
 
-$$
-r_{s} = .6711, p < .001
-$$
+$$ r_{s} = .6711, p < .001 $$
 
 <figure><img src="[missing-asset:6CNBjncDoRz24O480xLm]).svg?alt=media&#x26;token=REDACTED" alt=""><figcaption></figcaption></figure>

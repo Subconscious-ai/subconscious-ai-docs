@@ -36,7 +36,7 @@ See [Hainmueller, Hopkins and Yamamoto (2014)](https://doi.org/10.1093/pan/mpt02
 Our workflow links your decision to a controlled test. You can inspect each estimate and reuse the model.
 
 1. **Define the intervention.** Name the action and target group. List the options, outcome, and decision rule. Do this before you collect responses.
-2. **Run a controlled design.** Change the key attributes across simulated respondents. Keep the tasks and settings used. Then your team can inspect and repeat each comparison.
+2. **Run a controlled design.** Change the target attributes across simulated respondents. Keep the tasks and settings used. Then your team can inspect and repeat each comparison.
 3. **Estimate effects and heterogeneity.** Check each effect estimate and each estimator's assumptions. Review uncertainty and differences across respondents or segments. Keep the respondent utility distribution apart from the population effect interval.
 4. **Compare future actions.** Use the fitted choice model. Score each feasible setup and rival scenario. Add costs and calibrated market inputs when financial or volume outputs are needed.
 5. **Validate and update.** Match human evidence to the task and group. Compare it with the test result. Record each gap and use it to revise the next study.

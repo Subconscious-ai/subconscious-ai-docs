@@ -81,18 +81,14 @@ A terminal label alone does not prove success. For API runs, check that all expe
 Read the evidence in a fixed order before you choose an action. Open **Analytics Studio** and use this order:
 
 1. **Experiment Summary.** Check that the question, population, location, year,
-   sample, and choice task match your plan. The current production view puts
-   these details at the top of **Attribute Importance**.
+sample, and choice task match your plan. The current production view puts these details at the top of **Attribute Importance**.
 2. **Attribute Importance.** Find which attributes moved modeled choice most in
-   this design, then read feature-level effects and willingness to pay. Read each
-   effect against the declared baseline. Use willingness to pay only when the
-   price coefficient has the expected direction. Feature and price coefficients
-   must also share a valid scale.
+this design, then read feature-level effects and willingness to pay. Read each effect against the declared baseline. Use willingness to pay only when the price coefficient has the expected direction. Feature and price coefficients must also share a valid scale.
 3. **Market Simulation.** Compare only feasible products that can be built and
-   sold. Leave out product bundles that cannot be built or sold.
+sold. Leave out product bundles that cannot be built or sold.
 4. **Diverse Preferences.** Find segments whose choices move against the average.
 5. **Segmentation.** When available, check that the proposed action still makes
-   sense for each segment tied to the decision.
+sense for each segment tied to the decision.
 
 The largest bar alone does not make the recommendation. Weigh effect size, uncertainty, feasibility, segment variation, and the cost of acting.
 

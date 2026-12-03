@@ -22,13 +22,13 @@ flowchart LR
 
 Four parts turn your question into a controlled causal test.
 
-**Synthetic respondents.** We use AI to make respondent profiles. We build the group to match the population. We do not just pick who is easy to get.
+**Synthetic respondents.** We use AI to make respondent profiles. We build the group to match the population. We do not pick easy-to-reach groups alone.
 
 This stops self-selection bias. It also stops oversampling of people who answer surveys.
 
 **Causal experimental design.** Each study is a randomized discrete choice experiment. Random assignment lets us make causal claims.
 
-Each attribute changes on its own. So we can tie an effect to that attribute. We can rule out things that just move with it.
+Each attribute changes on its own. So we can tie an effect to that attribute. We can rule out things that move with it.
 
 ![Correlation alone cannot show cause. A controlled test can.](/img/memes/causation-r2-controlled-experiment.png)
 

@@ -21,8 +21,6 @@ View our data
 
 <https://wandb.ai/why-earth/subconscious-ai/reports/Kreps-2020--VmlldzozOTIwNDI5>
 
-$$
-r_{s} = .8734, p < .001
-$$
+$$ r_{s} = .8734, p < .001 $$
 
 <figure><img src="/assets/JNCXrRZw6UxToHFCeV6p-Coefficient_Rank.svg" alt=""><figcaption></figcaption></figure>

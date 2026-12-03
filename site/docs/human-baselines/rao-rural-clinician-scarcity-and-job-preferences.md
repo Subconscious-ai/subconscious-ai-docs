@@ -14,8 +14,6 @@ Use our data
 
 <https://wandb.ai/why-earth/subconscious-ai/reports/Rao-2013--VmlldzozOTM0NTg0>
 
-$$
-r_{s} = .7286, p < .001
-$$
+$$ r_{s} = .7286, p < .001 $$
 
 <figure><img src="/assets/oDB9NPjYW8P90wEOxMlK-Rao_new_Sr.svg" alt=""><figcaption></figcaption></figure>

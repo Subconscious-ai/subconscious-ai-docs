@@ -5,9 +5,13 @@ description: Eight business decisions mapped to research methods, required input
 ---
 # Choose a study for your decision
 
-**Pick the study that tests your next step.** Do this before you spend money. We run controlled tests on simulated buyers. Our models cover choice, price, product setup, and rival response. Start with a step you can take. Then pick the study that shows its effect.
+**Pick the study that tests your next step.** Do this before you spend money. We run controlled tests on simulated buyers. Our models cover choice, price, product setup, and rival response.
 
-The eight decision types match our [business research list](https://subconscious.ai/). Your work flow can join three things. It can use a test and study a fitted model. It can also use market facts that you supply. You cannot swap these method names as API settings. Check [run support](#execution-compatibility) before you set up a run.
+Start with a step you can take. Then pick the study that shows its effect.
+
+The eight decision types match our [business research list](https://subconscious.ai/). Your workflow can join three things. It can use a test and study a fitted model.
+
+It can also use market facts that you supply. You cannot swap these method names as API settings. Check [run support](#execution-compatibility) before you set up a run.
 
 ## Eight decisions, eight answer shapes
 
@@ -24,7 +28,9 @@ The eight decision types match our [business research list](https://subconscious
 | **Who do we go after first?** | Preference-based segmentation | Segments with different preferences, their estimated size and value, and the action that changes choice in each. |
 | **What if a competitor cuts price next quarter?** | Market simulator on the fitted model | Conditional share, revenue, and margin under specified competitive scenarios. |
 
-Use the study brief to agree on these results. A rank alone does not show cause and effect. A fitted choice model has limits too. Alone, it gives no market size or costs. It also gives no distribution or repeat buys.
+Use the study brief to agree on these results. A rank alone does not show cause and effect. A fitted choice model has limits too.
+
+Alone, it gives no market size or costs. It also gives no distribution or repeat buys.
 
 ## Bring the inputs that make the answer useful
 
@@ -41,7 +47,9 @@ Use the study brief to agree on these results. A rank alone does not show cause 
 | **Segments** | Respondent-level preference data; the segmentation method; minimum group sizes; stability checks; external weights and value inputs for market sizing. A sample cluster's proportion is not automatically a market proportion. |
 | **Competition** | A fitted model; complete competitor configurations using tested levels; baseline and changed scenarios; costs, market size, and distribution assumptions where financial outputs are required. |
 
-For each type, write down five things. Name the change you will test. Name what you will compare it with. Name the result you will measure. Set the rule for your choice. Name the proof that would change your mind. Use the [study brief](/guides/research-design#write-the-study-brief) and [population guide](/guides/design-a-population).
+For each type, write down five things. Name the change you will test. Name what you will compare it with. Name the result you will measure.
+
+Set the rule for your choice. Name the proof that would change your mind. Use the [study brief](/guides/research-design#write-the-study-brief) and [population guide](/guides/design-a-population).
 
 ## Execution compatibility {#execution-compatibility}
 
@@ -68,7 +76,9 @@ For each type, write down five things. Name the change you will test. Name what 
 
 **Check each output's scale and limits before you name a business result.**
 
-`get_analytics_metadata` gives the exact labels for the run. `get_market_share` compares full product setups. It uses the fitted respondent utilities. Its shares depend on the set you send. `get_clusters_or_segments` finds preference patterns. Its sample-size limits still apply.
+`get_analytics_metadata` gives the exact labels for the run. `get_market_share` compares full product setups. It uses the fitted respondent utilities.
+
+Its shares depend on the set you send. `get_clusters_or_segments` finds preference patterns. Its sample-size limits still apply.
 
 Two names need extra care. `get_posterior_distribution` sums up respondent utilities with empirical intervals. These are not population confidence intervals. They are not probability-point causal effects either.
 
@@ -88,10 +98,14 @@ For a rival price decision, keep the baseline assortment fixed. Change the rival
 
 If a new rival adds an untested attribute, revise the study. Also revise it if the decision context changes. Do not stretch the old answer without saying so.
 
-One fitted model can now guide several decisions. Your team can inspect the conditions behind each answer. See [Causal and prospective analytics](/concepts/prospective-analytics). It contrasts three tasks. These are watching behavior, estimating an intervention, and forecasting business results.
+One fitted model can now guide several decisions. Your team can inspect the conditions behind each answer. See [Causal and prospective analytics](/concepts/prospective-analytics).
+
+It contrasts three tasks. These are watching behavior, estimating an intervention, and forecasting business results.
 
 ## Start with the decision you face
 
-**Turn your decision into a study with clear inputs and an action threshold.** Pick a row. Fill in its inputs. Name the outcome and decision threshold. Then [design the study](/guides/research-design) and review how it will run. Keep the result, its assumptions, and its validation evidence.
+**Turn your decision into a study with clear inputs and an action threshold.** Pick a row. Fill in its inputs. Name the outcome and decision threshold.
+
+Then [design the study](/guides/research-design) and review how it will run. Keep the result, its assumptions, and its validation evidence.
 
 For a specialized study, use your [support request](mailto:support@subconscious.ai). Name the method you chose and the results you need.

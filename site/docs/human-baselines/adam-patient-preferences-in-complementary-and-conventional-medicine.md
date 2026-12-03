@@ -14,8 +14,6 @@ Explore our data:
 
 <https://wandb.ai/why-earth/subconscious-ai/reports/Adam-2019--VmlldzozOTM0NTc1>
 
-$$
-r_{s} = .8277, p < .001
-$$
+$$ r_{s} = .8277, p < .001 $$
 
 <figure><img src="/assets/Rlo1MolKd5SOcKrbXdrf-adam_svg.svg" alt=""><figcaption></figcaption></figure>

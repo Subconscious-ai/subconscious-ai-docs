@@ -14,8 +14,6 @@ Explore our data
 
 <https://api.wandb.ai/links/why-earth/a54w85l6>
 
-$$
-r_{s} = .9593, p = .0002
-$$
+$$ r_{s} = .9593, p = .0002 $$
 
 <figure><img src="/assets/4rTLcOJVS5UAqSgd4ybp-Adida2019_CoefficientRanks.svg" alt=""><figcaption></figcaption></figure>

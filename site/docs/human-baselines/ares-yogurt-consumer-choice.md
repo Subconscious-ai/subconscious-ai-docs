@@ -14,8 +14,6 @@ Use our data
 
 <https://api.wandb.ai/links/why-earth/kiufnenk>
 
-$$
-r_{s} = .7723, p = .009
-$$
+$$ r_{s} = .7723, p = .009 $$
 
 <figure><img src="/assets/ntu28EF3Hy40wrZhonG2-ares_new_Sr.svg" alt=""><figcaption></figcaption></figure>

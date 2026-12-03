@@ -5,7 +5,9 @@ description: "How Subconscious.ai designs conjoint experiments and estimates eff
 ---
 # Methodology
 
-Subconscious.ai tests choice with simulated respondents. Each test is a discrete choice experiment. This is also called a conjoint study. It uses simulated respondents instead of recruited humans. The statistical methods match those used for human conjoint data.
+Subconscious.ai tests choice with simulated respondents. Each test is a discrete choice experiment. This is also called a conjoint study.
+
+It uses simulated respondents instead of recruited humans. The statistical methods match those used for human conjoint data.
 
 The [study matrix](/guides/study-compatibility) links choice models to eight business decisions. It also maps other study work to those decisions. For tests before a launch or price change, see [Causal and prospective analytics](/concepts/prospective-analytics).
 
@@ -13,7 +15,9 @@ The [study matrix](/guides/study-compatibility) links choice models to eight bus
 
 The design makes balanced choice tasks from features and values.
 
-An experiment lists **attributes**. These are the features under study. It also lists their **levels**. These are the values each feature can take. The platform builds a **design matrix** from them. Each row is one choice task. Each task shows one respondent several complete profiles.
+An experiment lists **attributes**. These are the features under study. It also lists their **levels**. These are the values each feature can take.
+
+The platform builds a **design matrix** from them. Each row is one choice task. Each task shows one respondent several complete profiles.
 
 Two rules shape the design:
 
@@ -50,7 +54,9 @@ We report all three on purpose. Agreement is evidence against an artifact from o
 
 ## Validation
 
-We validate the platform against published human conjoint studies. We repeat those studies. Then we compare effect estimates with the original results. This tests whether simulated respondents behave like the humans they represent. See [Human baselines](/concepts/human-baselines).
+We validate the platform against published human conjoint studies. We repeat those studies. Then we compare effect estimates with the original results.
+
+This tests whether simulated respondents behave like the humans they represent. See [Human baselines](/concepts/human-baselines).
 
 ## Reading a result honestly
 

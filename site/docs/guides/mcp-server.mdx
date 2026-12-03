@@ -18,7 +18,9 @@ Create a token, register the server, and read its tool list to get started.
 
 ### 1. Get your access token
 
-After signing in, open [Settings](https://app.subconscious.ai/settings). Choose **Get Access Token**. The value sits under **Your Access Token**. Store it in a local secrets manager, or paste it into the credential field provided by your client. Do not expose it in chats, URLs, screenshots, or configuration files you share.
+After signing in, open [Settings](https://app.subconscious.ai/settings). Choose **Get Access Token**. The value sits under **Your Access Token**.
+
+Store it in a local secrets manager, or paste it into the credential field provided by your client. Do not expose it in chats, URLs, screenshots, or configuration files you share.
 
 See [Authentication](/get-started/authentication) for more on account access.
 
@@ -35,8 +37,7 @@ The server communicates through **Streamable HTTP**. Requests also use an `Autho
 <Tabs groupId="mcp-client">
 <TabItem value="vscode" label="VS Code" default>
 
-Run **MCP: Open User Configuration** from the Command Palette. Merge the following
-entries into your configuration, preserving any existing servers and inputs:
+Run **MCP: Open User Configuration** from the Command Palette. Merge the following entries into your configuration, preserving any existing servers and inputs:
 
 ```json
 {
@@ -60,16 +61,12 @@ entries into your configuration, preserving any existing servers and inputs:
 }
 ```
 
-Start the server from the configuration editor. Enter your token when prompted,
-then enable its tools in agent chat.
-[VS Code configuration reference](https://code.visualstudio.com/docs/agents/reference/mcp-configuration).
+Start the server from the configuration editor. Enter your token when prompted, then enable its tools in agent chat. [VS Code configuration reference](https://code.visualstudio.com/docs/agents/reference/mcp-configuration).
 
 </TabItem>
 <TabItem value="claude-code" label="Claude Code">
 
-Make your token available as the `SUBCONSCIOUS_ACCESS_TOKEN` environment variable
-in the shell that starts Claude Code. Use your local secret manager or a hidden
-shell prompt; avoid putting the token in shell history.
+Make your token available as the `SUBCONSCIOUS_ACCESS_TOKEN` environment variable in the shell that starts Claude Code. Use your local secret manager or a hidden shell prompt; avoid putting the token in shell history.
 
 Merge this entry into your project's `.mcp.json`:
 
@@ -87,17 +84,12 @@ Merge this entry into your project's `.mcp.json`:
 }
 ```
 
-Keep the variable reference as written; do not replace it with the token in the
-file. Start Claude Code from that shell, approve the project server when asked,
-and use `/mcp` to check its connection. The environment variable must be available
-each time you start the client.
-[Claude Code MCP reference](https://code.claude.com/docs/en/mcp).
+Keep the variable reference as written; do not replace it with the token in the file. Start Claude Code from that shell, approve the project server when asked, and use `/mcp` to check its connection. The environment variable must be available each time you start the client. [Claude Code MCP reference](https://code.claude.com/docs/en/mcp).
 
 </TabItem>
 <TabItem value="cursor" label="Cursor">
 
-Merge this entry into your personal `~/.cursor/mcp.json`, preserving any existing
-servers. Replace `YOUR_ACCESS_TOKEN` locally with the token from Settings.
+Merge this entry into your personal `~/.cursor/mcp.json`, preserving any existing servers. Replace `YOUR_ACCESS_TOKEN` locally with the token from Settings.
 
 ```json
 {
@@ -112,21 +104,14 @@ servers. Replace `YOUR_ACCESS_TOKEN` locally with the token from Settings.
 }
 ```
 
-This file contains a credential. Keep it private and do not copy it into a
-project's shared `.cursor/mcp.json`. Enable the server in Cursor's MCP settings,
-then open an agent conversation.
-[Cursor MCP configuration](https://cursor.com/help/customization/mcp).
+This file contains a credential. Keep it private and do not copy it into a project's shared `.cursor/mcp.json`. Enable the server in Cursor's MCP settings, then open an agent conversation. [Cursor MCP configuration](https://cursor.com/help/customization/mcp).
 
 </TabItem>
 <TabItem value="other" label="Other clients">
 
-Choose a remote **Streamable HTTP** connection and enter the server address
-above. Set the `Authorization` header to `Bearer ` followed by your access token
-in the client's private credential settings.
+Choose a remote **Streamable HTTP** connection and enter the server address above. Set the `Authorization` header to `Bearer ` followed by your access token in the client's private credential settings.
 
-The client must support custom authentication headers. If its setup screen only
-offers an OAuth sign-in and no way to supply a bearer token, use one of the
-configurations above. Do not put the token in the server URL.
+The client must support custom authentication headers. If its setup screen only offers an OAuth sign-in and no way to supply a bearer token, use one of the configurations above. Do not put the token in the server URL.
 
 </TabItem>
 </Tabs>
@@ -206,8 +191,8 @@ Make direct numeric tools your normal analysis route. For delegated interpretati
 
 - Each attribute level needs a single dimension. Choose `$14` instead of `$14 with premium support`. Supply exact values and units because ranges lack precision.
 - Pick attributes that lead to clear actions and stay distinct. Levels need to be realistic, and no two levels may overlap. Rehoboam suggests 5–7 attributes and 3–4 levels per attribute as an initial guide. Fit the final design to the decision, without filler.
-- Retain any design and choice question supplied by the customer. Ask when a missing answer could matter. Never quietly overwrite customer inputs.
-- A “not offered” level or a “neither” choice belongs in the study only if someone can actually choose it. Check these settings directly.
+- Retain any design and choice question supplied by the customer. Ask when a missing answer could matter. Never silently overwrite customer inputs.
+- A “not offered” level or a “neither” choice belongs in the study only if a buyer can choose it. Check these settings directly.
 - Look at the resolved respondent count before making promises about subgroup analysis. `confidence_level` summarizes output. It cannot control sample size. Meet the sample-size requirements for whichever tool you select. If a comparison cannot be produced, report it as unavailable. Do not substitute overall results.
 
 Poll the run returned after approval. If the read times out, repeat that read. Never respond by launching again. Store the run ID together with the specification hash, approval receipt, and idempotency key.
@@ -222,13 +207,13 @@ You can create and revise drafts for conjoint designs. `start_experiment` also t
 
 The server uses the MCP client's trusted elicitation flow to ask for approval. An approval sentence in an assistant message does not count.
 
-Check the experiment on screen, and keep its idempotency key and launch receipt. Use the same identity to match an interrupted attempt. Do not create a new key just because a response times out.
+Check the experiment on screen, and keep its idempotency key and launch receipt. Use the same identity to match an interrupted attempt. Do not create a new key only because a response times out.
 
 The `advanced` object has a fixed set of typed options. You cannot use it as an open REST passthrough. Read [the full input schemas](/reference/mcp-tools) for required keys, defaults, allowed values, nested options, and limits.
 
 The browser, REST, and MCP can use different defaults. Check the resolved request that you approve.
 
-After launch, keep polling that same run. `in-queue`, `running`, and `unknown` are non-terminal states. Do not call the run failed just because its provider record is missing.
+After launch, keep polling that same run. `in-queue`, `running`, and `unknown` are non-terminal states. Do not call the run failed only because its provider record is missing.
 
 Even after `finished`, check for the expected result artifacts. See [Poll a run](/guides/poll-a-run).
 

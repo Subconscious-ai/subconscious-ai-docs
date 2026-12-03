@@ -5,9 +5,13 @@ description: "What teams run causal experiments for: pricing, product design, po
 ---
 # Use cases
 
-Causal experiments show what changes a choice. They measure the size of each change. Start with a set of options. Test which features drive the decision. This design works in many fields. One platform can test prices. It can also study vaccine acceptance.
+Causal experiments show what changes a choice. They measure the size of each change. Start with a set of options. Test which features drive the decision.
 
-Pick a study design with the [eight-decision study matrix](/guides/study-compatibility). It lists each input and output you need. Read [Causal and prospective analytics](/concepts/prospective-analytics) next. It shows how the fitted model guides choices. Use it before a price change. Use it before a product launch too. It also helps you plan for a rival's response.
+This design works in many fields. One platform can test prices. It can also study vaccine acceptance.
+
+Pick a study design with the [eight-decision study matrix](/guides/study-compatibility). It lists each input and output you need. Read [Causal and prospective analytics](/concepts/prospective-analytics) next. It shows how the fitted model guides choices.
+
+Use it before a price change. Use it before a product launch too. It also helps you plan for a rival's response.
 
 ## What teams run
 
@@ -34,9 +38,13 @@ Teams test rival offers to find what drives each choice.
 
 These studies serve teams in many fields.
 
-Teams in market research, retail, and e-commerce use them. So do teams in technology, SaaS, media, and entertainment. Others work in financial services, fintech, education, and EdTech. FMCG and CPG teams use them. So do automotive teams, including electric vehicle teams. Travel and hospitality teams use them. So do telecommunications, energy, and utilities teams.
+Teams in market research, retail, and e-commerce use them. So do teams in technology, SaaS, media, and entertainment. Others work in financial services, fintech, education, and EdTech. FMCG and CPG teams use them.
 
-Most academic conjoint work focuses on policy. So the [Causal Fidelity Registry](https://fidelity.subconscious.ai/) includes many policy studies. It also has product and pricing trials. Businesses use these randomized choice designs too. Teams set prices, shape packages, and position products with them.
+So do automotive teams, including electric vehicle teams. Travel and hospitality teams use them. So do telecommunications, energy, and utilities teams.
+
+Most academic conjoint work focuses on policy. So the [Causal Fidelity Registry](https://fidelity.subconscious.ai/) includes many policy studies. It also has product and pricing trials.
+
+Businesses use these randomized choice designs too. Teams set prices, shape packages, and position products with them.
 
 ## Designing decisive studies
 
@@ -48,4 +56,6 @@ Clear options and real trade-offs lead to useful tests.
 
 ## Evidence for your domain
 
-Check your field's evidence in the [Causal Fidelity Registry](https://fidelity.subconscious.ai/). It shares replicated human choice studies from many fields. Each study reports Spearman rank correlations. The scores compare test ranks with the original human results. Decision-makers can check this record next to any experiment.
+Check your field's evidence in the [Causal Fidelity Registry](https://fidelity.subconscious.ai/). It shares replicated human choice studies from many fields. Each study reports Spearman rank correlations.
+
+The scores compare test ranks with the original human results. Decision-makers can check this record next to any experiment.

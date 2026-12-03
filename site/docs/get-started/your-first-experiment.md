@@ -1,7 +1,7 @@
 ---
 id: your-first-experiment
 title: Your first experiment
-description: What actually happens when you start a Subconscious.ai experiment, and how to tell a good run from a bad one.
+description: What happens when you start a Subconscious.ai experiment, and how to tell a good run from a bad one.
 ---
 # Your first experiment
 

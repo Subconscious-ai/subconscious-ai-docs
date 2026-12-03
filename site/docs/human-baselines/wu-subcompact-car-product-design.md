@@ -14,8 +14,6 @@ View our data
 
 <https://wandb.ai/why-earth/subconscious-ai/reports/Wu-2014--VmlldzozOTM1MDc0>
 
-$$
-r_{s} = .7622, p = .006
-$$
+$$ r_{s} = .7622, p = .006 $$
 
 <figure><img src="[missing-asset:UeA8a3j80FXcjNetFov4]).svg?alt=media&#x26;token=REDACTED" alt=""><figcaption></figcaption></figure>

@@ -18,9 +18,7 @@ Get your token in **Settings**.
 3. Look below for **Your Access Token** to find the token. Use the copy button, then save it in a safe place.
 
 :::tip Retrieving a token is not revocation
-The button gets a token tied to your current signed-in session. Clicking it again does not confirm that an earlier copied token is revoked.
-If someone exposes a token, contact [support@subconscious.ai](mailto:support@subconscious.ai)
-for help to secure the account. Never put the token in your message.
+The button gets a token tied to your current signed-in session. Clicking it again does not confirm that an earlier copied token is revoked. If someone exposes a token, contact [support@subconscious.ai](mailto:support@subconscious.ai) for help to secure the account. Never put the token in your message.
 :::
 
 ## Use the token
@@ -32,8 +30,9 @@ curl https://api.subconscious.ai/api/v1/traits \
   -H "Authorization: Bearer $SUBCONSCIOUS_TOKEN"
 ```
 
-Expired or invalid bearer tokens return `401`. Requests with missing credentials or an unsupported authorization scheme can return `403`. A `403` can also mean your account lacks access to a protected resource. This can happen even with a valid token.
-Check the response detail before you replace a token or ask for access.
+Expired or invalid bearer tokens return `401`. Requests with missing credentials or an unsupported authorization scheme can return `403`. A `403` can also mean your account lacks access to a protected resource.
+
+This can happen even with a valid token. Check the response detail before you replace a token or ask for access.
 
 ## Keep it secret
 
