@@ -3,16 +3,15 @@ id: human-baselines
 title: Human baselines
 description: How Subconscious.ai validates simulated respondents against replicated human conjoint studies.
 ---
-
 # Human baselines
 
-Simulated respondents are only worth anything if they reproduce what humans do.
-Human baselines are how that gets checked, rather than asserted.
+Human baselines show whether simulated respondents match measured human choices. These checks give you evidence for trusting platform results.
 
 ## The method
 
-![Peer review in a cramped submersible, "I did my own research" in a roomy one](/img/memes/peer-review-vs-own-research.png)
+A matched rerun shows how closely simulated and human results agree.
 
+![Peer review in a cramped submersible, "I did my own research" in a roomy one](/img/memes/peer-review-vs-own-research.png)
 
 ```mermaid
 flowchart LR
@@ -24,35 +23,26 @@ flowchart LR
   C --> N["Divergence: a bound on what to trust"]
 ```
 
+Start with a published human conjoint study. Run the same study on our platform. Keep its attributes, levels, and design unchanged. Compare the estimated effects with the original human results.
 
-Take a published human conjoint study. Re-run it on the platform with the same
-attributes, levels, and design. Compare the estimated effects against the
-original human results.
+Check whether simulated AMCEs and human AMCEs point the same way. Compare their sizes and their ranking of what matters. Matching direction, similar sizes, and the same ranking show that the platform reproduces the study.
 
-If the simulated AMCEs track the human AMCEs: same direction, comparable
-magnitude, same ranking of what matters: the platform reproduces that study.
-Where they diverge, that is a finding too, and a bound on what the platform
-should be trusted for.
+Differences also give useful evidence. They show where the simulated results depart from the human results. Use those gaps to set clear limits on where you trust the platform.
 
 ## Review the evidence
 
-Use the [methodology](/concepts/methodology) and
-[research design guide](/guides/research-design) to plan a matched comparison.
-Review saved results in the
-[Replication Record](https://fidelity.subconscious.ai/).
-For questions about a specific study, contact
-[support@subconscious.ai](mailto:support@subconscious.ai) with the study,
-population, design and result you want to evaluate.
+The saved comparisons show what the platform reproduced and where it differed.
 
-A useful record identifies the original study, the matched experimental design,
-the estimator, the reported comparisons and where the simulation diverged.
+Use the [test method](/concepts/methodology) and [research design guide](/guides/research-design) to plan a matched comparison. Review saved results in the [Replication Record](https://fidelity.subconscious.ai/).
+
+For questions about a specific study, contact [support@subconscious.ai](mailto:support@subconscious.ai). Send the study, population, design, and result you want to evaluate.
+
+A useful record names the original study and matched experimental design. It also names the estimator and lists the reported comparisons. It shows where the simulation departed from human results.
 
 ## How to use this
 
-When you present a result to someone who has not seen the platform before, the
-question is always "why should I believe this?" The honest answer is the
-replication record: here are published human studies, here is what the platform
-produced for them, here is how closely they agree.
+Use the replication record to answer why someone should trust a result.
 
-That record is also the right place to check before running in a new domain.
-Replication in one area is evidence, not a guarantee, for another.
+A person new to the platform will ask, "Why should I believe this?" Show the published human studies and the platform results for each one. Then show how closely the two sets of results agree.
+
+Check this record before you run a study in a new domain. A match in one area gives some evidence for a new area. It does not guarantee a match there.

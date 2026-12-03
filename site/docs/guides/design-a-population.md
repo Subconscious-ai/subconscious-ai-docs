@@ -3,19 +3,17 @@ id: design-a-population
 title: Design a population
 description: Define who is sampled, which characteristics are modeled, and what stays fixed across experiments.
 ---
-
 # Design a population
 
-A population defines who faces the decision. A persona is a simulated respondent
-constructed for that population. Demographic selection, modeled traits, and a
-respondent's generated answers are different parts of the experiment.
+Pick the group first. It sets who must make the choice. Each persona is a simulated respondent in that group. Group rules, traits, and answers each have their own role.
 
 ## Choose who is sampled
 
-Start with one population mode. For a US adult starting point, use an explicit
-age range. With no state specified, the standard US draw uses twelve
-representative states; this is not a promise of a nationally weighted
-probability sample.
+Use one way to pick the group. Set clear rules for who can join.
+
+For US adults, set an age range. You can leave out the state. Then the standard US draw uses twelve states. These states stand for the whole US.
+
+This draw does not promise a weighted chance-based sample for the whole US.
 
 ```json
 {
@@ -26,7 +24,7 @@ probability sample.
 }
 ```
 
-For a narrower US population, narrow the demographic constraints:
+For a smaller US group, add tighter rules:
 
 ```json
 {
@@ -37,10 +35,7 @@ For a narrower US population, narrow the demographic constraints:
 }
 ```
 
-Submit either complete example through
-[Create an experiment](/api-reference/create-experiments). Review the question,
-design and cost before launch. These examples illustrate selection; they do not
-establish that the sampled adults are vehicle buyers.
+Send either full request through [Create an experiment](/api-reference/create-experiments). Check the question, design, and cost before launch. These requests show how to pick a group. They do not prove that these adults buy vehicles.
 
 | Selection option | Meaning and constraint |
 | --- | --- |
@@ -48,62 +43,55 @@ establish that the sampled adults are vehicle buyers.
 | `non_us_target_population` | A separate non-US population mode. Coverage and constraint support depend on the population builder; use Holodeck to review the available configuration. |
 | `use_population_group` and `population_group` | Select one named segment from the schema's allowed labels. A named segment is a selection rule, not a guarantee of identical individuals across runs. |
 
-Do not combine competing selection modes. For supported fields and allowed
-values, use the [experiment request schema](/api-reference/create-experiments).
-For guided design and review before a paid launch, use
-[Holodeck](https://app.subconscious.ai/ideation) or the [MCP workflow](/guides/mcp-server).
+Do not mix selection modes that compete. Check the [experiment request schema](/api-reference/create-experiments) for field names and allowed values. Before a paid launch, use [Holodeck](https://app.subconscious.ai/ideation) or the [MCP workflow](/guides/mcp-server). They help with design and review.
 
 ## Add modeled traits
 
-`population_traits` adds modeled characteristics to already selected
-respondents. It does **not** filter a population by observed behavior or prove
-that a respondent has a real-world characteristic.
+Add traits after you pick the group. They give each respondent more context.
 
-Fetch the catalogue to read the trait descriptions:
+`population_traits` adds modeled traits to people already picked. It does **not** use real behavior to filter the group. It does not prove that a respondent has that trait in real life.
+
+Get the catalogue to read what each trait means:
 
 ```bash
 curl "$SUBCONSCIOUS_API/api/v1/traits" \
   -H "Authorization: Bearer $SUBCONSCIOUS_TOKEN"
 ```
 
-The experiment dictionary uses trait **names** and modeled values, rather than
-catalogue IDs alone. For example, add this field to either complete request above:
+The experiment dictionary uses trait **names** and modeled values. Catalogue IDs alone will not work. Add this field to either full request above:
 
 ```json
 {"population_traits": {"Travel frequency": ["Weekly"]}}
 ```
 
-This gives selected respondents modeled travel context. It does not identify
-verified weekly travelers. Always pair modeled traits with an explicit supported population selection.
+This gives them modeled travel context. It does not prove that they travel each week. Always use modeled traits with clear, supported rules for the group.
 
 ## Keep persona sources distinct
 
-An uploaded population and `external_personas` are separate inputs.
-`external_personas` contains LinkedIn profile URLs when
-`use_external_personas` is enabled; it is not an arbitrary customer-data upload
-format. Holodeck's population upload uses a separate stored respondent file.
-Use the application's supported upload flow, and contact
-[support@subconscious.ai](mailto:support@subconscious.ai) about a first-party
-population before incorporating sensitive customer information.
+Keep each source apart. Then each run gets the right input.
+
+An uploaded group and `external_personas` are not the same input. When `use_external_personas` is on, `external_personas` holds LinkedIn profile URLs. Do not use that field for other customer data.
+
+Holodeck uses a separate file to store uploaded respondents. Use the upload flow that the app supports. Ask [support@subconscious.ai](mailto:support@subconscious.ai) about a first-party population first. Do this before you add sensitive customer data.
 
 ## Make comparisons reproducible
 
-Record the selection rule, modeled traits, respondent count and seeds with the
-experiment. Holding `population_seed` and the configuration fixed with
-`resample_population: false` preserves the respondent draw under the same
-population data and implementation. Changing the source data or implementation
-can change that draw. Set `resample_population: true` when independent draws are
-part of the analysis plan.
+Save the full setup. This lets you repeat each test.
 
-A repeatable draw does not establish that the answers match human behavior.
-Keep the population definition alongside the design and validation evidence.
-See [Research design](/guides/research-design) and
-[Human baselines](/concepts/human-baselines).
+Write down the rules used to pick the group. Add the modeled traits, respondent count, and seeds. Keep these notes with the experiment.
+
+Keep `population_seed` and the configuration the same. Use `resample_population: false` for this. The draw stays the same if the population data and implementation stay the same.
+
+New source data can change the draw. A new implementation can change it too. Set `resample_population: true` when your test plan needs independent draws.
+
+A repeated draw does not prove that answers match human behavior. Keep the group rules with the design and validation evidence. Read [Research design](/guides/research-design) and [Human baselines](/concepts/human-baselines).
 
 ## Review before launch
 
-- State who is included and excluded, and why that boundary matters to the decision.
-- Separate observed demographic selection from modeled behavioral assumptions.
-- Check the configured population and respondent count in Holodeck or the MCP draft.
-- Keep selection and design fixed when the comparison is meant to isolate one change.
-- Treat sample feasibility and external validity as separate questions.
+Use this checklist before launch. It keeps the group and test clear.
+
+- List who can join and who cannot. Say why this line matters for the choice.
+- Keep rules based on observed group facts apart from modeled behavior assumptions.
+- Check the group settings and respondent count. Use Holodeck or the MCP draft.
+- Keep the group and design fixed when you want to test one change.
+- Ask if you can get the sample. Then ask if the results apply beyond that sample.

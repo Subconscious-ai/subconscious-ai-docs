@@ -4,14 +4,13 @@ description: Comparison of our results to the Adida, Lo, and Platas 2019 paper
 source: gitbook
 status: review-required
 ---
-
 # Adida (Immigration Policy)
 
 # Adida (Immigration Policy)
 
-[Adida, Lo, and Platas](https://doi.org/10.1371/journal.pone.0222504) perform conjoint analysis to determine what characteristics of Syrian refugees Americans preferred in 2016.
+Americans preferred some Syrian refugee traits over others in 2016. [Adida, Lo, and Platas](https://doi.org/10.1371/journal.pone.0222504) used conjoint analysis to measure these preferences.
 
-Interact with our Data
+Explore our data
 
 <https://api.wandb.ai/links/why-earth/a54w85l6>
 

@@ -3,43 +3,34 @@ id: mcp-server
 title: Connect through MCP
 description: Connect an assistant to Rehoboam, review a study draft, explicitly approve a paid launch, and retrieve interpretable results.
 ---
-
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
 # Connect through MCP
 
-Connect your AI assistant to the **Subconscious.ai Rehoboam MCP server** to help
-design a study and inspect experiment results. Start by choosing your client below.
-Start with the [study compatibility matrix](/guides/study-compatibility) to map
-your business decision to a supported launch or analysis workflow.
-Rehoboam owns the server and its tool schemas. The complete
-[tool reference](/reference/mcp-tools) is generated from native discovery;
-[the manifest](https://docs.subconscious.ai/mcp/tools.json) records the source revision and exact schemas.
+Your AI assistant can plan studies and read experiment results through the **Subconscious.ai Rehoboam MCP server**. Pick a client from the options below. Open the [study compatibility matrix](/guides/study-compatibility) to find a supported launch or analysis path for your business decision. Rehoboam controls the server and defines every tool schema.
+
+Native discovery supplies the full [tool reference](/reference/mcp-tools). For the source revision and schema definitions, see [the manifest](https://docs.subconscious.ai/mcp/tools.json).
 
 ## Connect your client
 
+Create a token, register the server, and read its tool list to get started.
+
 ### 1. Get your access token
 
-Sign in to [Settings](https://app.subconscious.ai/settings) and select
-**Get Access Token**. Copy the value under **Your Access Token** into your
-client's credential field or local secret storage. Keep it out of chat messages,
-URLs, screenshots, and shared configuration files.
+After signing in, open [Settings](https://app.subconscious.ai/settings). Choose **Get Access Token**. The value sits under **Your Access Token**. Store it in a local secrets manager, or paste it into the credential field provided by your client. Do not expose it in chats, URLs, screenshots, or configuration files you share.
 
-See [Authentication](/get-started/authentication) for account access details.
+See [Authentication](/get-started/authentication) for more on account access.
 
 ### 2. Add the server
 
-Use this server address, including the trailing slash:
+Register this address with your client. Its final slash is required:
 
 ```text
 https://api.subconscious.ai/mcp/
 ```
 
-The connection uses **Streamable HTTP** and an
-`Authorization: Bearer YOUR_ACCESS_TOKEN` header. The setup examples below use
-each client's documented configuration format. They do not certify every client
-version for paid launches.
+The server communicates through **Streamable HTTP**. Requests also use an `Authorization: Bearer YOUR_ACCESS_TOKEN` header. The examples below follow each client's published setup format. They do not certify all versions of a client for paid launches.
 
 <Tabs groupId="mcp-client">
 <TabItem value="vscode" label="VS Code" default>
@@ -142,31 +133,23 @@ configurations above. Do not put the token in the server URL.
 
 ### 3. Check the connection
 
-Open your client's MCP tool list. A successful connection shows the Subconscious
-tools returned by the server. Then try:
+In your client, find the MCP tools list. The connection works when that list contains Subconscious tools from this server. Send this request next:
 
-> List the tools available from Subconscious and explain which ones help me
-> design a study and inspect existing results. Do not start an experiment.
+> Which Subconscious tools can you see? Explain how the relevant tools support study planning or review of existing results. Do not run an experiment.
 
-Listing tools does not launch a paid experiment. For a first study, try the
-[example below](#follow-a-study-from-question-to-evidence).
+Requesting this list never starts a paid experiment. The [example below](#follow-a-study-from-question-to-evidence) offers a starting point for your first study.
 
 ### Before launching a paid experiment
 
-The transport is session-aware. Your client must retain the MCP session and
-support the server's elicitation flow to approve a paid launch. Configuration
-syntax differs between clients; use the client's remote MCP connection settings.
-A client that can list tools is not necessarily able to complete launch approval.
+Paid launches need more than tool discovery. This transport maintains session state. To approve a paid launch, your client must keep that MCP session and handle the server's elicitation flow.
 
-Never put an access token in a URL, a research prompt, or a shared notebook.
-The server derives caller identity from verified authentication; an assistant
-cannot grant itself access by supplying a user ID.
+Setup syntax varies by client. Follow that client's remote MCP settings. Tool visibility alone cannot prove that the approval step will work.
 
-Start by connecting and listing tools. Discovery does not launch an experiment.
-The published manifest describes its pinned source; your connected server's
-`tools/list` response is the authority for the capabilities available in that session.
-The older Ghostshell stdio instructions describe a different registry and should
-not be used to configure this connection.
+Access tokens must stay outside URLs, research prompts, and notebooks used by a group. Verified authentication is how the server identifies each caller. Sending a user ID gives an assistant no power to grant itself access.
+
+Make the connection, then request the tools. This discovery step leaves every experiment unstarted. A pinned source is documented in the published manifest. For the current session, treat the connected server's `tools/list` response as the source of truth about available capabilities.
+
+Ghostshell's older stdio guide concerns another registry. It cannot be used for this setup.
 
 ### Troubleshooting
 
@@ -177,7 +160,9 @@ not be used to configure this connection.
 | Tools appear but paid launch approval fails | The client must retain the MCP session and support elicitation. Use the [browser workflow](https://app.subconscious.ai) if your client cannot show the approval request. |
 | A launch was interrupted | Follow the existing run or launch receipt before retrying. See [Poll a run](/guides/poll-a-run). |
 
-## Follow a study from question to evidence
+## Follow a study from question to evidence {#follow-a-study-from-question-to-evidence}
+
+Use the study path below to move from a decision question to checked results.
 
 | Stage                  | Tools                                                                        | Your decision                                                     |
 | ---------------------- | ---------------------------------------------------------------------------- | ----------------------------------------------------------------- |
@@ -191,84 +176,65 @@ not be used to configure this connection.
 
 ### Example 1: design a study before launching
 
-> Help me design a study of job-offer preferences for US software engineers.
-> Include annual salary, working arrangement, and commute. Ask me about any
-> consequential missing details. Propose distinct, actionable attributes and
-> exact levels with units; keep salary separate from benefits. Preserve values
-> I supply, explain the assumptions, and show me the draft. Do not start a paid
-> experiment until I have reviewed the design and approved the client's launch
-> confirmation.
+> Work with me on a study of what US software engineers prefer in job offers.
+> Cover annual pay, work location arrangements, and commuting. First, ask me
+> about missing details that could meaningfully change the study. Suggest
+> attributes that are separate and usable, with precise levels and units.
+> Salary and benefits must stay apart. Keep my supplied values unchanged.
+> State each assumption and let me see the draft. No paid experiment may begin
+> before I review the design and accept the launch confirmation shown by the client.
 
-Treat generated designs as proposals. Use
-[Design your first study](/guides/research-design) to check population,
-comparisons, interpretation, and the plan for human validation.
+Any design the assistant generates remains a proposal. Use [Design your first study](/guides/research-design) to review the target population and planned comparisons. Also check how results will be interpreted and validated with people.
 
 ### Example 2: inspect an existing study
 
-> Help me inspect my completed job-offer study. If your available tools include
-> find_experiments, find my matching studies and ask me to choose if more than
-> one matches; otherwise ask me for the run ID. Verify the run has finished and
-> has the required results. Use get_analytics_metadata to discover exact labels,
-> then use the direct numeric tools to compare attribute importance and two
-> complete offer configurations that I approve. Report sample sizes, units,
-> uncertainty, and source hashes when available. Describe shares as modeled
-> preferences, not observed hiring outcomes. Do not launch a new experiment or
-> call the delegated analyst.
+> Review my finished job-offer study with me. When find_experiments is among
+> your tools, search my studies for matches. If several match, let me pick one.
+> Without that tool, request the run ID from me. Make sure the run is complete
+> and contains every result needed for analysis. Call get_analytics_metadata to
+> get the precise labels. Next, use direct numeric tools to compare attribute
+> importance. Also compare two full offer configurations after I approve them.
+> Report the units and sample sizes. Add uncertainty and source hashes when
+> available. Label each share as a modeled preference, never as an observed
+> hiring outcome. Do not start another experiment or invoke the delegated analyst.
 
-Study discovery, when available, uses a cached list of your owned studies. Check
-its freshness and coverage before concluding that a study is missing. Confirm
-the study type before choosing analytics: conjoint calculations require conjoint
-results and their respondent artifacts.
+Where study discovery exists, it reads a cache containing studies you own. Before deciding that a study is absent, check the cache's age and what it covers. Verify what kind of study it is before selecting analytics. Conjoint calculations need both the conjoint results and the respondent artifacts tied to them.
 
-Direct numeric tools are the default analysis path. The optional `ask_analyst`
-tool, or its older `ask_experiment` alias, delegates interpretation and may incur
-model inference costs. Use the names advertised by your connected server.
+Make direct numeric tools your normal analysis route. For delegated interpretation, use the optional `ask_analyst` tool; its former alias is `ask_experiment`. This option can create model inference costs. Take tool names from what your connected server advertises.
 
 ### Review the design with your assistant
 
-- Keep one dimension per attribute level: use `$14`, not `$14 with premium
-  support`. Use exact values and units instead of ranges.
-- Prefer distinct, actionable attributes with realistic, mutually exclusive
-  levels. Rehoboam's starting guidance is 5–7 attributes and 3–4 levels each;
-  adapt the design to the decision rather than adding filler.
-- Preserve a supplied design and choice question. Ask about consequential gaps
-  instead of silently replacing the customer's inputs.
-- Include a “not offered” level or a “neither” choice only when it represents a
-  real decision option. Review those settings explicitly.
-- Review the resolved respondent count before promising subgroup analysis.
-  `confidence_level` is an output summary, not a control for sample size. Follow
-  the selected tool's sample-size requirements; report unavailable comparisons
-  rather than substituting overall results.
+- Each attribute level needs a single dimension. Choose `$14` instead of `$14 with premium support`. Supply exact values and units because ranges lack precision.
+- Pick attributes that lead to clear actions and stay distinct. Levels need to be realistic, and no two levels may overlap. Rehoboam suggests 5–7 attributes and 3–4 levels per attribute as an initial guide. Fit the final design to the decision, without filler.
+- Retain any design and choice question supplied by the customer. Ask when a missing answer could matter. Never quietly overwrite customer inputs.
+- A “not offered” level or a “neither” choice belongs in the study only if someone can actually choose it. Check these settings directly.
+- Look at the resolved respondent count before making promises about subgroup analysis. `confidence_level` summarizes output. It cannot control sample size. Meet the sample-size requirements for whichever tool you select. If a comparison cannot be produced, report it as unavailable. Do not substitute overall results.
 
-After approval, poll the returned run. A timeout is a reason to retry a read,
-not to launch again. Keep the run ID, specification hash, approval receipt, and
-idempotency key. If the client cannot display the launch confirmation, stop and
-use the browser workflow rather than retrying with new keys.
+Poll the run returned after approval. If the read times out, repeat that read. Never respond by launching again. Store the run ID together with the specification hash, approval receipt, and idempotency key.
 
-## Review before approving a paid launch
+Stop when the client is unable to show the launch confirmation. Move to the browser workflow. New keys and further retries are the wrong fix.
 
-Draft creation and revision support conjoint designs. `start_experiment` also
-accepts the direct request shapes described in its schema. A stored draft and a
-direct request are different inputs; inspect the exact tool definition before
-constructing a call.
+## Check the request before a paid launch
 
-The server asks for confirmation through the MCP client's trusted elicitation
-flow. An approval sentence inside an assistant message is not that confirmation.
-Review the displayed experiment, retain its idempotency key and launch receipt,
-and use the same identity to reconcile an interrupted attempt. Do not invent a
-new key merely because a response timed out.
+Check the full request before you approve a paid launch.
 
-The `advanced` object is a closed, typed set of options. It is not an arbitrary
-REST passthrough. See [the complete input schemas](/reference/mcp-tools) for
-required keys, defaults, enumerations, nested options, and constraints. Browser,
-REST, and MCP defaults can differ, so inspect the resolved request you approve.
+You can create and revise drafts for conjoint designs. `start_experiment` also takes the direct request shapes in its schema. A saved draft and a direct request use different inputs. Read the exact tool definition before you build a call.
 
-After launch, poll the original run. `in-queue`, `running`, and `unknown` are
-non-terminal. A missing provider record does not prove failure. Check for the
-expected result artifacts even after `finished`; see
-[Poll a run](/guides/poll-a-run).
+The server uses the MCP client's trusted elicitation flow to ask for approval. An approval sentence in an assistant message does not count.
 
-## Choose an analysis tool deliberately
+Check the experiment on screen, and keep its idempotency key and launch receipt. Use the same identity to match an interrupted attempt. Do not create a new key just because a response times out.
+
+The `advanced` object has a fixed set of typed options. You cannot use it as an open REST passthrough. Read [the full input schemas](/reference/mcp-tools) for required keys, defaults, allowed values, nested options, and limits.
+
+The browser, REST, and MCP can use different defaults. Check the resolved request that you approve.
+
+After launch, keep polling that same run. `in-queue`, `running`, and `unknown` are non-terminal states. Do not call the run failed just because its provider record is missing.
+
+Even after `finished`, check for the expected result artifacts. See [Poll a run](/guides/poll-a-run).
+
+## Choose an analysis tool for your question
+
+The right analysis tool depends on your research question.
 
 | Tool                                 | Use it for                                               | Interpretation boundary                                                   |
 | ------------------------------------ | -------------------------------------------------------- | ------------------------------------------------------------------------- |
@@ -280,19 +246,16 @@ expected result artifacts even after `finished`; see
 | `get_factors_affecting_latent_trait` | Inspect modeled associations with a specified trait      | A model association is not independent human validation of a construct    |
 | `get_clusters_or_segments`           | Explore patterns of preference heterogeneity             | Exploratory segments need stability checks and a justified interpretation |
 
-Use metadata to obtain actual identifiers rather than guessing attribute,
-level, or segment keys. Inspect each tool's output schema before turning its
-result into a chart or report. The [methodology guide](/concepts/methodology)
-sets out the research validity checks to apply before sharing a conclusion.
+Get real IDs from metadata. Do not guess attribute, level, or segment keys. Read the output schema for each tool before you put its result in a chart or report. Before you share a conclusion, follow the research validity checks in the [research guide](/concepts/methodology).
 
-## Read the same documentation programmatically
+## Read the same docs with code
 
-- [/llms.txt](https://docs.subconscious.ai/llms.txt): page index for assistants.
-- [/llms-full.txt](https://docs.subconscious.ai/llms-full.txt): rendered public documentation text.
-- [/docs-manifest.json](https://docs.subconscious.ai/docs-manifest.json): page digests and documentation revision.
-- [/mcp/tools.json](https://docs.subconscious.ai/mcp/tools.json): complete pinned MCP tool contract.
-- [/openapi/openapi-manifest.json](https://docs.subconscious.ai/openapi/openapi-manifest.json): REST provenance.
+Use these endpoints to read the same public docs with code.
 
-Use the [REST API](/get-started/quickstart) for an application integration that
-needs explicit HTTP requests and responses. Use the browser workflow when you
-want to inspect each study-design step visually.
+- [/llms.txt](https://docs.subconscious.ai/llms.txt): gives assistants a page index.
+- [/llms-full.txt](https://docs.subconscious.ai/llms-full.txt): gives the rendered text of the public docs.
+- [/docs-manifest.json](https://docs.subconscious.ai/docs-manifest.json): gives page digests and the docs revision.
+- [/mcp/tools.json](https://docs.subconscious.ai/mcp/tools.json): gives the full pinned MCP tool contract.
+- [/openapi/openapi-manifest.json](https://docs.subconscious.ai/openapi/openapi-manifest.json): gives REST provenance.
+
+Choose the [REST API](/get-started/quickstart) when your app integration needs explicit HTTP requests and responses. Choose the browser workflow when you want to see each study design step.

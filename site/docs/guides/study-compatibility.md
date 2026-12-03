@@ -3,22 +3,15 @@ id: study-compatibility
 title: Choose a study for your decision
 description: Eight business decisions mapped to research methods, required inputs, answer shapes, and the current REST, MCP, and guided study workflows.
 ---
-
 # Choose a study for your decision
 
-**Test the decision before committing the budget.** Subconscious connects
-controlled experiments on synthetic populations with models of choice, price,
-product configuration, and competitive response. Start with the action you can
-take, then choose the study that can distinguish its effect.
+**Pick the study that tests your next step.** Do this before you spend money. We run controlled tests on simulated buyers. Our models cover choice, price, product setup, and rival response. Start with a step you can take. Then pick the study that shows its effect.
 
-The eight decision families below follow the
-[Subconscious business research catalogue](https://subconscious.ai/).
-A business workflow can combine an experiment, analysis of a fitted model, and
-customer-supplied market inputs. The method names are not interchangeable API
-settings; use the [execution compatibility](#execution-compatibility) section
-before configuring a run.
+The eight decision types match our [business research list](https://subconscious.ai/). Your work flow can join three things. It can use a test and study a fitted model. It can also use market facts that you supply. You cannot swap these method names as API settings. Check [run support](#execution-compatibility) before you set up a run.
 
 ## Eight decisions, eight answer shapes
+
+**Each decision needs its own type of answer.**
 
 | Business decision | Study method | Answer to deliver |
 | --- | --- | --- |
@@ -31,11 +24,11 @@ before configuring a run.
 | **Who do we go after first?** | Preference-based segmentation | Segments with different preferences, their estimated size and value, and the action that changes choice in each. |
 | **What if a competitor cuts price next quarter?** | Market simulator on the fitted model | Conditional share, revenue, and margin under specified competitive scenarios. |
 
-These are the deliverables to agree in the study brief. A ranking does not
-automatically provide causal effects, and a fitted choice model does not supply
-market size, costs, distribution, or repeat purchases on its own.
+Use the study brief to agree on these results. A rank alone does not show cause and effect. A fitted choice model has limits too. Alone, it gives no market size or costs. It also gives no distribution or repeat buys.
 
 ## Bring the inputs that make the answer useful
+
+**The right inputs make the study result useful.**
 
 | Decision family | Inputs beyond the common population and study brief |
 | --- | --- |
@@ -48,15 +41,11 @@ market size, costs, distribution, or repeat purchases on its own.
 | **Segments** | Respondent-level preference data; the segmentation method; minimum group sizes; stability checks; external weights and value inputs for market sizing. A sample cluster's proportion is not automatically a market proportion. |
 | **Competition** | A fitted model; complete competitor configurations using tested levels; baseline and changed scenarios; costs, market size, and distribution assumptions where financial outputs are required. |
 
-For every family, record the intervention, comparison, outcome, decision rule,
-and evidence that would change your mind. Use the
-[study brief](/guides/research-design#write-the-study-brief) and
-[population guide](/guides/design-a-population).
+For each type, write down five things. Name the change you will test. Name what you will compare it with. Name the result you will measure. Set the rule for your choice. Name the proof that would change your mind. Use the [study brief](/guides/research-design#write-the-study-brief) and [population guide](/guides/design-a-population).
 
-## Execution compatibility
+## Execution compatibility {#execution-compatibility}
 
-Choose an entry point by the measured task, not by the business label. The
-published REST and MCP contracts define what an integration can submit today.
+**Pick the entry point that fits your measured task.** Do not pick it from the business name. The published REST and MCP contracts set what your code can send today.
 
 | Path | Supported configuration | How to use it |
 | --- | --- | --- |
@@ -67,68 +56,42 @@ published REST and MCP contracts define what an integration can submit today.
 
 ### Options that change the interpretation
 
-- **Supplied designs:** `pre_cooked_attributes_and_levels_lookup` fixes the
-  submitted attribute levels. Set `null_levels: false` to avoid adding a
-  `Not available` level. This is separate from `add_neither_option`, which
-  controls the choice-task opt-out.
-- **Response format:** `discrete` records a choice; `probabilistic` requests a
-  probability allocation. Neither setting creates a dedicated best–worst,
-  complete-ranking, or quantity/frequency instrument.
-- **Population:** select a supported population mode before adding modeled
-  traits. A modeled trait enriches respondents; it is not verified behavioral
-  recruitment. See [Design a population](/guides/design-a-population).
-- **Repeatability:** retain the actual design, population settings, seeds,
-  model, run identity, and artifacts. Use
-  [reproducible run controls](/guides/reproducible-runs) for paired comparisons.
-  Repeating a configuration is different from preserving accuracy across time.
-- **Uncertainty:** distinguish a confidence interval on an estimated effect,
-  variation across respondent utilities, and uncertainty in a calibrated
-  forecast. The run's `confidence_level` is a summary label derived from model
-  fit. Setting that field in a launch request does not select an interval's
-  confidence level or guarantee accuracy.
+**These settings change what the results mean.**
 
-### Read the analysis contract
+- **Supplied designs:** `pre_cooked_attributes_and_levels_lookup` locks the attribute levels that you send. Set `null_levels: false` so no `Not available` level gets added. This is separate from `add_neither_option`. That field controls the choice-task opt-out.
+- **Response format:** `discrete` records a choice. `probabilistic` asks for a probability split. Neither setting makes a special best-worst tool. Neither makes a full-ranking or quantity/frequency tool.
+- **Population:** Pick a supported population mode first. Then add modeled traits. A modeled trait adds detail to respondents. It does not prove behavior-based recruitment. See [Design a population](/guides/design-a-population).
+- **Repeat runs:** Keep the actual design and population settings. Keep the seeds, model, run ID, and artifacts too. Use [reproducible run controls](/guides/reproducible-runs) for paired tests. Repeating a setup does not preserve accuracy over time.
+- **Uncertainty:** Keep three things apart. First, a confidence interval applies to an estimated effect. Second, respondent utilities can differ. Third, a calibrated forecast has its own uncertainty. The run's `confidence_level` is a summary label based on model fit. If you set that field at launch, it does not set the interval's confidence level. It does not guarantee accuracy.
 
-`get_analytics_metadata` supplies exact labels for the run. `get_market_share`
-compares complete product configurations using the fitted respondent utilities;
-its shares are conditional on the submitted set. `get_clusters_or_segments`
-finds preference patterns under its sample-size constraints.
+### Read the analysis contract {#read-the-analysis-contract}
 
-Two names deserve particular care: `get_posterior_distribution` summarizes
-respondent utilities with empirical intervals, not population confidence
-intervals or probability-point causal effects. The legacy
-`get_willingness_to_pay` tool returns categorical utility ratios, **not currency
-willingness to pay**. A monetary premium requires a valid signed price slope in
-currency units and an appropriate uncertainty calculation. Read the actual
-returned scale before naming a business metric.
+**Check each output's scale and limits before you name a business result.**
 
-## Turn a scenario into a prospective forecast
+`get_analytics_metadata` gives the exact labels for the run. `get_market_share` compares full product setups. It uses the fitted respondent utilities. Its shares depend on the set you send. `get_clusters_or_segments` finds preference patterns. Its sample-size limits still apply.
 
-A choice model lets you change an offer in the model before changing it in the
-market. That is the starting point for prospective decision analysis.
+Two names need extra care. `get_posterior_distribution` sums up respondent utilities with empirical intervals. These are not population confidence intervals. They are not probability-point causal effects either.
 
-To forecast units, revenue, or contribution, connect the modeled response to a
-declared market size and time period, availability, adoption/choice calibration,
-quantity and repeat behavior, and costs as applicable. Validate that connection
-against relevant held-out human or market evidence. Carry uncertainty from both
-the experiment and these additional inputs into the result.
+The legacy `get_willingness_to_pay` tool returns categorical utility ratios. This is **not currency willingness to pay**.
 
-For a competitor-price decision, preserve the baseline assortment, change the
-competitor's price within the modeled range, and compare the resulting shares.
-Add market and cost inputs before presenting a revenue or margin forecast.
-If a new competitor introduces an untested attribute or changes the decision
-context, revise the study instead of extrapolating silently.
+A monetary premium needs a valid signed price slope. The slope must use currency units. You also need a suitable uncertainty calculation. Check the returned scale before you name a business metric.
 
-This lets one fitted model inform multiple decisions while making the conditions
-behind each answer inspectable. See
-[Causal and prospective analytics](/concepts/prospective-analytics) for the
-difference between observing behavior, estimating an intervention, and forecasting
-its business consequences.
+## Turn a scenario into a prospective forecast {#turn-a-scenario-into-a-prospective-forecast}
+
+**A fitted choice model lets you test an offer change first.** You can change the market after you check the model. This starts prospective decision analysis.
+
+To forecast units, revenue, or contribution, link the model response to your market facts. State the market size and time period. Add availability and adoption/choice calibration. Add quantity, repeat behavior, and costs when they apply.
+
+Check this link against relevant held-out human or market evidence. Carry uncertainty from the experiment and these inputs into the result.
+
+For a rival price decision, keep the baseline assortment fixed. Change the rival's price within the modeled range. Then compare the new shares. Add market and cost inputs before you present a revenue or margin forecast.
+
+If a new rival adds an untested attribute, revise the study. Also revise it if the decision context changes. Do not stretch the old answer without saying so.
+
+One fitted model can now guide several decisions. Your team can inspect the conditions behind each answer. See [Causal and prospective analytics](/concepts/prospective-analytics). It contrasts three tasks. These are watching behavior, estimating an intervention, and forecasting business results.
 
 ## Start with the decision you face
 
-Choose a row, complete its inputs, and name the outcome and decision threshold.
-Then [design the study](/guides/research-design), review its execution path, and
-retain the result with its assumptions and validation evidence. For a specialized
-study, include the chosen method and required deliverables in your
-[support request](mailto:support@subconscious.ai).
+**Turn your decision into a study with clear inputs and an action threshold.** Pick a row. Fill in its inputs. Name the outcome and decision threshold. Then [design the study](/guides/research-design) and review how it will run. Keep the result, its assumptions, and its validation evidence.
+
+For a specialized study, use your [support request](mailto:support@subconscious.ai). Name the method you chose and the results you need.

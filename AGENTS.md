@@ -70,6 +70,7 @@ These are enforced by review, not by CI. They come from the design-system
 - Do not publish open questions or notes to ourselves. If a page raises a
   question, answer it or delete it.
 - Do not publish performance or accuracy claims without a source on the page.
+- **Approved paid-API exception (`subconscious-ai-docs` only, Owner: Avi Yashchin, `2026-12-03`):** AWS Bedrock Moonshot Kimi K3.1 (`us.moonshotai.kimi-k3.1`, fallback `global.moonshotai.kimi-k3.1`, Doppler `beca/dev`, billed to AWS Bedrock credits) is authorized here for watermark-removal + 6th-grade BLUF ASD-STE100 prose rewrites of concept and guide pages under `site/docs/` (excluding generated API references, MCP tool reference, and legal policies), preserving links, frontmatter, tables, code blocks, and verified claims.
 
 ## Constraints
 

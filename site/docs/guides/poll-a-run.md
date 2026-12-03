@@ -3,11 +3,9 @@ id: poll-a-run
 title: Poll a run
 description: Track the original experiment run, handle uncertain states, and verify its result artifacts.
 ---
-
 # Poll a run
 
-Keep the `wandb_run_id` returned by your launch request. Poll that identity until
-there is a terminal result or your client stops waiting.
+Save `wandb_run_id` from your launch response. Poll that ID until a final result arrives or your client stops waiting.
 
 ```bash
 curl "https://api.subconscious.ai/api/v1/runs/$RUN_ID/status" \
@@ -27,21 +25,15 @@ curl "https://api.subconscious.ai/api/v1/runs/$RUN_ID/status" \
 | `killed` | Yes | Execution was stopped; inspect available evidence. |
 | `lost` | Yes | An existing non-terminal run record exceeded the six-hour grace window. Reconcile that run before retrying. |
 
-For a run that has not been deleted, missing status evidence produces
-`unknown`, not a terminal failure. The run-details endpoint can separately return
-`404` before results exist; inspect its retry information and continue polling status.
+Keep polling when a run that was not deleted returns `unknown` because status evidence is missing. This response is not a final failure. The run-details endpoint can return `404` before results exist. Check its retry details and continue polling status.
 
-Deleted runs are different: status and details requests can return `404` because
-the run is no longer visible. A `404` alone does not establish the cause.
-If you deleted the run, stop polling it. Contact
-[support@subconscious.ai](mailto:support@subconscious.ai) if deletion was unintended;
-do not automatically launch a replacement.
+After deletion, status and details requests can return `404` because the run is no longer visible. By itself, `404` does not show the cause.
+
+Stop polling if you deleted the run. Email [support@subconscious.ai](mailto:support@subconscious.ai) if you did not mean to delete it. Do not start a replacement automatically.
 
 ## Poll politely
 
-Poll every 30–60 seconds and bound how long your client waits. Completion time
-depends on the design, population and queue. If your client times out, save the
-run ID and resume polling later. A client timeout does not cancel the server run.
+Poll every 30 to 60 seconds, and set a limit on how long your client waits. The design, population, and queue affect completion time. If the client wait expires, save the run ID and poll again later. The server run continues after a client timeout.
 
 ## Inspect the result
 
@@ -50,20 +42,12 @@ curl "https://api.subconscious.ai/api/v1/runs/$RUN_ID" \
   -H "Authorization: Bearer $SUBCONSCIOUS_TOKEN"
 ```
 
-The response wraps the result in `run_details`. Review the recorded design,
-population and available artifacts in Analytics Studio or through the
-[customer MCP tools](/reference/mcp-tools). A `finished` label alone does not
-prove that the expected evidence is present. Artifact existence alone does not
-prove that the experiment is valid; apply the
-[research validity checklist](/concepts/methodology#research-validity-checklist).
+The response puts the result inside `run_details`; check its evidence before you use it. Review the recorded design, population, and available artifacts in Analytics Studio or with the [customer MCP tools](/reference/mcp-tools).
+
+A `finished` label by itself does not confirm that the expected evidence is present. Artifacts alone do not show that the experiment is valid. Use the [research validity checklist](/concepts/methodology#research-validity-checklist).
 
 ## Recover an ambiguous launch
 
-Do not automatically resubmit after a fixed delay. REST does not provide the
-MCP draft-and-launch idempotency protocol. An automatic retry can create a
-second experiment while the first is still running.
+Do not send the launch again automatically after a fixed delay. REST has no MCP draft-and-launch idempotency protocol. This retry can start a second experiment while the original one is still active.
 
-If launch timed out before returning an ID, check Holodeck and contact
-[support@subconscious.ai](mailto:support@subconscious.ai) with the approximate
-submission time and any run ID you received. Reconcile the original submission
-before launching again. Never include your access token in the message.
+Check Holodeck if the launch wait expires before you get an ID. Tell [support@subconscious.ai](mailto:support@subconscious.ai) roughly when you submitted the launch, and include any run ID you received. Confirm what happened to the first submission before you launch again. Never share your access token in that message.

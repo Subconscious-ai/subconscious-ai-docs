@@ -4,14 +4,13 @@ description: Comparison of our results to the Adam et al. 2019 paper
 source: gitbook
 status: review-required
 ---
-
 # Adam (Patient Preferences in Complementary and Conventional Medicine)
 
 # Adam (Patient Preferences in Complementary and Conventional Medicine)
 
-[Adam et a](https://pubmed.ncbi.nlm.nih.gov/30565073/)l use a discrete choice experiment to assess patient preferences in in Berlin and Munich, Germany.
+[Adam et al.](https://pubmed.ncbi.nlm.nih.gov/30565073/) measured patient preferences in Berlin and Munich, Germany. The team used a discrete choice experiment.
 
-Interact with Our Data
+Explore our data:
 
 <https://wandb.ai/why-earth/subconscious-ai/reports/Adam-2019--VmlldzozOTM0NTc1>
 

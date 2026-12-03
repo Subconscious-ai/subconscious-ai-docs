@@ -4,14 +4,13 @@ description: Comparison of our results to the Wu, Liao, and Chatwuthikrai 2014 p
 source: gitbook
 status: review-required
 ---
-
 # Wu (Subcompact Car Product Design)
 
 # Wu (Subcompact Car Product Design)
 
-[Wu, Liao, and Chatwuthikrai](https://www.sciencedirect.com/science/article/abs/pii/S0957417413008257) use a conjoint experiment to assess preferences for vehicle features among Thai consumers.
+[Wu, Liao, and Chatwuthikrai](https://www.sciencedirect.com/science/article/abs/pii/S0957417413008257) measured which vehicle features Thai consumers prefer. Their test used a conjoint experiment.
 
-Interact with our Data
+View our data
 
 <https://wandb.ai/why-earth/subconscious-ai/reports/Wu-2014--VmlldzozOTM1MDc0>
 

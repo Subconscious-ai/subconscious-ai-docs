@@ -4,14 +4,13 @@ description: Comparison of our results to the Claret, Guerrero, and Aguirre 2012
 source: gitbook
 status: review-required
 ---
-
 # Claret (Consumer Choice for Fish)
 
 # Claret (Consumer Choice for Fish)
 
-[Claret, Guerrero, and Aguirre](https://doi.org/10.1016/j.foodqual.2012.05.006) use a conjoint experiment to determine what  characteristics of fish are important to Spanish consumers.
+The study shows which fish traits matter to Spanish consumers. [Claret, Guerrero, and Aguirre](https://doi.org/10.1016/j.foodqual.2012.05.006) ran a conjoint experiment to measure their choices.
 
-Interact with our Data
+Explore our data
 
 <https://api.wandb.ai/links/why-earth/g64c671m>
 

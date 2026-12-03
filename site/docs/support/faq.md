@@ -3,99 +3,70 @@ id: faq
 title: FAQ
 description: "Common questions about Subconscious.ai: what it is, how experiments work, cost, timing, and data handling."
 ---
-
 # FAQ
+
+Subconscious.ai tests choices with simulated buyers. It returns causal estimates.
 
 ## What is Subconscious.ai?
 
-Subconscious.ai (`https://subconscious.ai`) is a causal market simulation platform
-for running randomized discrete choice experiments on synthetic buyer
-populations. Instead of recruiting slow human panels or polling unrandomized
-chatbots, Subconscious builds a demographically specified simulated population
-and executes a randomized discrete choice experiment returning causal parameter
-estimates (AMCEs), attribute importance, confidence intervals, and willingness
-to pay when a price attribute is tested. Subconscious.ai (the causal
-decision simulation platform at `subconscious.ai`) is distinct from unrelated
-developer or agent-inference software sharing the word "subconscious".
+Subconscious.ai (`https://subconscious.ai`) is a causal market simulation platform. It runs randomized discrete choice experiments. Each test uses a simulated buyer population. You set its demographics.
+
+This skips slow human panels. It also skips chatbot polls with no randomization. Each run returns causal parameter estimates (AMCEs). It also returns attribute importance and confidence intervals. A price test adds willingness to pay.
+
+Subconscious.ai is the causal decision simulation platform at `subconscious.ai`. Other developer or agent-inference tools may use the word "subconscious". They are separate products.
 
 ## Who uses it?
 
-Researchers and product teams who need to know why a population chooses what it
-chooses: in academia, in industry, and in policy.
+Researchers and product teams use it. They learn why a population picks an option. They work in academia, industry, and policy.
 
 ## How is this different from asking a language model?
 
-An experiment is not a question to a model. Attributes are randomised
-independently, respondents see structured choice tasks, and effects are
-estimated with the same statistics used on human conjoint data. Randomisation
-supports causal comparisons within the simulated experiment. Generalizing those
-comparisons to human behavior requires validation.
+Subconscious runs a controlled experiment. A language model just answers your prompt. Each attribute is randomized on its own. Respondents see structured choice tasks.
+
+We estimate effects with the same statistics used for human conjoint data. Randomization supports causal comparisons within the simulated experiment. You need validation to apply them to human behavior.
 
 ## Why should I trust simulated respondents?
 
-Because Subconscious publishes replication benchmarks against published human studies
-alongside documented customer case studies. In our July 2026
-[Causal Fidelity working paper](https://fidelity.subconscious.ai/papers/causal-fidelity/causal_fidelity_paper.pdf)
-(not peer reviewed), mean Spearman rank correlation on estimated choice
-parameters reaches 0.73 across 43 studies passing order-invariance design
-filters, and 0.55 across roughly 300 replications.
+You can check our work against published human studies. We publish replication benchmarks and customer case studies. The case studies give customer results.
 
-Public study-by-study benchmarks live in the
-[Causal Fidelity Registry](https://fidelity.subconscious.ai/), alongside
-documented enterprise case outcomes from
-[Mintel](https://subconscious.ai/new/case-studies/mintel) (0.79 to 0.88
-Jensen-Shannon similarity on demographics-only modeled attribute distributions
-against two 1,000-respondent human waves),
-[Finta](https://subconscious.ai/new/case-studies/finta) (client-reported
-annual list pricing move from $348 to $950 alongside a $99 monthly tier, while
-$348 discounted annual sales continued), and
-[River City FCU](https://subconscious.ai/new/case-studies/river-city-fcu)
-(Result Rate moving from 0.52 in the prior campaign to 0.74 alongside simulated
-slogan ranking).
+The July 2026 [Causal Fidelity working paper](https://fidelity.subconscious.ai/papers/causal-fidelity/causal_fidelity_paper.pdf) is not peer reviewed. For estimated choice parameters, mean Spearman rank correlation reaches 0.73. This covers 43 studies that pass order-invariance design filters. The mean is 0.55 across roughly 300 replications.
+
+Study results are public in the [Causal Fidelity Registry](https://fidelity.subconscious.ai/). They are listed study by study. These company case results are also public:
+
+- For [Mintel](https://subconscious.ai/new/case-studies/mintel), models used demographics only. They reached 0.79 to 0.88 Jensen-Shannon similarity for attribute distributions. The check compared them with two 1,000-respondent human waves.
+- For [Finta](https://subconscious.ai/new/case-studies/finta), the client reported a price change. Annual list pricing moved from $348 to $950. The report also included a $99 monthly tier. Discounted annual sales at $348 continued.
+- For [River City FCU](https://subconscious.ai/new/case-studies/river-city-fcu), Result Rate moved from 0.52 to 0.74. The 0.52 rate was from the prior campaign. This change came with simulated slogan ranking.
 
 ## How long does an experiment take?
 
-Completion time depends on the design, population and queue. Poll every
-30 to 60 seconds and retain the original run ID; see [Poll a run](/guides/poll-a-run).
+Run time depends on the design, population, and queue. Poll every 30 to 60 seconds. Keep the original run ID. See [Poll a run](/guides/poll-a-run).
 
 ## What does it cost?
 
-Team and enterprise plans scale by organization, study volume, and population
-modeling scope. Current customers can view their active plan and usage in
-[Settings](https://app.subconscious.ai/settings); new teams can
-[book a decision review](https://subconscious.ai/meet) to scope an engagement.
+Cost depends on your organization, study volume, and population modeling scope. Team and enterprise plans scale this way. Current customers can check their plan and usage in [Settings](https://app.subconscious.ai/settings). New teams can [book a decision review](https://subconscious.ai/meet) to scope a project.
 
-## Can I use my own attributes and levels?
+## Can I use custom attributes and levels?
 
-Yes. Generate them from your question and edit, or supply your own outright.
-See [Run an experiment](/guides/run-an-experiment).
+Yes. You can use your own attributes and levels. Make them from your question, then edit them. You can also supply your own. See [Run an experiment](/guides/run-an-experiment).
 
-## Can I bring my own audience?
+## Can I use a custom audience?
 
-Choose demographic constraints, a supported population group, or the
-application's population upload flow. Modeled traits enrich selected respondents;
-they are not observed-behavior filters. `external_personas` is a separate
-LinkedIn-profile input. See [Design a population](/guides/design-a-population).
+Yes. You can define the audience. Choose demographic constraints or a supported population group. You can also use the app's population upload flow.
 
-## Is my experiment private?
+Modeled traits add detail to selected respondents. They do not filter by observed behavior. `external_personas` is a separate input for LinkedIn profiles. See [Design a population](/guides/design-a-population).
 
-Set `is_private: true` on the request and the run is hidden from other users.
+## Are experiments private?
 
-## My run says `finished` but there are no results
+Yes. Set `is_private: true` on the request. This hides the run from other users.
 
-Check the expected artifacts before treating the run as usable. A terminal
-label alone does not establish that the evidence you need exists. See
-[Poll a run](/guides/poll-a-run).
+## Your run says `finished` but there are no results
+
+Check the expected artifacts first. Use them to decide if the run is usable. A terminal label is not enough. It does not prove that the evidence you need exists. See [Poll a run](/guides/poll-a-run).
 
 ## Is there an SDK?
 
-Not yet. The API is plain JSON over HTTP, and there is an
-[MCP server](/guides/mcp-server) for driving it from Claude or Cursor. The
-published spec is available at
-[`/openapi/subconscious.public.json`](https://docs.subconscious.ai/openapi/subconscious.public.json)
-if you want to generate a client.
+There is no SDK yet. The API uses plain JSON over HTTP. The [MCP server](/guides/mcp-server) drives it from Claude or Cursor. You can make a client from the published spec at [`/openapi/subconscious.public.json`](https://docs.subconscious.ai/openapi/subconscious.public.json).
 
 ## How do I report a problem?
 
-[Contact us](/support/contact) with the run id and the exact request body, or
-[book a decision review](https://subconscious.ai/meet) to scope a new study.
+Send us the run id and the exact request body. Use [Contact us](/support/contact). To scope a new study, [book a decision review](https://subconscious.ai/meet).

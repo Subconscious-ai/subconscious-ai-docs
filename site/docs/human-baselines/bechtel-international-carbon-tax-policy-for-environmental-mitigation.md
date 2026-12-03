@@ -4,14 +4,13 @@ description: Comparison of our results to the Bechtel, Scheve, and van Lieshout 
 source: gitbook
 status: review-required
 ---
-
 # Bechtel (International Carbon Tax Policy for Environmental Mitigation)
 
 # Bechtel (International Carbon Tax Policy for Environmental Mitigation)
 
-[Bechtel, Scheve, and van Lieshout](https://www.nature.com/articles/s41467-022-33830-8) use a discrete choice experiment to assess preferences of residents of the U.S., U.K., Germany, and France for various aspects of carbon tax packages. We compare the U.S. results to the pooled results.
+[Bechtel, Scheve, and van Lieshout](https://www.nature.com/articles/s41467-022-33830-8) ran a discrete choice experiment on carbon tax plans. It measured the choices of residents in the U.S., U.K., Germany, and France. The choices show which parts of carbon tax packages people prefer. We compare the U.S. results with the pooled results.
 
-Interact with our Data
+View and use our data
 
 <https://wandb.ai/why-earth/subconscious-ai/reports/Bechtel-International-Carbon-Tax-Policy-for-Environmental-Mitigation---VmlldzozODYwNzM3>
 
