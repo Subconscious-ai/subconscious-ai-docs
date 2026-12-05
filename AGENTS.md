@@ -36,7 +36,7 @@ the built routes (`verify-built-routes`).
 `onBrokenLinks` and `onBrokenAnchors` are set to `throw`, so a bad link fails
 the build rather than shipping a dead page.
 
-Three checks run in CI beside the build, and all three are cheap enough to run
+Four checks run in CI beside the build, and all four are cheap enough to run
 before opening a pull request. `test:agent-source-contracts` is the one that
 will surprise you: it fails when a pinned source in `site/provenance/` no longer
 matches its recorded SHA-256. That is not a flake. It means Rehoboam
