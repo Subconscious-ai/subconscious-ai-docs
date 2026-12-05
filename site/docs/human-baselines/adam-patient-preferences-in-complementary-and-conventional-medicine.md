@@ -6,8 +6,6 @@ status: review-required
 ---
 # Adam (Patient Preferences in Complementary and Conventional Medicine)
 
-# Adam (Patient Preferences in Complementary and Conventional Medicine)
-
 [Adam et al.](https://pubmed.ncbi.nlm.nih.gov/30565073/) measured patient preferences in Berlin and Munich, Germany. The team used a discrete choice experiment.
 
 Explore our data:

@@ -26,6 +26,7 @@ pnpm start                            # local dev server
 pnpm run test:release-proof           # deployment proof
 pnpm run test:ci-contracts            # CI credential and contract checks
 pnpm run test:agent-source-contracts  # pinned source digests
+pnpm run prose-check                  # writing rules on handwritten pages
 bash scripts/agent/validate-fast.sh   # complete local pre-merge gate
 ```
 
@@ -35,7 +36,7 @@ the built routes (`verify-built-routes`).
 `onBrokenLinks` and `onBrokenAnchors` are set to `throw`, so a bad link fails
 the build rather than shipping a dead page.
 
-Three checks run in CI beside the build, and all three are cheap enough to run
+Four checks run in CI beside the build, and all four are cheap enough to run
 before opening a pull request. `test:agent-source-contracts` is the one that
 will surprise you: it fails when a pinned source in `site/provenance/` no longer
 matches its recorded SHA-256. That is not a flake. It means Rehoboam
@@ -57,15 +58,32 @@ updating deliberately rather than silently.
 - **Styling**: `site/src/css/custom.css`, which maps Infima onto the vendored
   `contract.css` from the design-system repo. Change the contract copy by
   re-copying it, not by editing it in place.
+- **Writing-rule checker**: `site/scripts/prose-check.mjs` is a byte-for-byte
+  copy of `scripts/prose-check.mjs` in the design-system repo. To change a rule,
+  change it there, then re-copy the file. Never edit the copy in place.
 
 ## Writing rules
 
-These are enforced by review, not by CI. They come from the design-system
-`WRITING.md`.
+CI enforces these rules. They come from the design-system `WRITING.md`.
+`bash scripts/agent/validate-fast.sh` runs `pnpm run prose-check`, which checks
+every handwritten page under `site/docs/` and fails on any finding. Run
+`pnpm run prose-check` from `site/` before you push; each finding names the
+file, the line and the rule.
+
+The check skips the generated API reference, the generated MCP tool reference,
+and the two legal policies (`support/terms-of-use.md` and
+`support/privacy-policy.md`). Legal text keeps its legal wording, so these
+rules do not apply to it. To keep a line that names a banned word on purpose,
+put `prose-check-ignore` in a comment on that line.
 
 - No em-dashes inside a sentence. Use a comma, a colon, or a full stop.
 - Banned vocabulary: delve, robust, seamless, comprehensive, leverage, unlock,
-  supercharge, elevate, transform, empower.
+  supercharge, elevate, transform, empower, and the other words the checker
+  lists.
+- No filler words such as "just", "simply" or "please", and no singular first
+  person. The house voice is "we".
+- At most four sentences in one paragraph or list item. No heading repeats
+  another heading on the same page.
 - Do not publish code or instructions that do not work. Less is more.
 - Do not publish open questions or notes to ourselves. If a page raises a
   question, answer it or delete it.

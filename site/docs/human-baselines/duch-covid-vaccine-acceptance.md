@@ -6,8 +6,6 @@ status: review-required
 ---
 # Duch (COVID Vaccine Acceptance)
 
-# Duch (COVID Vaccine Acceptance)
-
 We compare our results with the U.S. results from [Duch et al.](https://www.pnas.org/doi/10.1073/pnas.2026382118). Their discrete choice experiment measured vaccine acceptance among residents of 13 countries.
 
 Use our interactive data

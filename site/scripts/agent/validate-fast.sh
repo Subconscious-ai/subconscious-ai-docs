@@ -7,6 +7,7 @@ cd "$SITE_ROOT"
 DOCS_SOURCE_REVISION="${DOCS_SOURCE_REVISION:-$(git rev-parse HEAD)}"
 export DOCS_SOURCE_REVISION
 
+pnpm run prose-check
 pnpm run test:release-proof
 pnpm run test:ci-contracts
 pnpm run test:agent-source-contracts

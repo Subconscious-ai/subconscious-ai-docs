@@ -6,8 +6,6 @@ status: review-required
 ---
 # Wu (Subcompact Car Product Design)
 
-# Wu (Subcompact Car Product Design)
-
 [Wu, Liao, and Chatwuthikrai](https://www.sciencedirect.com/science/article/abs/pii/S0957417413008257) measured which vehicle features Thai consumers prefer. Their test used a conjoint experiment.
 
 View our data

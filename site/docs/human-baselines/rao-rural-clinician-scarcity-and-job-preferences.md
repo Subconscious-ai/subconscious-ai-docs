@@ -6,8 +6,6 @@ status: review-required
 ---
 # Rao (Rural Clinician Scarcity and Job Preferences)
 
-# Rao (Rural Clinician Scarcity and Job Preferences)
-
 [Rao et al](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0082984) ran a discrete choice experiment in India. It measured physician scarcity and the job features doctors prefer.
 
 Use our data

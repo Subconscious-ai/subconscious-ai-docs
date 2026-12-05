@@ -48,7 +48,7 @@ Every successful conjoint survey runs three estimators. Their agreement helps yo
 2. **Conditional (multinomial) logit**: The standard discrete choice model. It estimates utilities across the choice set.
 3. **Hierarchical Bayes mixed logit**: MCMC estimates this model. Preferences can vary across respondents. It avoids one shared taste vector for everyone. This supports segment-level and mindset analysis.
 
-![Statistician asking a t-distribution why it cannot just be normal](/img/memes/t-distribution.png)
+![Statistician asking a t-distribution why it cannot be normal](/img/memes/t-distribution.png)
 
 We report all three on purpose. Agreement is evidence against an artifact from one model's assumptions. Disagreement tells you to look closer before acting.
 

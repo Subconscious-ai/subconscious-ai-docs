@@ -6,8 +6,6 @@ status: review-required
 ---
 # Claret (Consumer Choice for Fish)
 
-# Claret (Consumer Choice for Fish)
-
 The study shows which fish traits matter to Spanish consumers. [Claret, Guerrero, and Aguirre](https://doi.org/10.1016/j.foodqual.2012.05.006) ran a conjoint experiment to measure their choices.
 
 Explore our data
