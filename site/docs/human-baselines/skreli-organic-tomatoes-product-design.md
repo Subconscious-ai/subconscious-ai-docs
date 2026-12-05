@@ -6,8 +6,6 @@ status: review-required
 ---
 # Skreli (Organic Tomatoes Product Design)
 
-# Skreli (Organic Tomatoes Product Design)
-
 [Skreli et al.](https://www.ifama.org/resources/files/2014-Conference/1037.pdf) measured Albanian consumers' tomato preferences with a discrete choice experiment. The test checked organic growing, growing region, hothouse growing, and price.
 
 Explore our data

@@ -6,8 +6,6 @@ status: review-required
 ---
 # Ares (Yogurt Consumer Choice)
 
-# Ares (Yogurt Consumer Choice)
-
 [Ares et al](https://www.sciencedirect.com/science/article/abs/pii/S0950329309001487) tested how 3 non-sensory factors affect yogurt choice. Their choice-based conjoint study measured consumer choices between functional yogurts and regular yogurts.
 
 Use our data

@@ -6,8 +6,6 @@ status: review-required
 ---
 # Kreps (COVID Vaccine Acceptance)
 
-# Kreps (COVID Vaccine Acceptance)
-
 [Kreps et al.](https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2771872) test which traits affect COVID-19 vaccine acceptance in U.S. adults. Their discrete choice experiment checks six traits:
 
 - How well the vaccine works

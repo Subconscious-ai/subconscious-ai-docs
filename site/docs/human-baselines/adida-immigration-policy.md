@@ -6,8 +6,6 @@ status: review-required
 ---
 # Adida (Immigration Policy)
 
-# Adida (Immigration Policy)
-
 Americans preferred some Syrian refugee traits over others in 2016. [Adida, Lo, and Platas](https://doi.org/10.1371/journal.pone.0222504) used conjoint analysis to measure these preferences.
 
 Explore our data
