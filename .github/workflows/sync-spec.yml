@@ -3,8 +3,8 @@ name: Sync released API and MCP contracts
 on:
   workflow_dispatch:
   schedule:
-    # Lightweight release detection, with a daily full reconciliation.
-    - cron: "17 * * * *"
+    # Lightweight release detection every 6 hours, with a daily full reconciliation.
+    - cron: "17 */6 * * *"
     - cron: "0 7 * * *"
 
 concurrency:
@@ -36,7 +36,7 @@ jobs:
         run: |
           node site/scripts/require-ci-env.mjs GH_TOKEN
           node site/scripts/resolve-released-contract.mjs > /tmp/released-contract.json
-          if [ '${{ github.event.schedule }}' = '17 * * * *' ] && cmp -s /tmp/released-contract.json site/provenance/release.json; then
+          if [ '${{ github.event.schedule }}' = '17 */6 * * *' ] && cmp -s /tmp/released-contract.json site/provenance/release.json; then
             echo "Current successful release is already documented."
             echo "needed=false" >> "$GITHUB_OUTPUT"
           else
