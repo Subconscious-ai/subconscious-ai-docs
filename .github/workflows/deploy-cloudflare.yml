@@ -4,14 +4,9 @@ name: Deploy to Cloudflare Pages (Phase 2 opt-in)
 # onto Cloudflare Pages (Subconscious-ai/market-ontology#693).
 on:
   workflow_dispatch:
-    inputs:
-      branch:
-        description: Cloudflare Pages deployment branch name
-        required: false
-        default: main
 
 concurrency:
-  group: deploy-cloudflare-pages
+  group: deploy-cloudflare-pages-${{ github.ref }}
   cancel-in-progress: false
 
 permissions:
@@ -23,10 +18,19 @@ jobs:
     timeout-minutes: 20
     env:
       DOCS_SOURCE_REVISION: ${{ github.sha }}
+      DEPLOY_BRANCH: ${{ github.ref_name }}
+      DEPLOY_REF: ${{ github.ref }}
     defaults:
       run:
         working-directory: site
     steps:
+      - name: Guard protected production branch
+        run: |
+          if [ "$DEPLOY_BRANCH" = "main" ] && [ "$DEPLOY_REF" != "refs/heads/main" ]; then
+            echo "::error::Refusing to publish non-main ref ($DEPLOY_REF) to production branch main."
+            exit 1
+          fi
+
       - uses: actions/checkout@v4
         with:
           ref: ${{ env.DOCS_SOURCE_REVISION }}
@@ -49,7 +53,7 @@ jobs:
       - name: Verify exact build revision
         run: test "$(jq -r .revision build/revision.json)" = "$DOCS_SOURCE_REVISION"
 
-      - name: Deploy site/build to Cloudflare Pages
+      - name: Deploy site/build to Cloudflare Pages and verify live routes
         working-directory: .
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -60,7 +64,18 @@ jobs:
             echo "::error::CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID secrets are required."
             exit 1
           fi
+          DEPLOY_LOG="$(mktemp)"
           npx --yes wrangler@4 pages deploy site/build \
             --project-name subconscious-ai-docs \
-            --branch "${{ inputs.branch }}" \
-            --commit-hash "$DOCS_SOURCE_REVISION"
+            --branch "$DEPLOY_BRANCH" \
+            --commit-hash "$DOCS_SOURCE_REVISION" | tee "$DEPLOY_LOG"
+          DEPLOY_URL="$(grep -Eo 'https://[A-Za-z0-9.-]+\.pages\.dev' "$DEPLOY_LOG" | tail -n 1 || true)"
+          if [ -z "$DEPLOY_URL" ]; then
+            echo "::error::Could not determine deployed Cloudflare Pages URL from wrangler output."
+            exit 1
+          fi
+          PRODUCTION_URL="$DEPLOY_URL" \
+            DEPLOYMENT_SHA="$DOCS_SOURCE_REVISION" \
+            DEPLOYMENT_ENVIRONMENT="Production" \
+            DEPLOYMENT_STATE="success" \
+            node site/scripts/verify-production.mjs
