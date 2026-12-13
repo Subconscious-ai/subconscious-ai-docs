@@ -25,6 +25,7 @@ jobs:
         working-directory: site
     steps:
       - name: Guard protected production branch
+        working-directory: .
         run: |
           if [ "$DEPLOY_BRANCH" = "main" ] && [ "$DEPLOY_REF" != "refs/heads/main" ]; then
             echo "::error::Refusing to publish non-main ref ($DEPLOY_REF) to production branch main."
@@ -74,8 +75,15 @@ jobs:
             echo "::error::Could not determine deployed Cloudflare Pages URL from wrangler output."
             exit 1
           fi
-          PRODUCTION_URL="$DEPLOY_URL" \
-            DEPLOYMENT_SHA="$DOCS_SOURCE_REVISION" \
-            DEPLOYMENT_ENVIRONMENT="Production" \
-            DEPLOYMENT_STATE="success" \
-            node site/scripts/verify-production.mjs
+          if [ "$DEPLOY_REF" = "refs/heads/main" ]; then
+            PRODUCTION_URL="$DEPLOY_URL" \
+              DEPLOYMENT_SHA="$DOCS_SOURCE_REVISION" \
+              DEPLOYMENT_ENVIRONMENT="Production" \
+              DEPLOYMENT_STATE="success" \
+              node site/scripts/verify-production.mjs
+          else
+            # Preview deployments verify revision + 308 redirect without claiming Production proof.
+            test "$(curl -fsSL "$DEPLOY_URL/revision.json" | jq -r .revision)" = "$DOCS_SOURCE_REVISION"
+            REDIRECT_STATUS="$(curl -sS -o /dev/null -w '%{http_code}' "$DEPLOY_URL/human-baselines")"
+            test "$REDIRECT_STATUS" = "308"
+          fi
