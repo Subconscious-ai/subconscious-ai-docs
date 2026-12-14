@@ -6,6 +6,10 @@ on:
   push:
     branches: [main]
 
+concurrency:
+  group: build-docs-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   build:
     runs-on: ubuntu-24.04
@@ -51,5 +55,6 @@ jobs:
         with:
           name: docs-build-${{ env.DOCS_SOURCE_REVISION }}
           path: site/build
+          retention-days: 5
           if-no-files-found: error
 
