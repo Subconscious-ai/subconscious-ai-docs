@@ -79,6 +79,7 @@
 
   --ifm-code-font-size: 87.5%;
   --ifm-navbar-height: 60px;
+  --ifm-navbar-search-input-placeholder-color: var(--color);
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.08);
 }
 
