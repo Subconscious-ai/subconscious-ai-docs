@@ -21,6 +21,13 @@ if (ExecutionEnvironment.canUseDOM && KEY) {
     api_host: "https://us.i.posthog.com",
     person_profiles: "identified_only",
     capture_pageview: false, // we send these ourselves on route change
+    // The project is shared with the app, and its settings turn these on.
+    // Page views are the only thing the docs measure.
+    autocapture: false,
+    enable_heatmaps: false,
+    capture_dead_clicks: false,
+    capture_exceptions: false,
+    disable_session_recording: true,
   });
   posthog.capture("$pageview");
 }
