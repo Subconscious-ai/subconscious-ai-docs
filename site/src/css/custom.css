@@ -42,8 +42,6 @@
   --ifm-font-size-base: 100%;
   --ifm-line-height-base: var(--lh-body);
   --ifm-heading-line-height: var(--lh-display);
-  --ifm-h1-font-size: var(--fs-h1);
-  --ifm-h2-font-size: var(--fs-h2);
   --ifm-h3-font-size: 20px;
   --ifm-heading-font-weight: var(--fw-display);
 
@@ -87,12 +85,13 @@ body {
 }
 
 /* ---- Headings: tracking scales inversely with size --------------------- */
-.markdown h1,
 h1 {
+  font-size: var(--fs-h1);
   letter-spacing: var(--tracking-h1);
   font-weight: var(--fw-display);
 }
 .markdown h2 {
+  font-size: var(--fs-h2);
   letter-spacing: var(--tracking-h2);
   margin-top: var(--sp-8);
   padding-top: var(--sp-3);
@@ -293,11 +292,15 @@ html[data-theme] :is(.openapi-explorer__playground-container, .theme-code-block)
   container: article / inline-size;
 }
 
+/* Enlarged text can exceed the column even in a full-width article. */
+.markdown table:has(td[data-column]) {
+  overflow-wrap: anywhere;
+}
+
 /* Keep the native column headers for assistive technology. */
 @container article (max-width: 39rem) {
   .markdown table:has(td[data-column]) {
     display: block;
-    overflow-wrap: anywhere;
   }
 
   .markdown table:has(td[data-column]) thead {
