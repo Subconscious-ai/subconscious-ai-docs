@@ -47,8 +47,8 @@ importers:
         specifier: ^0.8.32
         version: 0.8.32(@docusaurus/utils@3.10.2(@swc/core@1.15.46)(postcss@8.5.23)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(react@19.2.8)
       '@subconscious-ai/registry':
-        specifier: https://design.subconscious.ai/cdn/v3/subconscious-ai-registry-3.2.0.tgz
-        version: https://design.subconscious.ai/cdn/v3/subconscious-ai-registry-3.2.0.tgz(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+        specifier: https://design.subconscious.ai/cdn/v3/subconscious-ai-registry-3.4.0.tgz
+        version: https://design.subconscious.ai/cdn/v3/subconscious-ai-registry-3.4.0.tgz(clsx@2.1.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       clsx:
         specifier: ^2.0.0
         version: 2.1.1
@@ -1975,9 +1975,9 @@ packages:
   '@standard-schema/utils@0.3.0':
     resolution: {integrity: sha512-e7Mew686owMaPJVNNLs55PUvgz371nKgwsc4vxE49zsODpJEnxgxRo2y/OKrqueavXgZNMDVj3DdHFlaSAeU8g==}
 
-  '@subconscious-ai/registry@https://design.subconscious.ai/cdn/v3/subconscious-ai-registry-3.2.0.tgz':
-    resolution: {integrity: sha512-/z3hQ+1/5YkaLLXQcLVawzvAaQ7NiQoh9u/xXbiEBbg4WAruJz683WRxM9I4NHYrzILtcOpAG4Dqdy0r8vDL/A==, tarball: https://design.subconscious.ai/cdn/v3/subconscious-ai-registry-3.2.0.tgz}
-    version: 3.2.0
+  '@subconscious-ai/registry@https://design.subconscious.ai/cdn/v3/subconscious-ai-registry-3.4.0.tgz':
+    resolution: {integrity: sha512-Mb36t+EZrQ0N7eGwUpOmcPqoeIJgSfmRrz/oHGcx7NzjfAp7/9+EToKHWMNZJ4GqV3RzYllXX9TdPCK6P77+Xg==, tarball: https://design.subconscious.ai/cdn/v3/subconscious-ai-registry-3.4.0.tgz}
+    version: 3.4.0
     peerDependencies:
       '@base-ui/react': ^1.9.0
       '@duckdb/duckdb-wasm': 1.32.0
@@ -1985,11 +1985,14 @@ packages:
       '@visx/scale': ^4.0.0
       '@visx/shape': ^4.0.0
       '@visx/text': ^4.0.0
+      clsx: ^2.1.1
+      cmdk: ^1.1.1
       d3-dag: ^1.2.2
       motion: '>=12 <15'
       react: '>=18'
       react-dom: '>=18'
       sonner: ^2.0.0
+      tailwind-merge: '>=2 <4'
     peerDependenciesMeta:
       '@base-ui/react':
         optional: true
@@ -2003,6 +2006,10 @@ packages:
         optional: true
       '@visx/text':
         optional: true
+      clsx:
+        optional: true
+      cmdk:
+        optional: true
       d3-dag:
         optional: true
       motion:
@@ -2012,6 +2019,8 @@ packages:
       react-dom:
         optional: true
       sonner:
+        optional: true
+      tailwind-merge:
         optional: true
 
   '@svgr/babel-plugin-add-jsx-attribute@8.0.0':
@@ -3146,6 +3155,7 @@ packages:
 
   crypto-js@4.2.0:
     resolution: {integrity: sha512-KALDyEYgpY+Rlob/iriUtjV6d5Eq+Y191A5g4UqLAi8CyGP9N1+FdVbkc1SxKc2r4YAYqG8JzO2KGL+AizD70Q==}
+    deprecated: Active development of CryptoJS has been discontinued. This library is no longer maintained.
 
   crypto-random-string@4.0.0:
     resolution: {integrity: sha512-x8dy3RnvYdlUcPOjkEHqozhiwzKNSq7GcPuXFbnyMOCHxX8V3OgIg/pYuabl2sbUPfIJaeAQB7PMOK8DFIdoRA==}
@@ -4209,6 +4219,7 @@ packages:
   image-size@2.0.2:
     resolution: {integrity: sha512-IRqXKlaXwgSMAMtpNzZa1ZAe8m+Sa1770Dhk8VkSsP9LS+iHD62Zd8FQKs8fbPiagBE7BzoFX23cxFnwshpV6w==}
     engines: {node: '>=16.x'}
+    deprecated: Use latest 2.x please
     hasBin: true
 
   immediate@3.3.0:
@@ -10124,8 +10135,9 @@ snapshots:
 
   '@standard-schema/utils@0.3.0': {}
 
-  '@subconscious-ai/registry@https://design.subconscious.ai/cdn/v3/subconscious-ai-registry-3.2.0.tgz(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
+  '@subconscious-ai/registry@https://design.subconscious.ai/cdn/v3/subconscious-ai-registry-3.4.0.tgz(clsx@2.1.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
     optionalDependencies:
+      clsx: 2.1.1
       react: 19.2.8
       react-dom: 19.2.8(react@19.2.8)
 
