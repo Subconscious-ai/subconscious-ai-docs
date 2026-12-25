@@ -38,7 +38,8 @@
   --ifm-heading-font-family: var(--font-display);
   --ifm-font-family-monospace: var(--font-mono);
 
-  --ifm-font-size-base: var(--fs-body);
+  /* Set the reading size on body so rem-based headings scale only once. */
+  --ifm-font-size-base: 100%;
   --ifm-line-height-base: var(--lh-body);
   --ifm-heading-line-height: var(--lh-display);
   --ifm-h1-font-size: var(--fs-h1);
@@ -75,6 +76,14 @@
 
 :root[data-theme="dark"] {
   --docusaurus-highlighted-code-line-bg: rgba(255, 255, 255, 0.12);
+}
+
+body {
+  font-size: var(--fs-body);
+}
+
+.navbar kbd {
+  font-size: var(--fs-label);
 }
 
 /* ---- Headings: tracking scales inversely with size --------------------- */
@@ -279,8 +288,13 @@ html[data-theme] :is(.openapi-explorer__playground-container, .theme-code-block)
   color: var(--field) !important;
 }
 
+/* Both sidebars return at 997px, narrowing the reading column again. */
+.markdown:has(td[data-column]) {
+  container: article / inline-size;
+}
+
 /* Keep the native column headers for assistive technology. */
-@media (max-width: 700px) {
+@container article (max-width: 39rem) {
   .markdown table:has(td[data-column]) {
     display: block;
     overflow-wrap: anywhere;

@@ -16,9 +16,13 @@
 .hero h1 {
   margin: 0 0 28px;
 }
+@media (min-width: 997px) {
+  .hero h1[data-editorial] {
+    font-size: var(--fs-display);
+  }
+}
 .intro {
-  font-size: clamp(1.125rem, 1rem + 0.4vw, 1.375rem);
-  line-height: 1.4;
+  line-height: var(--lh-body);
   max-width: 650px;
 }
 .actions {
