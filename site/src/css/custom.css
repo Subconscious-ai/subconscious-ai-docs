@@ -184,7 +184,7 @@ pre {
 
 /* react-live sets an inline outline of none on the editable pre. */
 .openapi-explorer__playground-editor pre[role="textbox"]:focus-visible {
-  outline: 2px solid var(--color) !important;
+  outline: 2px solid var(--lightColor) !important;
   outline-offset: -2px;
 }
 
