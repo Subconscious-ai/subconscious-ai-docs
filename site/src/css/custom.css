@@ -274,16 +274,45 @@ html[data-theme] .openapi-schema__required {
   color: var(--red);
 }
 
-/* The editor applies the same dark Prism theme and inline styles in both modes. */
-html[data-theme] .openapi-explorer__playground-container .token.boolean {
+/* Prism applies a dark background and inline token colors in both modes. */
+html[data-theme] :is(.openapi-explorer__playground-container, .theme-code-block) .token.boolean {
   color: var(--field) !important;
 }
 
-/* Wide option tables scroll within the reading column on phones. */
-@media (max-width: 996px) {
-  .markdown table {
+/* Keep the native column headers for assistive technology. */
+@media (max-width: 700px) {
+  .markdown table:has(td[data-column]) {
     display: block;
-    max-width: 100%;
-    overflow-x: auto;
+    overflow-wrap: anywhere;
+  }
+
+  .markdown table:has(td[data-column]) thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .markdown table:has(td[data-column]) :is(tbody, tr),
+  .markdown td[data-column] {
+    display: block;
+  }
+
+  .markdown td[data-column] {
+    padding: var(--sp-2) var(--sp-3);
+    border: 0;
+  }
+
+  .markdown td[data-column]::before {
+    content: attr(data-column) / "";
+    display: block;
+    margin-bottom: var(--sp-1);
+    color: var(--ifm-color-emphasis-700);
+    font: var(--fw-semibold) var(--fs-meta) var(--font-body);
+  }
+
+  .markdown td[data-column] code {
+    white-space: normal;
   }
 }

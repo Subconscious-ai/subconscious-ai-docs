@@ -1,8 +1,32 @@
 import type * as Preset from "@docusaurus/preset-classic";
 import type { Config } from "@docusaurus/types";
 import type * as OpenApiPlugin from "docusaurus-plugin-openapi-docs";
+import type { Root } from "mdast";
+import { toString } from "mdast-util-to-string";
+import { visit } from "unist-util-visit";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
+
+// Keep each value beside its column heading when a phone stacks the rows.
+function labelTableCells() {
+  return (tree: Root) => {
+    visit(tree, "table", (table) => {
+      const [head, ...rows] = table.children;
+      const labels = head?.children.map((cell) => toString(cell).trim());
+      if (!labels?.length || labels.some((label) => !label)) return;
+
+      for (const row of rows) {
+        row.children.forEach((cell, index) => {
+          cell.data ??= {};
+          cell.data.hProperties = {
+            ...cell.data.hProperties,
+            "data-column": labels[index],
+          };
+        });
+      }
+    });
+  };
+}
 
 const config: Config = {
   title: "Subconscious.ai Docs",
@@ -61,7 +85,7 @@ const config: Config = {
           sidebarPath: "./sidebars.ts",
           routeBasePath: "/",
           // Replication pages carry correlation statistics as LaTeX.
-          remarkPlugins: [remarkMath],
+          remarkPlugins: [remarkMath, labelTableCells],
           rehypePlugins: [rehypeKatex],
           // Required by the OpenAPI theme: it swizzles the doc item to render
           // parameters, schemas and the try-it panel.
