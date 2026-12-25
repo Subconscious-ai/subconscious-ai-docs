@@ -55,9 +55,9 @@ updating deliberately rather than silently.
   artifact is adopted on the default branch.
 - **Navigation**: `site/sidebars.ts`. The API section is generated; the rest is
   hand-listed on purpose.
-- **Styling**: `site/src/css/custom.css`, which maps Infima onto the vendored
-  `contract.css` from the design-system repo. Change the contract copy by
-  re-copying it, not by editing it in place.
+- **Styling**: `site/src/css/custom.css` maps Infima to the Lens styles from
+  `@subconscious-ai/registry`. The design-system repository owns the contract.
+  Update the package pin in `site/package.json` and its lockfile to adopt a release.
 - **Writing-rule checker**: `site/scripts/prose-check.mjs` is a byte-for-byte
   copy of `scripts/prose-check.mjs` in the design-system repo. To change a rule,
   change it there, then re-copy the file. Never edit the copy in place.

@@ -208,9 +208,6 @@ const config: Config = {
       type: "text/css",
       crossorigin: "anonymous",
     },
-    // Brand type: Inter Tight and IBM Plex Mono, the public stack from the
-    // design-system repo.
-    "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap",
   ],
 
   headTags: [
@@ -283,7 +280,11 @@ const config: Config = {
     },
     navbar: {
       title: "Subconscious.ai",
-      logo: { alt: "Subconscious.ai", src: "img/dag-mark.svg" },
+      logo: {
+        alt: "",
+        src: "img/dag-mark-ink.svg",
+        srcDark: "img/dag-mark-paper.svg",
+      },
       items: [
         {
           to: "/get-started/quickstart",

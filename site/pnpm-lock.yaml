@@ -4,6 +4,11 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+patchedDependencies:
+  docusaurus-theme-openapi-docs@5.1.2:
+    hash: 9d1e7aceb743d3329a5fc24a5c17f63a02c72c4d0c4d87d9e15dd6343747413e
+    path: patches/docusaurus-theme-openapi-docs@5.1.2.patch
+
 importers:
 
   .:
@@ -41,6 +46,9 @@ importers:
       '@scalar/docusaurus':
         specifier: ^0.8.32
         version: 0.8.32(@docusaurus/utils@3.10.2(@swc/core@1.15.46)(postcss@8.5.23)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(react@19.2.8)
+      '@subconscious-ai/registry':
+        specifier: https://design.subconscious.ai/cdn/v3/subconscious-ai-registry-3.2.0.tgz
+        version: https://design.subconscious.ai/cdn/v3/subconscious-ai-registry-3.2.0.tgz(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       clsx:
         specifier: ^2.0.0
         version: 2.1.1
@@ -55,7 +63,7 @@ importers:
         version: 0.2.6(@docusaurus/core@3.10.2(@docusaurus/faster@3.10.2(@docusaurus/types@3.10.2(@swc/core@1.15.46)(postcss@8.5.23)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(postcss@8.5.23))(@mdx-js/react@3.1.1(@types/react@19.2.17)(react@19.2.8))(@rspack/core@1.7.12)(@swc/core@1.15.46)(postcss@8.5.23)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@6.0.3))(@rspack/core@1.7.12)(sass@1.102.0)(webpack@5.109.0(@swc/core@1.15.46)(postcss@8.5.23))
       docusaurus-theme-openapi-docs:
         specifier: ^5.1.2
-        version: 5.1.2(94aee3a7bf9709abefe4aa5f77f46cf8)
+        version: 5.1.2(patch_hash=9d1e7aceb743d3329a5fc24a5c17f63a02c72c4d0c4d87d9e15dd6343747413e)(94aee3a7bf9709abefe4aa5f77f46cf8)
       posthog-js:
         specifier: ^1.407.2
         version: 1.407.2
@@ -1966,6 +1974,45 @@ packages:
 
   '@standard-schema/utils@0.3.0':
     resolution: {integrity: sha512-e7Mew686owMaPJVNNLs55PUvgz371nKgwsc4vxE49zsODpJEnxgxRo2y/OKrqueavXgZNMDVj3DdHFlaSAeU8g==}
+
+  '@subconscious-ai/registry@https://design.subconscious.ai/cdn/v3/subconscious-ai-registry-3.2.0.tgz':
+    resolution: {integrity: sha512-/z3hQ+1/5YkaLLXQcLVawzvAaQ7NiQoh9u/xXbiEBbg4WAruJz683WRxM9I4NHYrzILtcOpAG4Dqdy0r8vDL/A==, tarball: https://design.subconscious.ai/cdn/v3/subconscious-ai-registry-3.2.0.tgz}
+    version: 3.2.0
+    peerDependencies:
+      '@base-ui/react': ^1.9.0
+      '@duckdb/duckdb-wasm': 1.32.0
+      '@visx/group': ^4.0.0
+      '@visx/scale': ^4.0.0
+      '@visx/shape': ^4.0.0
+      '@visx/text': ^4.0.0
+      d3-dag: ^1.2.2
+      motion: '>=12 <15'
+      react: '>=18'
+      react-dom: '>=18'
+      sonner: ^2.0.0
+    peerDependenciesMeta:
+      '@base-ui/react':
+        optional: true
+      '@duckdb/duckdb-wasm':
+        optional: true
+      '@visx/group':
+        optional: true
+      '@visx/scale':
+        optional: true
+      '@visx/shape':
+        optional: true
+      '@visx/text':
+        optional: true
+      d3-dag:
+        optional: true
+      motion:
+        optional: true
+      react:
+        optional: true
+      react-dom:
+        optional: true
+      sonner:
+        optional: true
 
   '@svgr/babel-plugin-add-jsx-attribute@8.0.0':
     resolution: {integrity: sha512-b9MIk7yhdS1pMCZM8VeNfUlSKVRhsHZNMl5O9SfaX0l0t5wjdgu4IDzGB8bpnGBBOjGST3rRFVsaaEtI4W6f7g==}
@@ -10077,6 +10124,11 @@ snapshots:
 
   '@standard-schema/utils@0.3.0': {}
 
+  '@subconscious-ai/registry@https://design.subconscious.ai/cdn/v3/subconscious-ai-registry-3.2.0.tgz(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
+    optionalDependencies:
+      react: 19.2.8
+      react-dom: 19.2.8(react@19.2.8)
+
   '@svgr/babel-plugin-add-jsx-attribute@8.0.0(@babel/core@7.29.7)':
     dependencies:
       '@babel/core': 7.29.7
@@ -11735,7 +11787,7 @@ snapshots:
       - sass-embedded
       - webpack
 
-  docusaurus-theme-openapi-docs@5.1.2(94aee3a7bf9709abefe4aa5f77f46cf8):
+  docusaurus-theme-openapi-docs@5.1.2(patch_hash=9d1e7aceb743d3329a5fc24a5c17f63a02c72c4d0c4d87d9e15dd6343747413e)(94aee3a7bf9709abefe4aa5f77f46cf8):
     dependencies:
       '@docusaurus/theme-common': 3.10.2(@docusaurus/plugin-content-docs@3.10.2(@docusaurus/faster@3.10.2(@docusaurus/types@3.10.2(@swc/core@1.15.46)(postcss@8.5.23)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(postcss@8.5.23))(@mdx-js/react@3.1.1(@types/react@19.2.17)(react@19.2.8))(@rspack/core@1.7.12)(@swc/core@1.15.46)(postcss@8.5.23)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@6.0.3))(@swc/core@1.15.46)(postcss@8.5.23)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@hookform/error-message': 2.0.1(react-dom@19.2.8(react@19.2.8))(react-hook-form@7.83.0(react@19.2.8))(react@19.2.8)

@@ -36,7 +36,7 @@ The July 2026 [Causal Fidelity working paper](https://fidelity.subconscious.ai/p
 Study results are public in the [Causal Fidelity Registry](https://fidelity.subconscious.ai/). They are listed study by study. These company case results are also public:
 
 - For [Mintel](https://subconscious.ai/new/case-studies/mintel), models used demographics only. They reached 0.79 to 0.88 Jensen-Shannon similarity for attribute distributions. The check compared them with two 1,000-respondent human waves.
-- For [Finta](https://subconscious.ai/new/case-studies/finta), the client reported a price change. Annual list pricing moved from $348 to $950. The report also included a $99 monthly tier. Discounted annual sales at $348 continued.
+- For [Finta](https://subconscious.ai/new/case-studies/finta), the client reported a price change. Annual list pricing moved from \$348 to \$950. The report also included a \$99 monthly tier. Discounted annual sales at \$348 continued.
 - For [River City FCU](https://subconscious.ai/new/case-studies/river-city-fcu), Result Rate moved from 0.52 to 0.74. The 0.52 rate was from the prior campaign. This change came with simulated slogan ranking.
 
 ## How long does an experiment take?

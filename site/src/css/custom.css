@@ -1,20 +1,7 @@
-/* ==========================================================================
-   Subconscious.ai documentation skin
-
-   Maps Infima (Docusaurus's CSS framework) onto the design-system contract in
-   ./contract.css, so the docs inherit brand decisions instead of restating
-   them. Refresh the contract by re-copying that file; this sheet keeps working.
-
-   Doctrine followed from design-system/DECISIONS.md:
-   · Monochrome base. Signal red is "gap only, never themed" — so it is
-     deliberately NOT the link or button colour here.
-   · "One violently large / one uncomfortably small" type scale: five sizes,
-     no comfortable middle.
-   · Tracking scales inversely with type size (Bringhurst counterpoint).
-   · Mono, wide-tracked caps for meta and labels.
-   ========================================================================== */
-
-@import "./contract.css";
+/* Load the shared Lens styles before mapping Docusaurus controls. */
+@import "@subconscious-ai/registry/styles/contract.css";
+@import "@subconscious-ai/registry/styles/fonts.css";
+@import "@subconscious-ai/registry/styles/typography-v3.1.css";
 
 /* The landing page keeps the docs renderer and agent extraction, with room
    for the researcher introduction. Reading pages retain their sidebar. */
@@ -40,11 +27,12 @@
    .dark. Bridge them so the contract's dark inversion fires. */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --backgroundColor: var(--darkColor, #000000);
-  --color: var(--lightColor, #ffffff);
+  --backgroundColor: var(--darkColor);
+  --color: var(--lightColor);
+  --red: var(--red-on-dark);
 }
 
-:root {
+:root[data-theme] {
   /* ---- Type ------------------------------------------------------------ */
   --ifm-font-family-base: var(--font-body);
   --ifm-heading-font-family: var(--font-display);
@@ -58,14 +46,16 @@
   --ifm-h3-font-size: 20px;
   --ifm-heading-font-weight: var(--fw-display);
 
-  /* ---- Colour: monochrome, per doctrine -------------------------------- */
-  --ifm-color-primary: #000000;
-  --ifm-color-primary-dark: #1a1a1a;
-  --ifm-color-primary-darker: #262626;
-  --ifm-color-primary-darkest: #333333;
-  --ifm-color-primary-light: #404040;
-  --ifm-color-primary-lighter: #4d4d4d;
-  --ifm-color-primary-lightest: #666666;
+  /* Keep navigation and links legible in both themes. */
+  --ifm-color-primary: var(--color);
+  --ifm-color-primary-dark: var(--color);
+  --ifm-color-primary-darker: var(--color);
+  --ifm-color-primary-darkest: var(--color);
+  --ifm-color-primary-light: var(--color);
+  --ifm-color-primary-lighter: var(--color);
+  --ifm-color-primary-lightest: var(--color);
+  --ifm-navbar-background-color: var(--backgroundColor);
+  --ifm-background-surface-color: var(--backgroundColor);
 
   --ifm-background-color: var(--backgroundColor);
   --ifm-font-color-base: var(--color);
@@ -75,7 +65,7 @@
   --ifm-spacing-horizontal: var(--sp-5);
   --ifm-leading: var(--sp-5);
   --ifm-paragraph-margin-bottom: var(--sp-5);
-  --ifm-global-radius: 2px; /* near-square: editorial, not app chrome */
+  --ifm-global-radius: var(--radius-control);
 
   --ifm-code-font-size: 87.5%;
   --ifm-navbar-height: 60px;
@@ -84,13 +74,6 @@
 }
 
 :root[data-theme="dark"] {
-  --ifm-color-primary: #ffffff;
-  --ifm-color-primary-dark: #e6e6e6;
-  --ifm-color-primary-darker: #d9d9d9;
-  --ifm-color-primary-darkest: #bfbfbf;
-  --ifm-color-primary-light: #ffffff;
-  --ifm-color-primary-lighter: #ffffff;
-  --ifm-color-primary-lightest: #ffffff;
   --docusaurus-highlighted-code-line-bg: rgba(255, 255, 255, 0.12);
 }
 
@@ -115,18 +98,17 @@ h1 {
   letter-spacing: var(--tracking-body);
 }
 
-/* ---- Meta surfaces: mono, wide caps ------------------------------------ */
+/* Keep menu labels in the reading face at narrow widths. */
 .navbar__link,
 .theme-doc-sidebar-item-category > .menu__list-item-collapsible > .menu__link {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: var(--fs-meta);
-  letter-spacing: var(--tracking-caps);
-  text-transform: uppercase;
+  font-weight: var(--fw-semibold);
 }
 .navbar__title {
-  font-family: var(--font-display);
-  font-weight: var(--fw-display);
-  letter-spacing: var(--tracking-h2);
+  font-family: "Newsreader", "Newsreader Fallback", Georgia, serif;
+  font-weight: var(--fw-medium);
+  letter-spacing: -0.012em;
 }
 .breadcrumbs__item,
 .pagination-nav__sublabel,
@@ -140,7 +122,7 @@ h1 {
   letter-spacing: var(--tracking-meta);
 }
 
-/* ---- Links: underlined, not coloured ----------------------------------- */
+/* Keep links distinct from reading text. */
 .markdown a:not(.card):not(.button) {
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -150,9 +132,9 @@ h1 {
   text-decoration-thickness: 2px;
 }
 
-/* ---- Signal red: reserved for danger, per doctrine --------------------- */
+/* Reserve the destructive color for alerts. */
 .theme-admonition-danger {
-  --ifm-alert-border-color: #c8102e;
+  --ifm-alert-border-color: var(--red);
 }
 
 /* ---- Figures: replication charts read as figures, not screenshots ------ */
@@ -183,10 +165,9 @@ h1 {
   font-size: 15px;
 }
 .markdown table th {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: var(--fs-meta);
-  letter-spacing: var(--tracking-caps);
-  text-transform: uppercase;
+  font-weight: var(--fw-semibold);
   background: var(--ifm-color-emphasis-100);
 }
 
@@ -201,84 +182,101 @@ pre {
   padding: 1px 5px;
 }
 
-/* ==========================================================================
-   OpenAPI theme corrections
+/* react-live sets an inline outline of none on the editable pre. */
+.openapi-explorer__playground-editor pre[role="textbox"]:focus-visible {
+  outline: 2px solid var(--lightColor) !important;
+  outline-offset: -2px;
+}
 
-   The theme hardcodes `color: #fff` on its action buttons and takes their
-   background from --ifm-color-primary-*. A monochrome palette makes that white
-   on white in dark mode, so the "Send API Request" control disappears. These
-   rules set both halves of every button pair explicitly instead of inheriting
-   half of it.
-   ========================================================================== */
-
+/* OpenAPI defaults pair fixed white text with theme-dependent backgrounds. */
 html[data-theme] .openapi-explorer__request-btn,
 html[data-theme] .openapi-explorer__response-btn,
 html[data-theme] .openapi-explorer__playground-btn {
-  background-color: var(--ifm-color-emphasis-900);
-  color: var(--ifm-background-color);
-  border-radius: var(--ifm-global-radius);
-  font-family: var(--font-mono);
+  background-color: var(--color);
+  color: var(--backgroundColor);
+  border-radius: var(--radius-control);
+  font-family: var(--font-body);
   font-size: var(--fs-meta);
-  letter-spacing: var(--tracking-caps);
-  padding: 0.6rem 1.1rem;
+  min-height: 44px;
+  padding: var(--sp-3) var(--sp-5);
 }
 
 html[data-theme] .openapi-explorer__request-btn:hover,
 html[data-theme] .openapi-explorer__response-btn:hover,
 html[data-theme] .openapi-explorer__playground-btn:hover {
-  background-color: var(--ifm-color-emphasis-700);
-  color: var(--ifm-background-color);
+  background-color: var(--grey-700);
+  color: var(--backgroundColor);
 }
 
-html[data-theme="dark"] .openapi-explorer__request-btn,
-html[data-theme="dark"] .openapi-explorer__response-btn,
-html[data-theme="dark"] .openapi-explorer__playground-btn {
-  background-color: #ffffff;
-  color: #000000;
+html[data-theme] .openapi__method-endpoint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+  white-space: normal;
 }
 
-html[data-theme="dark"] .openapi-explorer__request-btn:hover,
-html[data-theme="dark"] .openapi-explorer__response-btn:hover,
-html[data-theme="dark"] .openapi-explorer__playground-btn:hover {
-  background-color: var(--ifm-color-emphasis-300);
-  color: #000000;
-}
-
-/* The endpoint block: the theme leaves a tall empty band above the method
-   badge and lets the URL drift from it. Tighten to the 4pt scale. */
-.openapi-demo__code-block-container,
-.openapi-explorer__code-block-container {
-  padding: var(--sp-4) var(--sp-5);
-}
-
-.openapi-demo__code-block-title,
-.openapi-explorer__code-block-title {
-  margin: 0 0 var(--sp-3);
-}
-
-/* Method badge: mono caps, matching every other label on the site. */
-.openapi-demo__code-block-method,
-.openapi-explorer__code-block-method,
-.api-method > .menu__link::before {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: var(--tracking-caps);
-}
-
-/* The endpoint URL is data, not prose: keep it mono and left-aligned with the
-   badge rather than indented away from it. */
-.openapi-demo__code-block-path,
-.openapi-explorer__code-block-path {
+.markdown h2.openapi__method-endpoint-path {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
   font-family: var(--font-mono);
   font-size: 14px;
+  line-height: var(--lh-body);
   letter-spacing: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
-/* Schema tables inside the reference inherit the GitBook-era table styling,
-   which is too loose for dense type rows. */
-.openapi-tabs__schema-tabs,
-.openapi-schema__container {
+html[data-theme] .openapi__method-endpoint .badge--success,
+html[data-theme] .openapi-tabs__response-code-item.success.active {
+  color: var(--on-field);
+  background-color: var(--field);
+  border-color: var(--field);
+}
+
+html[data-theme] .openapi__method-endpoint .badge--primary {
+  background-color: var(--color);
+  border-color: var(--color);
+  color: var(--backgroundColor);
+}
+
+html[data-theme] .openapi__method-endpoint .badge--danger {
+  background-color: var(--red-fill);
+  border-color: var(--red-fill);
+  color: var(--on-red-fill);
+}
+
+html[data-theme] .openapi-schema__container {
+  flex-wrap: wrap;
+  gap: var(--sp-1);
   font-size: 14px;
+}
+
+html[data-theme] .openapi-schema__name {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  color: var(--grey-700);
+  opacity: 1;
+}
+
+html[data-theme] .openapi-schema__property {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+html[data-theme] .openapi-schema__required {
+  font-size: 13px;
+  font-weight: var(--fw-semibold);
+  color: var(--red);
+}
+
+/* The editor applies the same dark Prism theme and inline styles in both modes. */
+html[data-theme] .openapi-explorer__playground-container .token.boolean {
+  color: var(--field) !important;
 }
 
 /* Wide option tables scroll within the reading column on phones. */

@@ -1,0 +1,237 @@
+diff --git a/lib/theme/ApiExplorer/LiveEditor/index.js b/lib/theme/ApiExplorer/LiveEditor/index.js
+index 80018e6c53439c0761603d73975fc45cde82ce36..e7faf549145bb6420ad489cc26779079e8ef70d4 100644
+--- a/lib/theme/ApiExplorer/LiveEditor/index.js
++++ b/lib/theme/ApiExplorer/LiveEditor/index.js
+@@ -77,12 +77,18 @@ const react_hook_form_1 = require("react-hook-form");
+ const react_live_1 = require("react-live");
+ function Live({ onEdit, showErrors }) {
+   const isBrowser = (0, useIsBrowser_1.default)();
+-  const [editorDisabled, setEditorDisabled] = (0, react_1.useState)(false);
+   return react_1.default.createElement(
+     "div",
+     {
+-      onClick: () => setEditorDisabled(false),
+-      onBlur: () => setEditorDisabled(true),
++      // react-live only passes className and style to the wrapper.
++      // The inner pre receives keyboard input and remounts after hydration.
++      ref: (node) => {
++        const editor = node?.querySelector("pre");
++        if (!editor) return;
++        editor.setAttribute("role", "textbox");
++        editor.setAttribute("aria-label", "Request body");
++        editor.setAttribute("aria-multiline", "true");
++      },
+     },
+     react_1.default.createElement(react_live_1.LiveEditor, {
+       key: String(isBrowser),
+@@ -92,7 +98,6 @@ function Live({ onEdit, showErrors }) {
+         error: showErrors,
+       }),
+       onChange: onEdit,
+-      disabled: editorDisabled,
+       tabMode: "focus",
+     })
+   );
+@@ -124,6 +129,9 @@ function App({
+   return react_1.default.createElement(
+     "div",
+     {
++      role: "region",
++      "aria-label": "Request body",
++      tabIndex: 0,
+       className: (0, clsx_1.default)({
+         "openapi-explorer__playground-container": true,
+       }),
+diff --git a/lib/theme/ApiTabs/index.js b/lib/theme/ApiTabs/index.js
+index 891007195d3d3bf87dfe1e2e2a4639051a66dbe6..5302c40d2f1880bf3fad237372231c06f3a29c39 100644
+--- a/lib/theme/ApiTabs/index.js
++++ b/lib/theme/ApiTabs/index.js
+@@ -163,6 +163,8 @@ function TabList({
+       { className: "openapi-tabs__response-container" },
+       showTabArrows &&
+         react_1.default.createElement("button", {
++          type: "button",
++          "aria-label": "Scroll tabs left",
+           className: "openapi-tabs__arrow left",
+           onClick: handleLeftClick,
+         }),
+@@ -216,6 +218,8 @@ function TabList({
+       ),
+       showTabArrows &&
+         react_1.default.createElement("button", {
++          type: "button",
++          "aria-label": "Scroll tabs right",
+           className: "openapi-tabs__arrow right",
+           onClick: handleRightClick,
+         })
+diff --git a/lib/theme/ArrayBrackets/index.js b/lib/theme/ArrayBrackets/index.js
+index b6bc6318e4e78ec0b2398b5968105e773851d52b..a13227fa8a4eaf59976c2a68a59c7319591c297a 100644
+--- a/lib/theme/ArrayBrackets/index.js
++++ b/lib/theme/ArrayBrackets/index.js
+@@ -15,7 +15,7 @@ exports.ClosingArrayBracket = exports.OpeningArrayBracket = void 0;
+ const react_1 = __importDefault(require("react"));
+ const OpeningArrayBracket = () =>
+   react_1.default.createElement(
+-    "li",
++    "div",
+     null,
+     react_1.default.createElement(
+       "div",
+@@ -33,7 +33,7 @@ const OpeningArrayBracket = () =>
+ exports.OpeningArrayBracket = OpeningArrayBracket;
+ const ClosingArrayBracket = () =>
+   react_1.default.createElement(
+-    "li",
++    "div",
+     null,
+     react_1.default.createElement(
+       "div",
+diff --git a/lib/theme/DiscriminatorTabs/index.js b/lib/theme/DiscriminatorTabs/index.js
+index a81e18244a9baa0d34da35254e58bad6e16a0743..2fa222b3f5e5ec5d4abc64382a478ddbf2f1c787 100644
+--- a/lib/theme/DiscriminatorTabs/index.js
++++ b/lib/theme/DiscriminatorTabs/index.js
+@@ -142,6 +142,8 @@ function TabList({ className, block, selectedValue, selectValue, tabValues }) {
+       { className: "openapi-tabs__discriminator-container" },
+       showTabArrows &&
+         react_1.default.createElement("button", {
++          type: "button",
++          "aria-label": "Scroll tabs left",
+           className: "openapi-tabs__arrow left",
+           onClick: handleLeftClick,
+         }),
+@@ -194,6 +196,8 @@ function TabList({ className, block, selectedValue, selectValue, tabValues }) {
+       ),
+       showTabArrows &&
+         react_1.default.createElement("button", {
++          type: "button",
++          "aria-label": "Scroll tabs right",
+           className: "openapi-tabs__arrow right",
+           onClick: handleRightClick,
+         })
+diff --git a/lib/theme/MimeTabs/index.js b/lib/theme/MimeTabs/index.js
+index 4d4015e2cd3c1e208499106d1a27b716dbb58b3f..2862c923e118f27e8b983fee7afbef1fe9d6ae76 100644
+--- a/lib/theme/MimeTabs/index.js
++++ b/lib/theme/MimeTabs/index.js
+@@ -180,6 +180,8 @@ function TabList({
+       { className: "openapi-tabs__mime-container" },
+       showTabArrows &&
+         react_1.default.createElement("button", {
++          type: "button",
++          "aria-label": "Scroll tabs left",
+           className: (0, clsx_1.default)("openapi-tabs__arrow", "left"),
+           onClick: handleLeftClick,
+         }),
+@@ -228,6 +230,8 @@ function TabList({
+       ),
+       showTabArrows &&
+         react_1.default.createElement("button", {
++          type: "button",
++          "aria-label": "Scroll tabs right",
+           className: (0, clsx_1.default)("openapi-tabs__arrow", "right"),
+           onClick: handleRightClick,
+         })
+diff --git a/lib/theme/OperationTabs/index.js b/lib/theme/OperationTabs/index.js
+index 44c482a5c16f7613f2e3a6125b1a323a9b756b6a..cb132eb80f4511a1ff2d9a792494397bf79b94b0 100644
+--- a/lib/theme/OperationTabs/index.js
++++ b/lib/theme/OperationTabs/index.js
+@@ -141,6 +141,8 @@ function TabList({ className, block, selectedValue, selectValue, tabValues }) {
+       { className: "openapi-tabs__operation-container" },
+       showTabArrows &&
+         react_1.default.createElement("button", {
++          type: "button",
++          "aria-label": "Scroll tabs left",
+           className: (0, clsx_1.default)("openapi-tabs__arrow", "left"),
+           onClick: handleLeftClick,
+         }),
+@@ -190,6 +192,8 @@ function TabList({ className, block, selectedValue, selectValue, tabValues }) {
+       ),
+       showTabArrows &&
+         react_1.default.createElement("button", {
++          type: "button",
++          "aria-label": "Scroll tabs right",
+           className: (0, clsx_1.default)("openapi-tabs__arrow", "right"),
+           onClick: handleRightClick,
+         })
+diff --git a/lib/theme/ParamsDetails/index.js b/lib/theme/ParamsDetails/index.js
+index 24069f350ad6892b1f231ef31371cf88c4b5de00..ac2e5c485b072905220b22b37fb599cf17a9589d 100644
+--- a/lib/theme/ParamsDetails/index.js
++++ b/lib/theme/ParamsDetails/index.js
+@@ -53,7 +53,7 @@ const ParamsDetailsComponent = ({ parameters }) => {
+           summary: summaryElement,
+         },
+         react_1.default.createElement(
+-          "ul",
++          "div",
+           null,
+           params.map((param, index) =>
+             react_1.default.createElement(ParamsItem_1.default, {
+diff --git a/lib/theme/RequestSchema/index.js b/lib/theme/RequestSchema/index.js
+index 8f1a8e44646932c7b4f75b0003177a172ba8cbec..a89a20725674aa5a1fa1df8cea7c597c586843c0 100644
+--- a/lib/theme/RequestSchema/index.js
++++ b/lib/theme/RequestSchema/index.js
+@@ -119,7 +119,7 @@ const RequestSchemaComponent = ({ title, body, style }) => {
+                         )
+                     ),
+                     react_1.default.createElement(
+-                      "ul",
++                      "div",
+                       { style: { marginLeft: "1rem" } },
+                       react_1.default.createElement(Schema_1.default, {
+                         schema: firstBody,
+@@ -228,7 +228,7 @@ const RequestSchemaComponent = ({ title, body, style }) => {
+                 )
+             ),
+             react_1.default.createElement(
+-              "ul",
++              "div",
+               { style: { marginLeft: "1rem" } },
+               react_1.default.createElement(Schema_1.default, {
+                 schema: firstBody,
+diff --git a/lib/theme/ResponseHeaders/index.js b/lib/theme/ResponseHeaders/index.js
+index 894d9bb632a7a8c1d4c6f81a4f558ccab702dc3c..ec0aeb3a1b5d45016b6cd7b26227711af70aa552 100644
+--- a/lib/theme/ResponseHeaders/index.js
++++ b/lib/theme/ResponseHeaders/index.js
+@@ -20,7 +20,7 @@ const ResponseHeaders = ({ responseHeaders }) => {
+     return null;
+   }
+   return react_1.default.createElement(
+-    "ul",
++    "div",
+     { style: { marginLeft: "1rem" } },
+     Object.entries(responseHeaders).map(([name, schema]) => {
+       return react_1.default.createElement(SchemaItem_1.default, {
+diff --git a/lib/theme/ResponseSchema/index.js b/lib/theme/ResponseSchema/index.js
+index d3a220445642c44acf1f2a54a4ab2e8f0f9b28f3..9eab505244c3f285f373d9b2e6f3a7b55a79fb0f 100644
+--- a/lib/theme/ResponseSchema/index.js
++++ b/lib/theme/ResponseSchema/index.js
+@@ -126,7 +126,7 @@ const ResponseSchemaComponent = ({ title, body, style }) => {
+                       )
+                   ),
+                   react_1.default.createElement(
+-                    "ul",
++                    "div",
+                     { style: { marginLeft: "1rem" } },
+                     react_1.default.createElement(Schema_1.default, {
+                       schema: firstBody,
+diff --git a/lib/theme/SchemaTabs/index.js b/lib/theme/SchemaTabs/index.js
+index 9f4edea6559d854b7066c1d928a8dc89aa165365..5e84800101637caa72850ca7efc6ce61a76864a3 100644
+--- a/lib/theme/SchemaTabs/index.js
++++ b/lib/theme/SchemaTabs/index.js
+@@ -157,6 +157,8 @@ function TabList({
+     },
+     showTabArrows &&
+       react_1.default.createElement("button", {
++        type: "button",
++        "aria-label": "Scroll tabs left",
+         className: "openapi-tabs__arrow left",
+         onClick: handleLeftClick,
+       }),
+@@ -209,6 +211,8 @@ function TabList({
+     ),
+     showTabArrows &&
+       react_1.default.createElement("button", {
++        type: "button",
++        "aria-label": "Scroll tabs right",
+         className: "openapi-tabs__arrow right",
+         onClick: handleRightClick,
+       })

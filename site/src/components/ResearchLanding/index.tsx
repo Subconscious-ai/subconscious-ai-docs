@@ -54,7 +54,7 @@ export default function ResearchLanding() {
     <div className={`researchLanding ${styles.landing}`}>
       <header className={styles.hero}>
         <p className={styles.kicker}>A field guide to synthetic experiments</p>
-        <h1>
+        <h1 data-editorial="">
           Human behavior.
           <br />A question at a time.
         </h1>
@@ -77,7 +77,7 @@ export default function ResearchLanding() {
       <section className={styles.example} aria-labelledby="example-heading">
         <div className={styles.exampleIntro}>
           <p className={styles.kicker}>Explore a choice task</p>
-          <div className={styles.disciplines} aria-label="Example discipline">
+          <div role="group" className={styles.disciplines} aria-label="Example discipline">
             {studies.map((item, index) => (
               <button
                 key={item.discipline}
@@ -89,7 +89,7 @@ export default function ResearchLanding() {
               </button>
             ))}
           </div>
-          <h2 id="example-heading">{study.question}</h2>
+          <h2 id="example-heading" aria-live="polite">{study.question}</h2>
           <p>{study.context}</p>
           <p className={styles.caption}>
             Illustrative design. No experiment is running and no responses are
