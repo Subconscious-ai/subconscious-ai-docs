@@ -85,6 +85,7 @@ body {
 }
 
 /* ---- Headings: tracking scales inversely with size --------------------- */
+.markdown h1,
 h1 {
   font-size: var(--fs-h1);
   letter-spacing: var(--tracking-h1);
@@ -293,7 +294,7 @@ html[data-theme] :is(.openapi-explorer__playground-container, .theme-code-block)
 }
 
 /* Enlarged text can exceed the column even in a full-width article. */
-.markdown table:has(td[data-column]) {
+.markdown td[data-column] {
   overflow-wrap: anywhere;
 }
 
