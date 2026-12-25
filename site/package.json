@@ -34,6 +34,7 @@
     "@easyops-cn/docusaurus-search-local": "^0.55.2",
     "@mdx-js/react": "^3.0.0",
     "@scalar/docusaurus": "^0.8.32",
+    "@subconscious-ai/registry": "https://design.subconscious.ai/cdn/v3/subconscious-ai-registry-3.2.0.tgz",
     "clsx": "^2.0.0",
     "docusaurus-plugin-image-zoom": "^3.0.1",
     "docusaurus-plugin-openapi-docs": "^5.1.2",
@@ -72,7 +73,10 @@
   "pnpm": {
     "onlyBuiltDependencies": [
       "sharp"
-    ]
+    ],
+    "patchedDependencies": {
+      "docusaurus-theme-openapi-docs@5.1.2": "patches/docusaurus-theme-openapi-docs@5.1.2.patch"
+    }
   },
   "packageManager": "pnpm@10.13.1"
 }

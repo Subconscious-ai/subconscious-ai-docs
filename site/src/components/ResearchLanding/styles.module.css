@@ -2,10 +2,6 @@
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 24px 56px;
-  --research-accent: #08795a;
-}
-:global([data-theme="dark"]) .landing {
-  --research-accent: #72d5b7;
 }
 .hero {
   padding: 64px 0 72px;
@@ -18,14 +14,10 @@
   margin-bottom: 24px;
 }
 .hero h1 {
-  font-size: clamp(48px, 7.6vw, 96px);
-  line-height: 1.01;
-  letter-spacing: -0.065em;
   margin: 0 0 28px;
-  font-weight: 800;
 }
 .intro {
-  font-size: clamp(20px, 2.1vw, 26px);
+  font-size: clamp(1.125rem, 1rem + 0.4vw, 1.375rem);
   line-height: 1.4;
   max-width: 650px;
 }
@@ -37,16 +29,16 @@
   margin: 32px 0 20px;
 }
 .landing .primary {
-  background: var(--ifm-font-color-base);
-  color: var(--ifm-background-color);
+  background: var(--field);
+  color: var(--on-field);
   padding: 14px 22px;
   text-decoration: none !important;
-  border-radius: 2px;
+  border-radius: var(--radius-control);
   font-weight: 600;
 }
 .audience,
 .caption {
-  font-size: 14px;
+  font-size: var(--fs-meta);
   color: var(--ifm-color-emphasis-700);
   line-height: 1.5;
 }
@@ -64,9 +56,10 @@
   border: 0;
   margin: 0 0 20px;
   padding: 0;
-  font-size: clamp(28px, 3.2vw, 40px);
-  line-height: 1.1;
-  letter-spacing: -0.045em;
+  font-size: var(--fs-h2);
+  line-height: var(--lh-display);
+  letter-spacing: var(--tracking-h2);
+  text-wrap: balance;
 }
 .disciplines {
   display: flex;
@@ -76,21 +69,23 @@
 }
 .disciplines button {
   font: inherit;
-  font-size: 14px;
+  font-size: var(--fs-meta);
   background: none;
   color: inherit;
-  border: 1px solid var(--ifm-color-emphasis-300);
+  border: 1px solid var(--control-edge);
+  min-height: 44px;
   padding: 8px 12px;
   cursor: pointer;
-  border-radius: 2px;
+  border-radius: var(--radius-control);
 }
 .disciplines button[aria-pressed="true"] {
-  background: var(--ifm-font-color-base);
-  color: var(--ifm-background-color);
-  border-color: var(--ifm-font-color-base);
+  background: var(--field);
+  color: var(--on-field);
+  border-color: var(--on-field);
+  font-weight: var(--fw-semibold);
 }
 .landing :is(a, button):focus-visible {
-  outline: 3px solid var(--research-accent);
+  outline: 2px solid var(--color);
   outline-offset: 5px;
 }
 .choice {
@@ -117,7 +112,7 @@
   text-align: left;
 }
 .landing .choice thead th {
-  font: 12px var(--font-mono);
+  font-weight: var(--fw-semibold);
   padding-top: 0;
 }
 .landing .choice th:first-child {
@@ -132,7 +127,7 @@
 }
 .interpretation {
   margin: 28px 0 0;
-  border-left: 3px solid var(--research-accent);
+  border-left: 3px solid var(--field);
   padding-left: 20px;
 }
 .interpretation p {
@@ -235,9 +230,6 @@
   .hero {
     padding: 36px 0 40px;
   }
-  .hero h1 {
-    font-size: 52px;
-  }
   .example,
   .evidence {
     grid-template-columns: minmax(0, 1fr);
@@ -265,7 +257,7 @@
   .landing .choice th,
   .landing .choice td {
     padding: 16px 8px;
-    font-size: 13px;
+    font-size: var(--fs-meta);
   }
   .landing .choice tbody td {
     font-size: 16px;
