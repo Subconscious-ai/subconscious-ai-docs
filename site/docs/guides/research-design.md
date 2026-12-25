@@ -47,7 +47,7 @@ Change annual salary, work arrangement, and commute. State the currency and work
 
 | Attribute           | Illustrative levels                     |
 | ------------------- | --------------------------------------- |
-| Annual salary       | $60,000; $70,000; $80,000               |
+| Annual salary       | \$60,000; \$70,000; \$80,000               |
 | Working arrangement | Five days in office; three days at home |
 | Commute each way    | 20 minutes; 45 minutes                  |
 
@@ -91,7 +91,7 @@ Do not imply that a model response reveals a diagnosis. This also applies to a p
 | ----------------- | --------------------------------- |
 | First appointment | Within one week; within one month |
 | Session format    | Video call; in person             |
-| Cost per session  | $15; $40                          |
+| Cost per session  | \$15; \$40                          |
 
 **Interpretation:** The outcome is a service profile preference from the model. It is not treatment effectiveness. It does not measure help-seeking behavior in real people. It does not validate a psychological construct.
 

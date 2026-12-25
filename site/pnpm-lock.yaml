@@ -6,7 +6,7 @@ settings:
 
 patchedDependencies:
   docusaurus-theme-openapi-docs@5.1.2:
-    hash: 5b48a462754a90bbe31c93897b0580be7bb6f399bf3fb1c2d079bc615c07477c
+    hash: db2ede29cddb6f847d25a1ab251eaa3660f0ce15d2af0f75f737433524f66792
     path: patches/docusaurus-theme-openapi-docs@5.1.2.patch
 
 importers:
@@ -63,7 +63,7 @@ importers:
         version: 0.2.6(@docusaurus/core@3.10.2(@docusaurus/faster@3.10.2(@docusaurus/types@3.10.2(@swc/core@1.15.46)(postcss@8.5.23)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(postcss@8.5.23))(@mdx-js/react@3.1.1(@types/react@19.2.17)(react@19.2.8))(@rspack/core@1.7.12)(@swc/core@1.15.46)(postcss@8.5.23)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@6.0.3))(@rspack/core@1.7.12)(sass@1.102.0)(webpack@5.109.0(@swc/core@1.15.46)(postcss@8.5.23))
       docusaurus-theme-openapi-docs:
         specifier: ^5.1.2
-        version: 5.1.2(patch_hash=5b48a462754a90bbe31c93897b0580be7bb6f399bf3fb1c2d079bc615c07477c)(94aee3a7bf9709abefe4aa5f77f46cf8)
+        version: 5.1.2(patch_hash=db2ede29cddb6f847d25a1ab251eaa3660f0ce15d2af0f75f737433524f66792)(94aee3a7bf9709abefe4aa5f77f46cf8)
       posthog-js:
         specifier: ^1.407.2
         version: 1.407.2
@@ -11787,7 +11787,7 @@ snapshots:
       - sass-embedded
       - webpack
 
-  docusaurus-theme-openapi-docs@5.1.2(patch_hash=5b48a462754a90bbe31c93897b0580be7bb6f399bf3fb1c2d079bc615c07477c)(94aee3a7bf9709abefe4aa5f77f46cf8):
+  docusaurus-theme-openapi-docs@5.1.2(patch_hash=db2ede29cddb6f847d25a1ab251eaa3660f0ce15d2af0f75f737433524f66792)(94aee3a7bf9709abefe4aa5f77f46cf8):
     dependencies:
       '@docusaurus/theme-common': 3.10.2(@docusaurus/plugin-content-docs@3.10.2(@docusaurus/faster@3.10.2(@docusaurus/types@3.10.2(@swc/core@1.15.46)(postcss@8.5.23)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(postcss@8.5.23))(@mdx-js/react@3.1.1(@types/react@19.2.17)(react@19.2.8))(@rspack/core@1.7.12)(@swc/core@1.15.46)(postcss@8.5.23)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@6.0.3))(@swc/core@1.15.46)(postcss@8.5.23)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@hookform/error-message': 2.0.1(react-dom@19.2.8(react@19.2.8))(react-hook-form@7.83.0(react@19.2.8))(react@19.2.8)

@@ -106,9 +106,9 @@ h1 {
   font-weight: var(--fw-semibold);
 }
 .navbar__title {
-  font-family: var(--font-editorial);
-  font-weight: var(--fw-editorial);
-  letter-spacing: var(--tracking-h2);
+  font-family: "Newsreader", "Newsreader Fallback", Georgia, serif;
+  font-weight: var(--fw-medium);
+  letter-spacing: -0.012em;
 }
 .breadcrumbs__item,
 .pagination-nav__sublabel,

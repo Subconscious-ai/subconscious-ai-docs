@@ -1,8 +1,31 @@
 diff --git a/lib/theme/ApiExplorer/LiveEditor/index.js b/lib/theme/ApiExplorer/LiveEditor/index.js
-index 80018e6c53439c0761603d73975fc45cde82ce36..f4d62743590c4b6254fa0cee641e97c1c491a7ee 100644
+index 80018e6c53439c0761603d73975fc45cde82ce36..e65d81c0cee17a250be5d1e0e26ecfe8b35fd8e8 100644
 --- a/lib/theme/ApiExplorer/LiveEditor/index.js
 +++ b/lib/theme/ApiExplorer/LiveEditor/index.js
-@@ -124,6 +124,9 @@ function App({
+@@ -77,13 +77,9 @@ const react_hook_form_1 = require("react-hook-form");
+ const react_live_1 = require("react-live");
+ function Live({ onEdit, showErrors }) {
+   const isBrowser = (0, useIsBrowser_1.default)();
+-  const [editorDisabled, setEditorDisabled] = (0, react_1.useState)(false);
+   return react_1.default.createElement(
+     "div",
+-    {
+-      onClick: () => setEditorDisabled(false),
+-      onBlur: () => setEditorDisabled(true),
+-    },
++    null,
+     react_1.default.createElement(react_live_1.LiveEditor, {
+       key: String(isBrowser),
+       className: (0, clsx_1.default)({
+@@ -92,7 +88,6 @@ function Live({ onEdit, showErrors }) {
+         error: showErrors,
+       }),
+       onChange: onEdit,
+-      disabled: editorDisabled,
+       tabMode: "focus",
+     })
+   );
+@@ -124,6 +119,9 @@ function App({
    return react_1.default.createElement(
      "div",
      {

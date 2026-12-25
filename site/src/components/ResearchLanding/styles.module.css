@@ -29,8 +29,8 @@
   margin: 32px 0 20px;
 }
 .landing .primary {
-  background: var(--field);
-  color: var(--on-field);
+  background: var(--color);
+  color: var(--backgroundColor);
   padding: 14px 22px;
   text-decoration: none !important;
   border-radius: var(--radius-control);
