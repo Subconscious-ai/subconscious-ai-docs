@@ -1,23 +1,30 @@
 diff --git a/lib/theme/ApiExplorer/LiveEditor/index.js b/lib/theme/ApiExplorer/LiveEditor/index.js
-index 80018e6c53439c0761603d73975fc45cde82ce36..e65d81c0cee17a250be5d1e0e26ecfe8b35fd8e8 100644
+index 80018e6c53439c0761603d73975fc45cde82ce36..e7faf549145bb6420ad489cc26779079e8ef70d4 100644
 --- a/lib/theme/ApiExplorer/LiveEditor/index.js
 +++ b/lib/theme/ApiExplorer/LiveEditor/index.js
-@@ -77,13 +77,9 @@ const react_hook_form_1 = require("react-hook-form");
+@@ -77,12 +77,18 @@ const react_hook_form_1 = require("react-hook-form");
  const react_live_1 = require("react-live");
  function Live({ onEdit, showErrors }) {
    const isBrowser = (0, useIsBrowser_1.default)();
 -  const [editorDisabled, setEditorDisabled] = (0, react_1.useState)(false);
    return react_1.default.createElement(
      "div",
--    {
+     {
 -      onClick: () => setEditorDisabled(false),
 -      onBlur: () => setEditorDisabled(true),
--    },
-+    null,
++      // react-live only passes className and style to the wrapper.
++      // The inner pre receives keyboard input and remounts after hydration.
++      ref: (node) => {
++        const editor = node?.querySelector("pre");
++        if (!editor) return;
++        editor.setAttribute("role", "textbox");
++        editor.setAttribute("aria-label", "Request body");
++        editor.setAttribute("aria-multiline", "true");
++      },
+     },
      react_1.default.createElement(react_live_1.LiveEditor, {
        key: String(isBrowser),
-       className: (0, clsx_1.default)({
-@@ -92,7 +88,6 @@ function Live({ onEdit, showErrors }) {
+@@ -92,7 +98,6 @@ function Live({ onEdit, showErrors }) {
          error: showErrors,
        }),
        onChange: onEdit,
@@ -25,7 +32,7 @@ index 80018e6c53439c0761603d73975fc45cde82ce36..e65d81c0cee17a250be5d1e0e26ecfe8
        tabMode: "focus",
      })
    );
-@@ -124,6 +119,9 @@ function App({
+@@ -124,6 +129,9 @@ function App({
    return react_1.default.createElement(
      "div",
      {

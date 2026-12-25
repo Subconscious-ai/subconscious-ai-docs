@@ -71,7 +71,7 @@ The Mintel case record gives those pricing details.
 
 In the [Finta case study](https://subconscious.ai/new/case-studies/finta), pricing work came first. The CEO then reported a price change.
 
-Annual list pricing moved from $348 to $950. A $99 monthly tier was added. Discounted annual sales at $348 continued.
+Annual list pricing moved from \$348 to \$950. A \$99 monthly tier was added. Discounted annual sales at \$348 continued.
 
 The [River City FCU case study](https://subconscious.ai/new/case-studies/river-city-fcu) tested slogans with simulated members. There were 140 synthetic members. The test ranked the candidate copy.
 

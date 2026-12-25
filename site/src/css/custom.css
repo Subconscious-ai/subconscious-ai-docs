@@ -182,6 +182,12 @@ pre {
   padding: 1px 5px;
 }
 
+/* react-live sets an inline outline of none on the editable pre. */
+.openapi-explorer__playground-editor pre[role="textbox"]:focus-visible {
+  outline: 2px solid var(--color) !important;
+  outline-offset: -2px;
+}
+
 /* OpenAPI defaults pair fixed white text with theme-dependent backgrounds. */
 html[data-theme] .openapi-explorer__request-btn,
 html[data-theme] .openapi-explorer__response-btn,
