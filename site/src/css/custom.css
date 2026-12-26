@@ -1,6 +1,7 @@
 /* Load the shared Lens styles before mapping Docusaurus controls. */
 @import "@subconscious-ai/registry/styles/contract.css";
 @import "@subconscious-ai/registry/styles/fonts.css";
+@import "@subconscious-ai/registry/styles/b-button.css";
 @import "@subconscious-ai/registry/styles/typography-v3.1.css";
 
 /* The landing page keeps the docs renderer and agent extraction, with room
@@ -42,7 +43,7 @@
   --ifm-font-size-base: 100%;
   --ifm-line-height-base: var(--lh-body);
   --ifm-heading-line-height: var(--lh-display);
-  --ifm-h3-font-size: 20px;
+  --ifm-h3-font-size: var(--fs-body);
   --ifm-heading-font-weight: var(--fw-display);
 
   /* Keep navigation and links legible in both themes. */
@@ -59,6 +60,16 @@
   --ifm-background-color: var(--backgroundColor);
   --ifm-font-color-base: var(--color);
   --ifm-heading-color: var(--color);
+  --ifm-color-content: var(--color);
+  --ifm-color-content-inverse: var(--backgroundColor);
+  --ifm-color-content-secondary: var(--grey-700);
+  --ifm-color-emphasis-100: var(--bg-2);
+  --ifm-color-emphasis-200: var(--bg-active);
+  --ifm-color-emphasis-300: var(--hairline);
+  --ifm-color-emphasis-700: var(--grey-700);
+  --ifm-color-emphasis-800: var(--color);
+  --ifm-table-stripe-background: var(--bg-2);
+  --ifm-code-background: var(--bg-active);
 
   /* ---- Rhythm: the contract's 4pt scale -------------------------------- */
   --ifm-spacing-horizontal: var(--sp-5);
@@ -69,15 +80,70 @@
   --ifm-code-font-size: 87.5%;
   --ifm-navbar-height: 60px;
   --ifm-navbar-search-input-placeholder-color: var(--color);
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.08);
+  --docusaurus-highlighted-code-line-bg: var(--bg-active);
 }
 
-:root[data-theme="dark"] {
-  --docusaurus-highlighted-code-line-bg: rgba(255, 255, 255, 0.12);
+.footer--dark {
+  --ifm-footer-background-color: var(--darkColor);
+  --ifm-footer-link-color: var(--lightColor);
+  --ifm-footer-link-hover-color: var(--lightColor);
+  --ifm-footer-title-color: var(--lightColor);
 }
 
 body {
   font-size: var(--fs-body);
+}
+
+.navbar__search {
+  --search-local-modal-background: var(--backgroundColor);
+  --search-local-modal-shadow: var(--shadow-popover);
+  --search-local-hit-background: var(--bg-2);
+  --search-local-hit-shadow: var(--shadow-control);
+  --search-local-hit-color: var(--color);
+  --search-local-muted-color: var(--grey-700);
+  --search-local-hit-active-color: var(--backgroundColor);
+}
+.navbar__search .navbar__search-input {
+  height: 44px;
+  min-width: 44px;
+}
+/* Autocomplete includes vertical padding twice in its arrow-key scroll math. */
+.navbar .navbar__search [role="listbox"] {
+  padding-block: 0;
+  max-height: calc(100dvh - var(--ifm-navbar-height) - var(--sp-4));
+  overflow-y: auto;
+}
+.navbar .navbar__search [role="option"]:has(> a) {
+  padding: 0;
+}
+.navbar .navbar__search [role="option"] > a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: inherit;
+}
+.navbar .navbar__search > button {
+  right: 0;
+  width: 44px;
+  height: 44px;
+  color: var(--color);
+}
+.navbar__search:has(> button):focus-within .navbar__search-input {
+  padding-right: 44px;
+}
+@media (max-width: 576px) {
+  .navbar__inner:has(.navbar__search:focus-within) .navbar__title {
+    inline-size: 1px;
+    clip-path: inset(50%);
+  }
+  .navbar .navbar__search:focus-within > button {
+    display: block;
+  }
+  .navbar__search:focus-within .navbar__search-input {
+    width: min(20rem, 100vw - 9rem);
+  }
 }
 
 .navbar kbd {
@@ -115,7 +181,7 @@ h1 {
   font-weight: var(--fw-semibold);
 }
 .navbar__title {
-  font-family: "Newsreader", "Newsreader Fallback", Georgia, serif;
+  font-family: var(--font-display);
   font-weight: var(--fw-medium);
   letter-spacing: -0.012em;
 }
@@ -127,17 +193,17 @@ h1 {
   letter-spacing: var(--tracking-meta);
 }
 .table-of-contents__link {
-  font-size: 13px;
+  font-size: var(--fs-label);
   letter-spacing: var(--tracking-meta);
 }
 
 /* Keep links distinct from reading text. */
-.markdown a:not(.card):not(.button) {
+.markdown a:not(.card):not(.button):not(.b) {
   text-decoration: underline;
   text-underline-offset: 3px;
   text-decoration-thickness: 1px;
 }
-.markdown a:not(.card):not(.button):hover {
+.markdown a:not(.card):not(.button):not(.b):hover {
   text-decoration-thickness: 2px;
 }
 
@@ -171,7 +237,7 @@ h1 {
 .markdown table {
   display: table;
   width: 100%;
-  font-size: 15px;
+  font-size: var(--fs-meta);
 }
 .markdown table th {
   font-family: var(--font-body);
@@ -231,7 +297,7 @@ html[data-theme] .openapi__method-endpoint {
   padding: 0;
   border: 0;
   font-family: var(--font-mono);
-  font-size: 14px;
+  font-size: var(--fs-meta);
   line-height: var(--lh-body);
   letter-spacing: 0;
   white-space: normal;
@@ -260,7 +326,7 @@ html[data-theme] .openapi__method-endpoint .badge--danger {
 html[data-theme] .openapi-schema__container {
   flex-wrap: wrap;
   gap: var(--sp-1);
-  font-size: 14px;
+  font-size: var(--fs-meta);
 }
 
 html[data-theme] .openapi-schema__name {
@@ -278,7 +344,7 @@ html[data-theme] .openapi-schema__property {
 }
 
 html[data-theme] .openapi-schema__required {
-  font-size: 13px;
+  font-size: var(--fs-label);
   font-weight: var(--fw-semibold);
   color: var(--red);
 }

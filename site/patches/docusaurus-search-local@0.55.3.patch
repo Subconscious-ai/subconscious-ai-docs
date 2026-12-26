@@ -1,0 +1,85 @@
+diff --git a/dist/client/client/theme/SearchBar/SearchBar.jsx b/dist/client/client/theme/SearchBar/SearchBar.jsx
+--- a/dist/client/client/theme/SearchBar/SearchBar.jsx
++++ b/dist/client/client/theme/SearchBar/SearchBar.jsx
+@@ -125,3 +125,3 @@
+         }
+-        const searchFooterLinkElement = ({ query, isEmpty, }) => {
++        const allResultsOption = (query, isEmpty) => {
+             const a = document.createElement("a");
+@@ -172,10 +172,12 @@
+             a.textContent = linkText;
++            // The listbox owns the cursor. Leave modified clicks to the browser.
++            a.tabIndex = -1;
+             a.addEventListener("click", (e) => {
+-                if (!e.ctrlKey && !e.metaKey) {
++                if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) {
++                    e.stopPropagation();
++                } else {
+                     e.preventDefault();
+-                    search.current?.autocomplete.close();
+-                    history.push(url);
+                 }
+             });
+-            return a;
++            return { document: { u: url }, tokens: [], allResultsLink: a };
+         };
+@@ -203,2 +205,5 @@
+                     const result = await searchByWorker(versionUrl, searchContext, input, searchResultLimits);
++                    if (result.length || (input && askAi) || (searchContext && useAllContextsWithNoSearchContext)) {
++                        result.push(allResultsOption(input, !result.length));
++                    }
+                     if (input && askAi) {
+@@ -224,15 +229,4 @@
+                 templates: {
+-                    suggestion: SuggestionTemplate,
++                    suggestion: (item) => item.allResultsLink ?? SuggestionTemplate(item),
+                     empty: EmptyTemplate,
+-                    footer: ({ query, isEmpty }) => {
+-                        if (isEmpty &&
+-                            (!searchContext || !useAllContextsWithNoSearchContext)) {
+-                            return;
+-                        }
+-                        const a = searchFooterLinkElement({ query, isEmpty });
+-                        const div = document.createElement("div");
+-                        div.className = styles.hitFooter;
+-                        div.appendChild(a);
+-                        return div;
+-                    },
+                 },
+@@ -240,2 +234,10 @@
+         ])
++            .on("autocomplete:shown", () => {
++            // A refined query selects the first row of the new results.
++            const list = searchBarRef.current?.parentElement?.querySelector('[role="listbox"]');
++            if (list) {
++                list.tabIndex = -1;
++                list.scrollTop = 0;
++            }
++        })
+             .on("autocomplete:selected", function (event, { document: { u, h }, type, tokens }) {
+@@ -381,7 +383,9 @@
+         if (searchUrl != location.pathname + location.search + location.hash) {
+-            history.push(searchUrl);
+-        }
+-        // We always clear these here because in case no match was selected the above history push wont happen
++            // Removing highlights keeps the reader in this article and in the field.
++            history.replace(searchUrl);
++        }
++        // We always clear these here because in case no match was selected the URL will not change
+         setInputValue("");
+         search.current?.autocomplete.setVal("");
++        searchBarRef.current?.focus();
+     }, [location.pathname, location.search, location.hash, history]);
+@@ -396,3 +400,6 @@
+       </svg>
+-      <input placeholder={translate({
++      {/* Tab must reach Clear before autocomplete can blur and collapse the field. */}
++      <input onKeyDownCapture={event => {
++          if (event.key === "Tab") event.stopPropagation();
++      }} placeholder={translate({
+             id: "theme.SearchBar.label",
+@@ -407,3 +414,3 @@
+             searchBarShortcutHint &&
+-            (inputValue !== "" ? (<button className={styles.searchClearButton} onClick={onClearSearch}>
++            (inputValue !== "" ? (<button aria-label="Clear search" type="button" className={styles.searchClearButton} onClick={onClearSearch}>
+             ✕

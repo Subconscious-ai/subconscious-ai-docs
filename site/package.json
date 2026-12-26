@@ -31,10 +31,10 @@
     "@docusaurus/preset-classic": "3.10.2",
     "@docusaurus/theme-common": "^3.10.2",
     "@docusaurus/theme-mermaid": "^3.10.2",
-    "@easyops-cn/docusaurus-search-local": "^0.55.2",
+    "@easyops-cn/docusaurus-search-local": "0.55.3",
     "@mdx-js/react": "^3.0.0",
     "@scalar/docusaurus": "^0.8.32",
-    "@subconscious-ai/registry": "https://design.subconscious.ai/cdn/v3/subconscious-ai-registry-3.4.0.tgz",
+    "@subconscious-ai/registry": "https://design.subconscious.ai/cdn/v3/subconscious-ai-registry-3.5.0.tgz",
     "clsx": "^2.0.0",
     "docusaurus-plugin-image-zoom": "^3.0.1",
     "docusaurus-plugin-openapi-docs": "^5.1.2",
@@ -78,6 +78,7 @@
       "sharp"
     ],
     "patchedDependencies": {
+      "@easyops-cn/docusaurus-search-local@0.55.3": "patches/docusaurus-search-local@0.55.3.patch",
       "docusaurus-theme-openapi-docs@5.1.2": "patches/docusaurus-theme-openapi-docs@5.1.2.patch"
     }
   },
