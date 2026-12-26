@@ -50,8 +50,8 @@ importers:
         specifier: ^0.8.32
         version: 0.8.32(@docusaurus/utils@3.10.2(@swc/core@1.15.46)(postcss@8.5.23)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(react@19.2.8)
       '@subconscious-ai/registry':
-        specifier: https://design.subconscious.ai/cdn/v3/subconscious-ai-registry-3.5.0.tgz
-        version: https://design.subconscious.ai/cdn/v3/subconscious-ai-registry-3.5.0.tgz(clsx@2.1.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+        specifier: https://design.subconscious.ai/cdn/v3/subconscious-ai-registry-3.5.2.tgz
+        version: https://design.subconscious.ai/cdn/v3/subconscious-ai-registry-3.5.2.tgz(clsx@2.1.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       clsx:
         specifier: ^2.0.0
         version: 2.1.1
@@ -1987,9 +1987,9 @@ packages:
   '@standard-schema/utils@0.3.0':
     resolution: {integrity: sha512-e7Mew686owMaPJVNNLs55PUvgz371nKgwsc4vxE49zsODpJEnxgxRo2y/OKrqueavXgZNMDVj3DdHFlaSAeU8g==}
 
-  '@subconscious-ai/registry@https://design.subconscious.ai/cdn/v3/subconscious-ai-registry-3.5.0.tgz':
-    resolution: {integrity: sha512-8FK99+LVaTl9QBFA7eJRhTAgu8/FtlOjW4KMSNEKgWUzPhBx3Pro52HlstOhznJmLAGTifB/WBgOxKn8rOPRxA==, tarball: https://design.subconscious.ai/cdn/v3/subconscious-ai-registry-3.5.0.tgz}
-    version: 3.5.0
+  '@subconscious-ai/registry@https://design.subconscious.ai/cdn/v3/subconscious-ai-registry-3.5.2.tgz':
+    resolution: {integrity: sha512-kWIDDAElmSm3FhG+aPyFNhYDKPykwfpUQV5C/RfSBOF/hVJE1j0Rl4CE7hcEXRjCWOjaQmsaMcehWCXr6zqUFg==, tarball: https://design.subconscious.ai/cdn/v3/subconscious-ai-registry-3.5.2.tgz}
+    version: 3.5.2
     peerDependencies:
       '@base-ui/react': ^1.9.0
       '@duckdb/duckdb-wasm': 1.32.0
@@ -10150,7 +10150,7 @@ snapshots:
 
   '@standard-schema/utils@0.3.0': {}
 
-  '@subconscious-ai/registry@https://design.subconscious.ai/cdn/v3/subconscious-ai-registry-3.5.0.tgz(clsx@2.1.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
+  '@subconscious-ai/registry@https://design.subconscious.ai/cdn/v3/subconscious-ai-registry-3.5.2.tgz(clsx@2.1.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
     optionalDependencies:
       clsx: 2.1.1
       react: 19.2.8
