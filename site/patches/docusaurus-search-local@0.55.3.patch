@@ -1,0 +1,61 @@
+diff --git a/dist/client/client/theme/SearchBar/SearchBar.jsx b/dist/client/client/theme/SearchBar/SearchBar.jsx
+--- a/dist/client/client/theme/SearchBar/SearchBar.jsx
++++ b/dist/client/client/theme/SearchBar/SearchBar.jsx
+@@ -125,4 +125,3 @@
+         }
+-        const searchFooterLinkElement = ({ query, isEmpty, }) => {
+-            const a = document.createElement("a");
++        const allResultsOption = (query, isEmpty) => {
+             const params = new URLSearchParams();
+@@ -170,12 +169,4 @@
+             const url = `${baseUrl}search/?${params.toString()}`;
+-            a.href = url;
+-            a.textContent = linkText;
+-            a.addEventListener("click", (e) => {
+-                if (!e.ctrlKey && !e.metaKey) {
+-                    e.preventDefault();
+-                    search.current?.autocomplete.close();
+-                    history.push(url);
+-                }
+-            });
+-            return a;
++            // Let autocomplete include this destination in arrow-key navigation.
++            return { document: { s: linkText, u: url }, type: SearchDocumentType.Keywords, tokens: [] };
+         };
+@@ -203,2 +194,5 @@
+                     const result = await searchByWorker(versionUrl, searchContext, input, searchResultLimits);
++                    if (result.length || (input && askAi) || (searchContext && useAllContextsWithNoSearchContext)) {
++                        result.push(allResultsOption(input, !result.length));
++                    }
+                     if (input && askAi) {
+@@ -226,13 +220,2 @@
+                     empty: EmptyTemplate,
+-                    footer: ({ query, isEmpty }) => {
+-                        if (isEmpty &&
+-                            (!searchContext || !useAllContextsWithNoSearchContext)) {
+-                            return;
+-                        }
+-                        const a = searchFooterLinkElement({ query, isEmpty });
+-                        const div = document.createElement("div");
+-                        div.className = styles.hitFooter;
+-                        div.appendChild(a);
+-                        return div;
+-                    },
+                 },
+@@ -386,2 +369,3 @@
+         search.current?.autocomplete.setVal("");
++        searchBarRef.current?.focus();
+     }, [location.pathname, location.search, location.hash, history]);
+@@ -396,3 +380,6 @@
+       </svg>
+-      <input placeholder={translate({
++      {/* Tab must reach Clear before autocomplete can blur and collapse the field. */}
++      <input onKeyDownCapture={event => {
++          if (event.key === "Tab") event.stopPropagation();
++      }} placeholder={translate({
+             id: "theme.SearchBar.label",
+@@ -407,3 +394,3 @@
+             searchBarShortcutHint &&
+-            (inputValue !== "" ? (<button className={styles.searchClearButton} onClick={onClearSearch}>
++            (inputValue !== "" ? (<button aria-label="Clear search" type="button" className={styles.searchClearButton} onClick={onClearSearch}>
+             ✕

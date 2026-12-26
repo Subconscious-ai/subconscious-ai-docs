@@ -9,7 +9,7 @@
 }
 .kicker {
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: var(--fs-label);
   letter-spacing: 0.01em;
   margin-bottom: 24px;
 }
@@ -31,14 +31,6 @@
   flex-wrap: wrap;
   gap: 28px;
   margin: 32px 0 20px;
-}
-.landing .primary {
-  background: var(--color);
-  color: var(--backgroundColor);
-  padding: 14px 22px;
-  text-decoration: none !important;
-  border-radius: var(--radius-control);
-  font-weight: 600;
 }
 .audience,
 .caption {
@@ -71,23 +63,6 @@
   gap: 6px;
   margin-bottom: 32px;
 }
-.disciplines button {
-  font: inherit;
-  font-size: var(--fs-meta);
-  background: none;
-  color: inherit;
-  border: 1px solid var(--control-edge);
-  min-height: 44px;
-  padding: 8px 12px;
-  cursor: pointer;
-  border-radius: var(--radius-control);
-}
-.disciplines button[aria-pressed="true"] {
-  background: var(--field);
-  color: var(--on-field);
-  border-color: var(--on-field);
-  font-weight: var(--fw-semibold);
-}
 .landing :is(a, button):focus-visible {
   outline: 2px solid var(--color);
   outline-offset: 5px;
@@ -108,7 +83,7 @@
   border: 0;
   border-bottom: 1px solid var(--ifm-color-emphasis-300);
   font: inherit;
-  font-size: 15px;
+  font-size: var(--fs-meta);
   letter-spacing: 0;
   text-transform: none;
   background: none;
@@ -126,7 +101,7 @@
   background: none;
 }
 .landing .choice tbody td {
-  font-size: 18px;
+  font-size: var(--fs-body);
   font-weight: 600;
 }
 .interpretation {
@@ -160,20 +135,17 @@
 }
 .journey li:before {
   content: "0" counter(journey);
-  font: 13px var(--font-mono);
+  font: var(--fs-label) var(--font-mono);
   display: block;
   margin-bottom: 20px;
   color: var(--ifm-color-emphasis-700);
 }
 .journey li a {
-  font-size: 21px;
+  font-size: var(--fs-body);
   font-weight: 600;
   line-height: 1.2;
   display: block;
   margin-bottom: 12px;
-}
-.journey p {
-  font-size: 16px;
 }
 .entryPoints {
   padding: 48px 0 64px;
@@ -188,7 +160,7 @@
   min-width: 0;
 }
 .landing .entryPoints h3 {
-  font-size: 24px;
+  font-size: var(--fs-h2);
   margin: 16px 0;
 }
 .entryPoints a {
@@ -262,9 +234,6 @@
   .landing .choice td {
     padding: 16px 8px;
     font-size: var(--fs-meta);
-  }
-  .landing .choice tbody td {
-    font-size: 16px;
   }
   .actions {
     gap: 20px;

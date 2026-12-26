@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import Link from "@docusaurus/Link";
+import { Button } from "@subconscious-ai/registry/components/b-button";
 import styles from "./styles.module.css";
 
 const studies = [
@@ -64,7 +65,7 @@ export default function ResearchLanding() {
           before you act.
         </p>
         <div className={styles.actions}>
-          <Link className={styles.primary} to="/guides/research-design">
+          <Link className="b primary" data-dir="e" to="/guides/research-design">
             Design your first study
           </Link>
           <Link to="/guides/study-compatibility">Choose a business study</Link>
@@ -79,14 +80,16 @@ export default function ResearchLanding() {
           <p className={styles.kicker}>Explore a choice task</p>
           <div role="group" className={styles.disciplines} aria-label="Example discipline">
             {studies.map((item, index) => (
-              <button
+              <Button
+                variant={active === index ? "primary" : "secondary"}
+                dir="e"
                 key={item.discipline}
                 type="button"
                 aria-pressed={active === index}
                 onClick={() => setActive(index)}
               >
                 {item.discipline}
-              </button>
+              </Button>
             ))}
           </div>
           <h2 id="example-heading" aria-live="polite">{study.question}</h2>
