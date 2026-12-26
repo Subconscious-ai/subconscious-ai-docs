@@ -2,17 +2,17 @@
   "schema_version": 1,
   "openapi": {
     "repository": "Subconscious-ai/rehoboam",
-    "revision": "b4f041dea2d58c382f84c53439f99185fcdc5ab3",
+    "revision": "bc05a10c7314ee00ec5b40f7cb21b7418e87a1c9",
     "schema_path": "openapi.public.json",
-    "schema_sha256": "08ba99b8694ce6d3a1381cda23424c1d4a8df3f049fd185d00231ddcef1977a0",
+    "schema_sha256": "c75a25e79b1e4aedfbb1bfdfbe2d8e255e22a7684c3520fe1f9f8fe0fc49ebcc",
     "manifest_path": "openapi.public.provenance.json",
-    "manifest_sha256": "cd4bcb8a830d4b04906434489a8a356d0d86876247ae96d5b441c268a51ad496"
+    "manifest_sha256": "2f2889c39726d7f5b9d5028d13022fc88b0eb980df51bbc419e27013e65bfa40"
   },
   "mcp": {
     "repository": "Subconscious-ai/rehoboam",
-    "revision": "b4f041dea2d58c382f84c53439f99185fcdc5ab3",
-    "registry_revision": "baf8904bb7abac7d48460fc73ef9a3c612c685cf",
+    "revision": "bc05a10c7314ee00ec5b40f7cb21b7418e87a1c9",
+    "registry_revision": "bc05a10c7314ee00ec5b40f7cb21b7418e87a1c9",
     "path": "mcp-tools.public.json",
-    "sha256": "8430e36176c30acecf9cb6f34196525a3796cda3e6c1705ef53b3f0c7ea24e26"
+    "sha256": "33bc47d847d8c84e55e6a271b6e99b88e3ef785b13bd9e1961147eb7c3330edb"
   }
 }
