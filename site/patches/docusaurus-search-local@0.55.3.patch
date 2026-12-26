@@ -46,19 +46,31 @@ diff --git a/dist/client/client/theme/SearchBar/SearchBar.jsx b/dist/client/clie
 -                        return div;
 -                    },
                  },
-@@ -240,2 +234,7 @@
+@@ -240,2 +234,10 @@
          ])
 +            .on("autocomplete:shown", () => {
 +            // A refined query selects the first row of the new results.
 +            const list = searchBarRef.current?.parentElement?.querySelector('[role="listbox"]');
-+            if (list) list.scrollTop = 0;
++            if (list) {
++                list.tabIndex = -1;
++                list.scrollTop = 0;
++            }
 +        })
              .on("autocomplete:selected", function (event, { document: { u, h }, type, tokens }) {
-@@ -386,2 +385,3 @@
+@@ -381,7 +383,9 @@
+         if (searchUrl != location.pathname + location.search + location.hash) {
+-            history.push(searchUrl);
+-        }
+-        // We always clear these here because in case no match was selected the above history push wont happen
++            // Removing highlights keeps the reader in this article and in the field.
++            history.replace(searchUrl);
++        }
++        // We always clear these here because in case no match was selected the URL will not change
+         setInputValue("");
          search.current?.autocomplete.setVal("");
 +        searchBarRef.current?.focus();
      }, [location.pathname, location.search, location.hash, history]);
-@@ -396,3 +396,6 @@
+@@ -396,3 +400,6 @@
        </svg>
 -      <input placeholder={translate({
 +      {/* Tab must reach Clear before autocomplete can blur and collapse the field. */}
@@ -66,7 +78,7 @@ diff --git a/dist/client/client/theme/SearchBar/SearchBar.jsx b/dist/client/clie
 +          if (event.key === "Tab") event.stopPropagation();
 +      }} placeholder={translate({
              id: "theme.SearchBar.label",
-@@ -407,3 +410,3 @@
+@@ -407,3 +414,3 @@
              searchBarShortcutHint &&
 -            (inputValue !== "" ? (<button className={styles.searchClearButton} onClick={onClearSearch}>
 +            (inputValue !== "" ? (<button aria-label="Clear search" type="button" className={styles.searchClearButton} onClick={onClearSearch}>
