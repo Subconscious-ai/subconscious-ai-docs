@@ -117,7 +117,13 @@ put `prose-check-ignore` in a comment on that line.
   nothing merges without them.
 - No approving review is required. `CODEOWNERS` still requests review from
   `@aviyashchin` on every file, but it does not block, so an agent can merge
-  its own pull request once the checks are green.
+  its own pull request once the checks are green and the independent review
+  below is clean.
+- Get an independent review of the final commit before you merge. Run
+  `codex-consult` or `mp-code-review` on your own machine, and post the commit,
+  the reviewer and the verdict as a pull request comment. The shared hosted
+  reviewer cannot run here, because this repository is public. The comment is
+  public too, so leave out private company context.
 - Direct pushes to `main` are refused. Everything goes through a pull request.
 
 Merging deploys to a live customer-facing site with no human in the path.
